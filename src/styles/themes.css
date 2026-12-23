@@ -1,0 +1,35 @@
+/* The only place colours are defined. Themes change these variables and nothing else. */
+:root,
+[data-look='cream'] {
+  color-scheme: light;
+  --bg: #f2ede5; --paper: #fbf8f3; --ink: #20201e;
+  --accent: #702d3d; --on-accent: #fbf8f3; --cherry: #a3243b;
+  --text-muted: #6f6252; --olive-text: #5f6155; --control: #8c7d6b; --line: #c4b5a2;
+  --blush: #e8cfcb; --olive: #77796c; --weekend: #f3e9e1;
+  --shadow: rgb(32 32 30 / 0.07);
+  --petal-1: #f0dad6; --petal-2: #dfb0b0; --petal-3: #b9697a; --petal-4: #8a3a4d;
+  --leaf: #c9cbbb; --leaf-2: #a9ad98; --stem: #5f6155; --petal-line: #702d3d;
+  --grain-opacity: 0.5; --grain-blend: multiply;
+}
+[data-look='midnight'] {
+  color-scheme: dark;
+  --bg: #171012; --paper: #221719; --ink: #f2e9e1;
+  --accent: #d98a9a; --on-accent: #171012; --cherry: #e8738a;
+  --text-muted: #b8a698; --olive-text: #a9ac9a; --control: #86706f; --line: #4a3436;
+  --blush: #4b2a32; --olive: #8b8e7d; --weekend: #2a1c1f;
+  --shadow: rgb(0 0 0 / 0.35);
+  --petal-1: #6d3542; --petal-2: #8c4354; --petal-3: #ae5b6d; --petal-4: #d98a9a;
+  --leaf: #3a3d33; --leaf-2: #4d5144; --stem: #a9ac9a; --petal-line: #f0c9cd;
+  --grain-opacity: 0.16; --grain-blend: screen;
+}
+[data-look='blush'] {
+  color-scheme: light;
+  --bg: #f6e7e3; --paper: #fdf6f3; --ink: #2a1d1f;
+  --accent: #7a2e42; --on-accent: #fdf6f3; --cherry: #a3243b;
+  --text-muted: #75595a; --olive-text: #5c5e52; --control: #97797a; --line: #ddbfba;
+  --blush: #ebcbc6; --olive: #77796c; --weekend: #f9ebe7;
+  --shadow: rgb(42 29 31 / 0.07);
+  --petal-1: #f7dfda; --petal-2: #e9b5b3; --petal-3: #c4707f; --petal-4: #963f54;
+  --leaf: #cfd0c0; --leaf-2: #b0b39f; --stem: #5c5e52; --petal-line: #7a2e42;
+  --grain-opacity: 0.45; --grain-blend: multiply;
+}

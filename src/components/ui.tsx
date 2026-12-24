@@ -4,7 +4,7 @@ import { Icon, type IconName } from './Icon';
 const VARIANTS = {
   primary: 'bg-accent text-on-accent hover:brightness-110',
   outline: 'bg-paper border border-control hover:bg-soft',
-  quiet: 'text-accent hover:bg-soft',
+  quiet: 'text-accent hover:bg-soft hover:text-ink',
   danger: 'bg-paper border border-control text-(--urgent) hover:bg-soft',
 };
 

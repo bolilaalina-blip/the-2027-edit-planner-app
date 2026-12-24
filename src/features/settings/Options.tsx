@@ -26,7 +26,7 @@ export function SectionOptions() {
   const hidden = useData((d) => d.settings.hidden);
   return (
     <div className="grid gap-x-8 md:grid-cols-2">
-      {SECTIONS.filter((s) => s.id !== 'today' && s.id !== 'settings').map((s) => {
+      {SECTIONS.filter((s) => !['today', 'garden', 'settings'].includes(s.id)).map((s) => {
         const id = s.id as SectionId;
         return <Toggle key={id} label={s.label} checked={!hidden.includes(id)} onChange={(on) => put({ hidden: on ? hidden.filter((x) => x !== id) : [...hidden, id] })} />;
       })}

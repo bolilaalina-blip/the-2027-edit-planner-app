@@ -2,6 +2,7 @@ import { Check } from '@/components/Check';
 import { Card } from '@/components/ui';
 import { deviceToday, type ISODate } from '@/lib/dates';
 import { award } from '@/lib/growth';
+import { playOn } from '@/lib/play';
 import { newId, type Day } from '@/lib/model';
 import { dayIn, update, useData } from '@/state/store';
 
@@ -18,6 +19,7 @@ export function toggleTop(id: string, date: ISODate, done: boolean) {
 }
 
 export function TopThree({ date, title }: { date: ISODate; title: string }) {
+  const easy = useData((d) => playOn(d.settings) && d.garden.easy.includes(date));
   const top = useData((d) => d.days[date]?.top3) ?? NONE;
   const write = (i: number, text: string) => update((d) => {
     const list = dayIn(d, date).top3;
@@ -28,6 +30,7 @@ export function TopThree({ date, title }: { date: ISODate; title: string }) {
   const tidy = () => top.some((p) => !p.text.trim()) && update((d) => { const day = dayIn(d, date); day.top3 = day.top3.filter((p) => p.text.trim()); });
   return (
     <Card title={title}>
+      {easy && <p className="-mt-1 mb-1 text-[15px] text-muted">One is plenty today. The other lines can stay empty.</p>}
       <ol className="divide-y divide-dashed divide-line">
         {[0, 1, 2].map((i) => {
           const p = top[i];

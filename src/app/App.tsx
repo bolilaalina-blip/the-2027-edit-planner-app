@@ -10,6 +10,7 @@ const Month = lazy(() => import('@/features/month/Month'));
 const Year = lazy(() => import('@/features/year/Year'));
 const Habits = lazy(() => import('@/features/habits/Habits'));
 const Wellbeing = lazy(() => import('@/features/wellbeing/Wellbeing'));
+const Garden = lazy(() => import('@/features/garden/Garden'));
 const Settings = lazy(() => import('@/features/settings/Settings'));
 const Soon = lazy(() => import('@/components/Soon'));
 const Kit = lazy(() => import('@/features/kit/Kit'));
@@ -35,6 +36,7 @@ export function App() {
           <Route path="/year/:view?" element={<Year />} />
           <Route path="/habits" element={<Habits />} />
           <Route path="/wellbeing" element={<Wellbeing />} />
+          <Route path="/garden/:view?" element={<Garden />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/kit" element={<Kit />} />
           {SECTIONS.filter((s) => s.contents.length).map((s) => <Route key={s.id} path={`${s.path}/*`} element={<Soon section={s} />} />)}

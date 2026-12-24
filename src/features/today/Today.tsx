@@ -13,6 +13,9 @@ import type { CalendarEvent } from '@/lib/model';
 import { eventsOn, openBefore, tasksOn } from '@/lib/tasks';
 import { dayIn, update, useData } from '@/state/store';
 import { toast, useDeviceToday } from '@/state/ui';
+import { QuestCard } from '@/features/garden/QuestCard';
+import { SundayReport } from '@/features/garden/Report';
+import { playOn } from '@/lib/play';
 import { CheckInCard } from './CheckInCard';
 import { LaterCard } from '@/features/tasks/LaterCard';
 import { HabitTiles } from './HabitTiles';
@@ -93,6 +96,7 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
         </div>
 
         <div className="grid gap-5 lg:gap-6">
+          {isToday && playOn(settings) && <><SundayReport today={deviceDate} /><QuestCard today={deviceDate} /></>}
           {!settings.hidden.includes('habits') && <HabitTiles date={date} />}
           {!settings.hidden.includes('wellbeing') && <CheckInCard date={date} />}
           <section>

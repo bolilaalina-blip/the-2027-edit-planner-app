@@ -1,5 +1,9 @@
 import { useState } from 'react';
 import { Bloom, GrowthBar, STAGE_NAMES, type Stage } from '@/components/bloom/Bloom';
+import type { PotKind } from '@/components/bloom/parts';
+import { LevelBadge, Seal } from '@/components/garden/Seal';
+import { BADGES } from '@/data/badges';
+import { DECOR } from '@/data/decor';
 import { FLOWERS } from '@/data/flowers';
 import { CheckLine } from '@/components/Check';
 import { PageTitle } from '@/components/PageTitle';
@@ -38,6 +42,8 @@ export default function Kit() {
         <Card title="Twelve flowers" className="md:col-span-2">
           <ul className="space-y-6">{FLOWERS.map((f) => <li key={f.id} data-sheet><p className="font-display text-lg">{f.name}</p><div className="grid grid-cols-6 [&_svg]:h-auto [&_svg]:w-full">{STAGE_NAMES.map((n, i) => <Bloom key={n} flower={f.id} stage={i as Stage} still />)}</div></li>)}</ul>
         </Card>
+        <Card title="Rare flowers and pots" className="md:col-span-2"><ul className="grid grid-cols-4 gap-2 sm:grid-cols-7 [&_svg]:h-auto [&_svg]:w-full">{DECOR.map((x) => x.kind === 'flower' ? <li key={x.id}><Bloom flower={x.plant} variety={x.plant === 'orchid' ? undefined : x.id} stage={5} still label={x.name} /></li> : x.kind === 'pot' ? <li key={x.id}><Bloom pot={x.id as PotKind} golden stage={5} still label={x.name} /></li> : null)}</ul></Card>
+        <Card title="Seals" className="md:col-span-2"><div className="flex flex-wrap gap-3">{BADGES.map((b) => <Seal key={b.id} badge={b} size={72} />)}{[1, 2, 3, 4, 5, 6, 7].map((n) => <LevelBadge key={n} level={n} size={72} />)}</div></Card>
         <div className="md:col-span-2"><ThemePicker /></div>
         <Card title="Colour"><ul className="grid grid-cols-4 gap-3">{SWATCHES.map((s) => <li key={s} className="text-center text-[13px] text-muted"><span className="mx-auto mb-1 block h-12 w-12 rounded-full border border-line" style={{ background: `var(--${s})` }} />{s}</li>)}</ul></Card>
         <Card title="Type"><p className="font-display text-4xl">Gloock 0123</p><p className="mt-2 text-lg">Figtree for everything you read and tap.</p><p className="mt-1 text-sm text-muted">Small notes stay quiet.</p></Card>

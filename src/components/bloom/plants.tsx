@@ -293,5 +293,32 @@ const sweetpea: Plant = ({ stage, rest }) => {
   );
 };
 
-export const PLANTS: Record<FlowerId, Plant> = { snowdrop, violet, daffodil, sweetpea, lily, rose, larkspur, poppy, aster, marigold, chrysanthemum, hollyrose };
-export const BLADED: FlowerId[] = ['snowdrop', 'daffodil', 'lily'];
+const SEPAL = 'M0 0C-9-6-10-22 0-29C10-22 9-6 0 0Z';
+const WING = 'M0 0C2-20 20-27 29-17C35-8 24 6 0 0Z';
+const Orchid = () => (
+  <>
+    <Ring n={3} d={SEPAL} fill="var(--petal-2)" />
+    <g className="anim-unfurl" style={at('0% 100%', 120)}><path d={WING} fill="var(--petal)" {...outline} /><path d="M5-4Q14-12 23-13" fill="none" stroke="var(--petal-line)" strokeWidth="1" strokeLinecap="round" /></g>
+    <g className="anim-unfurl" style={at('100% 100%', 120)}><g transform="scale(-1 1)"><path d={WING} fill="var(--petal)" {...outline} /><path d="M5-4Q14-12 23-13" fill="none" stroke="var(--petal-line)" strokeWidth="1" strokeLinecap="round" /></g></g>
+    <g className="anim-unfurl" style={at('50% 0%', 260)}><path d="M0-3C-9 0-10 9-4 11Q-5 17 0 20Q5 17 4 11C10 9 9 0 0-3Z" fill="var(--heart)" {...outline} /><path d="M0 0v7" stroke="var(--petal-line)" strokeWidth="1.600" strokeLinecap="round" /></g>
+  </>
+);
+/** The rare one: an arching spray above two broad leaves. */
+const orchid: Plant = ({ stage, rest }) => {
+  const spots: Spot[] = [{ x: 62, y: 76, s: 0.8, r: -8 }, { x: 80, y: 47, s: 0.84, r: -4 }, { x: 106, y: 46, s: 0.74, r: 8 }, { x: 122, y: 70, s: 0.6, r: 16 }];
+  const open = { 2: 0, 3: 0, 4: 2, 5: 4 }[stage];
+  return (
+    <>
+      <Stem d={stage === 2 ? 'M80 146C74 126 68 112 72 90' : 'M80 146C66 118 54 84 72 56Q92 28 116 52Q126 62 130 88'} w={3} />
+      {stage > 2 && <g transform={rest(60)}>
+        <Put x={130} y={90} s={0.36} r={160}><Bud /></Put><Put x={128} y={80} s={0.42} r={120}><Bud /></Put>
+        {spots.map((p, i) => ({ p, i })).slice(stage === 3 ? 1 : 0).reverse().map(({ p, i }) => <Put key={i} {...p} s={i < open ? p.s : 0.62}>{i < open ? <Orchid /> : <Bud />}</Put>)}
+      </g>}
+      <Leaf kind="oval" x={78} y={144} left s={1.45} r={6} /><Leaf kind="oval" x={82} y={144} s={1.5} r={4} delay={70} /><Leaf kind="oval" x={80} y={142} s={1.1} r={-22} delay={140} />
+    </>
+  );
+};
+
+export type PlantId = FlowerId | 'orchid';
+export const PLANTS: Record<PlantId, Plant> = { snowdrop, violet, daffodil, sweetpea, lily, rose, larkspur, poppy, aster, marigold, chrysanthemum, hollyrose, orchid };
+export const BLADED: PlantId[] = ['snowdrop', 'daffodil', 'lily'];

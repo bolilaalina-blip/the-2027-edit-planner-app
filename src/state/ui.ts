@@ -2,13 +2,19 @@ import { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import { deviceToday } from '@/lib/dates';
 
+export type Moment = { kind: 'badge' | 'challenge'; id: string; gift?: string } | { kind: 'badges'; ids: string[] } | { kind: 'level'; level: number } | { kind: 'golden'; month: string };
+
 interface Ui {
   coverOpen: boolean;
   /** Month key of the postcard on screen. */
   postcard: string | null;
+  /** Seals, levels and other good news, shown one at a time. */
+  moments: Moment[];
   toast: { text: string; undo?: () => void; id: number } | null;
 }
-export const useUi = create<Ui>()(() => ({ coverOpen: false, postcard: null, toast: null }));
+export const useUi = create<Ui>()(() => ({ coverOpen: false, postcard: null, moments: [], toast: null }));
+export const tellMoments = (list: Moment[]) => useUi.setState((s) => ({ moments: [...s.moments, ...list] }));
+export const nextMoment = () => useUi.setState((s) => ({ moments: s.moments.slice(1) }));
 export const setCover = (coverOpen: boolean) => useUi.setState({ coverOpen });
 export const showPostcard = (postcard: string | null) => useUi.setState({ postcard });
 

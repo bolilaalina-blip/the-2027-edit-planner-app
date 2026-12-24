@@ -23,14 +23,27 @@ export function parts(date: ISODate) {
   return { y, m, d };
 }
 
+const numbers = new Map<ISODate, number>(); // a year has few dates and they are asked for all the time
 function dayNumber(date: ISODate) {
-  const { y, m, d } = parts(date);
-  return Math.round(Date.UTC(y, m - 1, d) / DAY_MS);
+  let n = numbers.get(date);
+  if (n === undefined) {
+    const { y, m, d } = parts(date);
+    n = Math.round(Date.UTC(y, m - 1, d) / DAY_MS);
+    if (numbers.size < 2000) numbers.set(date, n);
+  }
+  return n;
 }
 
+const names = new Map<number, ISODate>();
 export function addDays(date: ISODate, n: number): ISODate {
-  const t = new Date((dayNumber(date) + n) * DAY_MS);
-  return toISO(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate());
+  const day = dayNumber(date) + n;
+  let name = names.get(day);
+  if (name === undefined) {
+    const t = new Date(day * DAY_MS);
+    name = toISO(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate());
+    if (names.size < 2000) names.set(day, name);
+  }
+  return name;
 }
 
 export const diffDays = (a: ISODate, b: ISODate) => dayNumber(b) - dayNumber(a);

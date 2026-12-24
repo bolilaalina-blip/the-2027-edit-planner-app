@@ -2,10 +2,9 @@ import { useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { Check } from '@/components/Check';
 import { Icon } from '@/components/Icon';
-import { Bloom } from '@/components/bloom/Bloom';
+import { MonthBloom } from '@/components/garden/MonthBloom';
 import { Button, Card, Field, IconButton, Lines, QuickAdd } from '@/components/ui';
 import { holidayOn } from '@/data/holidays';
-import { flowerOf } from '@/data/flowers';
 import { EPIGRAPHS } from '@/data/months';
 import { EventSheet, KINDS, kindOf } from '@/features/events/EventSheet';
 import { LAST_DAY, MONTHS, WEEKDAYS, clampToYear, daysInMonth, formatShort, leadingBlanks, monthKey, parts, toISO, weekday } from '@/lib/dates';
@@ -64,7 +63,7 @@ export default function Month() {
           <h1 className="font-display text-[40px] leading-[1.1] md:text-[56px]">{MONTHS[m - 1]}</h1>
           <p className="mt-1.5 max-w-[34ch] text-[17px] text-muted">{EPIGRAPHS[m - 1]}</p>
         </div>
-        {settings.bloom && <div className="w-28 shrink-0 md:w-36 [&_svg]:h-auto [&_svg]:w-full text-center"><Bloom key={key} flower={flowerOf(m).id} stage={stageOf(garden, key)} />{stageOf(garden, key) === 5 && <button type="button" onClick={() => showPostcard(key)} className="min-h-11 rounded-full px-2 text-[15px] font-semibold text-accent hover:bg-soft">Postcard</button>}</div>}
+        {settings.bloom && <div className="w-28 shrink-0 md:w-36 [&_svg]:h-auto [&_svg]:w-full text-center"><MonthBloom key={key} month={key} stage={stageOf(garden, key)} />{stageOf(garden, key) === 5 && <button type="button" onClick={() => showPostcard(key)} className="min-h-11 rounded-full px-2 text-[15px] font-semibold text-accent hover:bg-soft hover:text-ink">Postcard</button>}</div>}
       </header>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-6">
@@ -137,7 +136,7 @@ export default function Month() {
       </div>
 
       {shown.length > 0 && (
-        <Card title="Habits this month" className="mt-5 lg:mt-6" aside={<Link to="/habits" className="-mr-2 flex min-h-11 items-center rounded-full px-3 text-[15px] font-semibold text-accent hover:bg-soft">Open habits</Link>}>
+        <Card title="Habits this month" className="mt-5 lg:mt-6" aside={<Link to="/habits" className="-mr-2 flex min-h-11 items-center rounded-full px-3 text-[15px] font-semibold text-accent hover:bg-soft hover:text-ink">Open habits</Link>}>
           <ul className="grid gap-x-8 md:grid-cols-2">
             {shown.map((h) => {
               const v = completion(h, allDays, ...monthRange(m), clampToYear(today));

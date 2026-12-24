@@ -10,3 +10,31 @@
 [data-flower='marigold'] { --petal: #f5aa45; --petal-2: #e68a2b; --petal-line: #ab5510; --heart: #c8631a; }
 [data-flower='chrysanthemum'] { --petal: #cd6679; --petal-2: #ad4359; --petal-line: #701f33; --heart: #e79aa0; }
 [data-flower='hollyrose'] { --petal: #fcf2f0; --petal-2: #eebfc6; --petal-line: #ad6b78; --heart: #e9c04a; --berry: #c2302e; }
+[data-flower='orchid'] { --petal: #5b4a8c; --petal-2: #413468; --petal-line: #261c46; --heart: #f0c35a; }
+
+/* Rare varieties. They follow the everyday colours, so they win over them. */
+[data-variety='honeysnowdrop'] { --petal: #fff0c2; --petal-2: #f3d489; --petal-line: #a47a22; --heart: #dd9a2f; }
+[data-variety='whiteviolet'] { --petal: #fbf8fd; --petal-2: #ddd3ea; --petal-line: #7f6d9c; --heart: #f0bf4c; }
+[data-variety='peachdaffodil'] { --petal: #fff4ea; --petal-2: #fbdcc6; --petal-line: #b8704a; --heart: #f08c6c; }
+[data-variety='midnightpea'] { --petal: #7d74bd; --petal-2: #443a80; --petal-line: #2a2258; --heart: #d8d0f3; }
+[data-variety='blushlily'] { --petal: #fbdbe1; --petal-2: #f0b3c0; --petal-line: #a85268; --heart: #e9c04a; }
+[data-variety='goldenrose'] { --petal: #f7cf62; --petal-2: #e6ac34; --petal-line: #99690f; --heart: #fff0bd; }
+[data-variety='dawnlarkspur'] { --petal: #f6bfae; --petal-2: #e59385; --petal-line: #a5503f; --heart: #fff6dc; }
+[data-variety='lemonpoppy'] { --petal: #fae27a; --petal-2: #efc845; --petal-line: #a27a12; --heart: #4a3a22; }
+[data-variety='snowaster'] { --petal: #ffffff; --petal-2: #dfe6ee; --petal-line: #71839a; --heart: #f3c246; }
+[data-variety='embermarigold'] { --petal: #dd5f34; --petal-2: #b23c1e; --petal-line: #6b1d0c; --heart: #f4b942; }
+[data-variety='greenteamum'] { --petal: #d8e2a6; --petal-2: #b3c475; --petal-line: #66782c; --heart: #f2f3d4; }
+[data-variety='inkhellebore'] { --petal: #62465f; --petal-2: #8a5f82; --petal-line: #2f1b2f; --heart: #ecc75c; --berry: #d9a62e; }
+
+/* Pots. Terracotta has no rule: it wears the colours of the theme. */
+[data-pot='ceramic'] { --pot: #b9d3d3; --pot-2: #7fa5a8; --pot-rim: #3f7480; }
+[data-pot='minimal'] { --pot: #f4f0ea; --pot-2: #ddd6cc; --pot-line: #a89e92; }
+[data-pot='painted'] { --pot: #f0ddc0; --pot-2: #c95f4a; --pot-rim: #e6cda8; --pot-line: #fff5e2; }
+[data-pot='painted'] path[stroke-width='1.8'] { stroke: #3f7480; }
+[data-pot='basket'] { --pot: #cfa468; --pot-2: #a87d43; --pot-rim: #dbb67e; --pot-line: #8d6632; }
+[data-pot='vintage'] { --pot: #cfcabb; --pot-2: #aca695; --pot-rim: #dedacd; --pot-line: #8b8573; }
+[data-pot='cup'] { --pot: #fdf6ee; --pot-2: #e2cfc3; --pot-rim: #efdfd3; --pot-line: #c8596f; }
+[data-pot='enamel'] { --pot: #f6f4ec; --pot-2: #dcd9cc; --pot-rim: #2e4a74; --pot-line: #2e4a74; }
+
+/* A Golden Bloom keeps its petals and gets a gilded rim, edge and light. */
+[data-golden] { --petal-line: #a9770f; --pot-rim: #dcae3c; --glint: #f3cf6b; --glint-line: #a9770f; }

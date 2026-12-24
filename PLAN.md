@@ -228,6 +228,18 @@ It replaces the Cream Editorial direction of the original brief (cover frame, ri
 - **Anti-exploit:** text under 3 characters, or a task finished within 60 seconds of being created, earns nothing.
 - **Separate caps:** growth counts 3 ordinary tasks a day; XP counts up to 10.
 
+### Gamification (phase 3b)
+
+All numbers live in `src/gamification.config.ts`, all texts in `src/data/{quests,challenges,badges,decor}.ts`.
+
+- **Levels** start at 0, 150, 600, 2000, 5000, 9500 and 15000 XP. In a simulated year, steady use (about 75%) reaches the
+  last one in mid-October; light use (about 35%) reaches level 5.
+- **Limits:** every action pays once a day, repeated ticking pays nothing, each source has a daily cap, one swap a day.
+- **Rest days:** two a month, used automatically, never counted as a loss.
+- **Golden Bloom:** full bloom plus balance on 66% of the month's days.
+- **Low-energy mode:** three days in a row with mood or energy at 1 or 2 give one simple quest and softer daily goals.
+- **Off switch:** hides quests, seals, levels and the Garden page. Nothing earned is deleted.
+
 ## 8. Decisions made for unclear points
 
 1. **Week numbers.** By ISO rules, 1-3 January 2027 is week 53 of 2026, and week 1 starts on 4 January. The planner shows

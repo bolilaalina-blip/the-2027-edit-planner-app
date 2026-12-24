@@ -5,6 +5,8 @@ import { Sheet } from '@/components/Sheet';
 import { BOTTOM_IDS, SECTIONS, sectionById, sectionForPath } from '@/data/sections';
 import { Cover } from '@/features/cover/Cover';
 import { BloomDay } from '@/features/garden/BloomDay';
+import { Moments } from '@/features/garden/Moments';
+import { playOn } from '@/lib/play';
 import { Toast } from '@/components/Toast';
 import { Onboarding } from '@/features/onboarding/Onboarding';
 import { useData } from '@/state/store';
@@ -14,9 +16,10 @@ const NOTES = { ...sectionById('library'), id: 'notes', path: '/library/notes', 
 export function AppShell() {
   const { pathname } = useLocation();
   const coverOpen = useUi((s) => s.coverOpen);
-  const { onboarded, hidden } = useData((d) => d.settings);
+  const settings = useData((d) => d.settings);
+  const { onboarded, hidden } = settings;
   const blocked = coverOpen || !onboarded;
-  const visible = SECTIONS.filter((s) => !(hidden as string[]).includes(s.id));
+  const visible = SECTIONS.filter((s) => !(hidden as string[]).includes(s.id) && (s.id !== 'garden' || playOn(settings)));
   const bottom = visible.filter((s) => BOTTOM_IDS.includes(s.id));
   const extra = [...visible.filter((s) => !BOTTOM_IDS.includes(s.id) && s.id !== 'settings'), ...(hidden.includes('library') ? [] : [NOTES]), sectionById('settings')];
   const [more, setMore] = useState(false);
@@ -84,6 +87,7 @@ export function AppShell() {
       {!onboarded && <Onboarding hidden={coverOpen} />}
       {coverOpen && <Cover onOpened={() => setCover(false)} />}
       {!blocked && <BloomDay />}
+      {!blocked && <Moments />}
       <Toast />
     </>
   );

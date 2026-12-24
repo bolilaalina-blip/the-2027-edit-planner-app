@@ -14,13 +14,16 @@ export const HABIT_COLORS = ['rose', 'coral', 'amber', 'green', 'teal', 'plum'] 
 
 const settings = obj({
   name: def(str, () => ''),
-  theme: def(oneOf('rose', 'sage', 'lavender', 'midnight'), () => 'rose' as const),
+  theme: def(oneOf('rose', 'sage', 'lavender', 'midnight', 'seaglass', 'apricot', 'dusk'), () => 'rose' as const),
   weekStart: def(oneOf('mon', 'sun'), () => 'mon' as const),
   currency: def(oneOf('€', '$', '£', '₴', 'zł', 'CA$', 'A$', 'CHF', 'kr', 'Kč'), () => '€' as const),
   timeFormat: def(oneOf('24', '12'), () => '24' as const),
   holidays: def(nullable(str), () => null),
   hidden: def(arr(oneOf(...SECTION_IDS)), () => []),
   bloom: def(bool, () => true),
+  /** Levels, quests, seals and the rest of the garden games. */
+  gamification: def(bool, () => true),
+  sounds: def(bool, () => false),
   /** How many gentle days a month may have. */
   gentleDays: def(oneOf(1, 2), () => 2 as const),
   onboarded: def(bool, () => false),
@@ -86,6 +89,23 @@ const garden = obj({
   stages: def(rec(/^2027-\d\d$/, oneOf(0, 1, 2, 3, 4, 5)), () => ({})),
   /** Months whose Bloom Day postcard has been shown. */
   seen: def(arr(str), () => []),
+  /** Days in Low-energy mode, which ask for less. */
+  easy: def(arr(date), () => []),
+});
+
+const MONTH = /^2027-\d\d$/;
+/** Everything here only grows, apart from `wear`. Experience is worked out from it, see lib/play. */
+const play = obj({
+  /** Highest level reached, 1 to 7. */
+  level: def(num, () => 1),
+  bestStreak: def(num, () => 0),
+  quests: def(rec(DATE, obj({ ids: arr(str), done: arr(str), swaps: def(num, () => 0) })), () => ({})),
+  /** By Monday. */
+  challenges: def(rec(/^202[67]-\d\d-\d\d$/, obj({ id: str, doneOn: opt(date), gift: opt(str) })), () => ({})),
+  badges: def(rec(/^[a-z0-9]+$/, date), () => ({})),
+  owned: def(arr(str), () => []),
+  golden: def(arr(match(MONTH, 'a month')), () => []),
+  wear: def(obj({ flowers: def(rec(MONTH, str), () => ({})), pots: def(rec(MONTH, str), () => ({})), frame: opt(str), ink: opt(str) }), () => ({ flowers: {}, pots: {} })),
 });
 
 export const SLICES = {
@@ -97,6 +117,7 @@ export const SLICES = {
   events: def(arr(event), () => []),
   habits: def(arr(habit), () => []),
   garden: def(garden, () => garden({}, '')),
+  play: def(play, () => play({}, '')),
 };
 export const appData = obj(SLICES);
 export type SliceName = keyof typeof SLICES;
@@ -112,6 +133,7 @@ export type Task = Infer<typeof task>;
 export type CalendarEvent = Infer<typeof event>;
 export type Habit = Infer<typeof habit>;
 export type Garden = Infer<typeof garden>;
+export type Play = Infer<typeof play>;
 
 export const emptyData = (): AppData => appData({}, '');
 export const emptyDay = (): Day => day({}, '');

@@ -18,6 +18,7 @@ export const SECTIONS: Section[] = [
   { id: 'habits', path: '/habits', label: 'Habits', icon: 'habits', line: 'Small steps count.', contents: [] },
   { id: 'money', path: '/money', label: 'Money', icon: 'money', line: 'Know where it goes. Choose where it goes next.', phase: '4', contents: ['This month', 'Subscriptions', 'Savings jars', 'Debt, getting smaller', 'The year in money'] },
   { id: 'goals', path: '/goals', label: 'Goals', icon: 'goals', line: 'Big things, cut into small ones.', phase: '4', contents: ['Three words for 2027', 'Wheel of Life', 'Goals and milestones', 'Quarterly review', 'Year-end review'] },
+  { id: 'garden', path: '/garden', label: 'Garden', icon: 'garden', line: 'What your small steps have grown.', contents: [] },
   { id: 'wellbeing', path: '/wellbeing', label: 'Wellbeing', icon: 'wellbeing', line: 'How are you, really?', contents: [] },
   { id: 'library', path: '/library', label: 'Library', icon: 'library', line: 'Read, watched, written down.', phase: '4', contents: ['Books and the shelf', 'Watchlist', 'Notes'] },
   { id: 'settings', path: '/settings', label: 'Settings', icon: 'settings', line: 'Make it yours.', contents: [] },

@@ -1,14 +1,20 @@
 import { useState } from 'react';
-import { FLOWERS, type FlowerId } from '@/data/flowers';
-import { Blade, Leaf, Stem, outline } from './parts';
-import { BLADED, PLANTS } from './plants';
+import { FLOWERS } from '@/data/flowers';
+import { Blade, Glints, Leaf, Pot, Stem, outline, type PotKind } from './parts';
+import { BLADED, PLANTS, type PlantId } from './plants';
 
 export type Stage = 0 | 1 | 2 | 3 | 4 | 5;
 export const STAGE_NAMES = ['Seed', 'Sprout', 'Stem with leaves', 'Bud', 'Half-bloom', 'Full bloom'] as const;
 
 interface Props {
   stage: Stage;
-  flower?: FlowerId;
+  flower?: PlantId;
+  /** A rare colouring of the plant, see flowers.css. */
+  variety?: string;
+  /** Its name, when it is not the everyday one. */
+  name?: string;
+  pot?: PotKind;
+  golden?: boolean;
   resting?: boolean;
   size?: number;
   /** An empty string marks it as decoration. */
@@ -17,15 +23,15 @@ interface Props {
 }
 
 /** The whole plant from props alone. It unfurls when its stage changes while it is on screen. */
-export function Bloom({ stage, flower = 'rose', resting = false, size = 160, label, still }: Props) {
+export function Bloom({ stage, flower = 'rose', variety, name: rare, pot = 'terracotta', golden = false, resting = false, size = 160, label, still }: Props) {
   const [first] = useState(stage);
   const [grown, setGrown] = useState(false);
   if (stage !== first && !grown) setGrown(true);
   const Plant = PLANTS[flower];
-  const name = FLOWERS.find((f) => f.id === flower)!.name;
+  const name = rare ?? FLOWERS.find((f) => f.id === flower)?.name ?? 'Orchid';
   const rest = (y: number) => (resting ? `rotate(7 80 ${y}) translate(8 ${y * 0.1}) scale(0.9)` : undefined);
   return (
-    <svg data-flower={flower} width={size} height={size * 1.42} viewBox="14 6 132 188" {...(label === '' ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label ?? `${name}, ${STAGE_NAMES[stage]}${resting ? ', resting' : ''}` })} className={`max-w-full ${grown ? 'grow' : ''}`}>
+    <svg data-flower={flower} data-variety={variety} data-pot={pot} data-golden={golden || undefined} width={size} height={size * 1.42} viewBox="14 6 132 188" {...(label === '' ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label ?? `${golden ? 'Golden ' : ''}${name}, ${STAGE_NAMES[stage]}${resting ? ', resting' : ''}` })} className={`max-w-full ${grown ? 'grow' : ''}`}>
       <ellipse cx="80" cy="190" rx="40" ry="4" fill="var(--dot)" />
       <g className={still ? undefined : 'anim-sway'} style={{ transformOrigin: '80px 144px' }}>
         <g key={stage}>
@@ -36,9 +42,8 @@ export function Bloom({ stage, flower = 'rose', resting = false, size = 160, lab
       <rect x="46" y="138" width="68" height="14" rx="4.500" fill="var(--pot-rim)" />
       <ellipse cx="80" cy="140.500" rx="29" ry="3.800" fill="var(--soil)" />
       {stage === 0 ? <path d="M80 129c-6 0-8 6-6 11h12c2-5 0-11-6-11z" fill="var(--petal-2)" {...outline} /> : <path d="M64 140h32" stroke="var(--soil)" strokeWidth="5" strokeLinecap="round" />}
-      <path d="M50 143h60v5q0 4-4 4H54q-4 0-4-4z" fill="var(--pot-rim)" />
-      <path d="M52 152h56l-6.500 33q-1 5-6 5H64.500q-5 0-6-5z" fill="var(--pot)" />
-      <path d="M90 152h18l-6.500 33q-1 5-6 5H87z" fill="var(--pot-2)" />
+      <Pot kind={pot} />
+      {golden && stage === 5 && <Glints />}
     </svg>
   );
 }

@@ -38,6 +38,39 @@ export function Fan({ d, n = 5, spread = 100, s = 1 }: { d: string; n?: number; 
   );
 }
 
+export type PotKind = 'terracotta' | 'ceramic' | 'minimal' | 'painted' | 'basket' | 'vintage' | 'cup' | 'enamel';
+const fine = { fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+
+/** Everything in front of the soil. The rim always covers x 46 to 114 at y 138, where the plants stand. */
+export function Pot({ kind }: { kind: PotKind }) {
+  const lip = <path d="M50 143h60v5q0 4-4 4H54q-4 0-4-4z" fill="var(--pot-rim)" />;
+  switch (kind) {
+    case 'ceramic':
+      return <>{lip}<path d="M51 151h58c6 18-1 39-17 39H68c-16 0-23-21-17-39z" fill="var(--pot)" /><path d="M92 151h17c6 18-1 39-17 39h-9c12-7 15-24 9-39z" fill="var(--pot-2)" opacity="0.55" /><path d="M50 150h60c1 5 0 9-3 9s-3 9-7 9-3-7-7-7-3 13-8 13-3-11-8-11-3 6-7 6-3-9-7-9-4 7-8 5-6-8-5-15z" fill="var(--pot-rim)" /></>;
+    case 'minimal':
+      return <><path d="M48 142h64v44q0 4-4 4H52q-4 0-4-4z" fill="var(--pot)" /><path d="M95 142h17v44q0 4-4 4H95z" fill="var(--pot-2)" /><path d="M48 176h64" stroke="var(--pot-line)" strokeWidth="1.500" /></>;
+    case 'painted':
+      return <>{lip}<path d="M52 152h56l-6.500 33q-1 5-6 5H64.500q-5 0-6-5z" fill="var(--pot)" /><path d="M55.200 168h49.600l-2 10H57.200z" fill="var(--pot-2)" /><path d="M62 173h.01M71 173h.01M80 173h.01M89 173h.01M98 173h.01" stroke="var(--pot-line)" strokeWidth="4" {...fine} /><path d="M59 162q3.500-5 7 0t7 0 7 0 7 0 7 0 7 0" stroke="var(--pot-line)" strokeWidth="1.800" {...fine} /></>;
+    case 'basket':
+      return <><path d="M52 150h56l-4 36q-.5 4-5 4H61q-4.500 0-5-4z" fill="var(--pot)" /><path d="M53 158h54M54 166h52M55 174h50M56 182h48" stroke="var(--pot-2)" strokeWidth="2" {...fine} /><path d="M60 151v7M70 151v7M80 151v7M90 151v7M100 151v7M65 159v7M75 159v7M85 159v7M95 159v7M60.500 167v7M70 167v7M80 167v7M90 167v7M99.500 167v7M65 175v7M75 175v7M85 175v7M95 175v7" stroke="var(--pot-line)" strokeWidth="2" {...fine} /><path d="M48 147q4-5 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0" stroke="var(--pot-rim)" strokeWidth="7" {...fine} /></>;
+    case 'vintage':
+      return <><path d="M50 151h60c0 17-9 25-20 27v3h6q4 0 4 5v4H60v-4q0-5 4-5h6v-3c-11-2-20-10-20-27z" fill="var(--pot)" /><path d="M94 151h16c0 17-9 25-20 27v3h6q4 0 4 5v4h-9v-9h-5v-4c7-4 9-14 8-26z" fill="var(--pot-2)" /><path d="M60 154q2 14 11 20M70 154q1 12 5 20M80 154v20M90 154q-1 12-5 20M100 154q-2 14-11 20" stroke="var(--pot-line)" strokeWidth="1.400" {...fine} /><path d="M46 143h68v3q0 6-5 6H51q-5 0-5-6z" fill="var(--pot-rim)" /></>;
+    case 'cup':
+      return <><path d="M108 152c14-4 18 16 1 20" stroke="var(--pot-2)" strokeWidth="4.500" {...fine} /><path d="M48 142h64c0 26-7 43-20 43H68c-13 0-20-17-20-43z" fill="var(--pot)" /><path d="M96 142h16c0 26-7 43-20 43h-8c10-9 13-24 12-43z" fill="var(--pot-2)" opacity="0.6" /><path d="M48.500 148h63" stroke="var(--pot-line)" strokeWidth="2" /><path d="M66 164c-5-6 3-9 4-4 1-5 9-2 4 4l-4 4z" fill="var(--pot-line)" /><path d="M44 185h72q-3 5-10 5H54q-7 0-10-5z" fill="var(--pot-rim)" /></>;
+    case 'enamel':
+      return <><path d="M48 146C40 158 38 172 44 180" stroke="var(--pot-line)" strokeWidth="2" {...fine} /><path d="M49 143h62l-7 44q-.5 3-4 3H60q-3.500 0-4-3z" fill="var(--pot)" /><path d="M94 143h17l-7 44q-.5 3-4 3h-9z" fill="var(--pot-2)" /><path d="M56 187h48q-.5 3-4 3H60q-3.500 0-4-3z" fill="var(--pot-line)" /><path d="M46 143h68" stroke="var(--pot-rim)" strokeWidth="5" {...fine} /><path d="M66 172c0-9 8-12 14-12 0 9-6 14-14 12zM66 172l-4 5" stroke="var(--pot-line)" strokeWidth="1.600" {...fine} /></>;
+    default:
+      return <>{lip}<path d="M52 152h56l-6.500 33q-1 5-6 5H64.500q-5 0-6-5z" fill="var(--pot)" /><path d="M90 152h18l-6.500 33q-1 5-6 5H87z" fill="var(--pot-2)" /></>;
+  }
+}
+
+/** Four-pointed glints around a Golden Bloom. */
+export const Glints = () => (
+  <g fill="var(--glint)" stroke="var(--glint-line)" strokeWidth="0.9" strokeLinejoin="round">
+    {([[28, 34, 1], [133, 46, 0.8], [36, 92, 0.6], [128, 100, 0.9], [112, 16, 0.6]] as const).map(([x, y, s], i) => <path key={x} transform={`translate(${x} ${y}) scale(${s})`} d="M0-9Q1-1 9 0Q1 1 0 9Q-1 1-9 0Q-1-1 0-9Z" className="anim-unfurl" style={at('50% 50%', i * 60)} />)}
+  </g>
+);
+
 export function Bud({ delay = 0 }: { delay?: number }) {
   return (
     <g className="anim-unfurl" style={at('50% 100%', delay)}>

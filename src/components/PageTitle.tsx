@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
+import { Ink } from './Ink';
 
+/** Its handwriting is one of the garden's rewards, see data/decor.ts. */
 export function PageTitle({ over, children, line }: { over?: string; children: ReactNode; line?: string }) {
   return (
     <header className="mb-5 lg:mb-6">
       {over && <p className="text-[15px] text-muted">{over}</p>}
-      <h1 className="font-display text-[34px] leading-[1.12] md:text-[42px]">{children}</h1>
+      <h1 className="font-display text-[34px] leading-[1.12] md:text-[42px]"><Ink>{children}</Ink></h1>
       {line && <p className="mt-1.5 text-[17px] text-muted">{line}</p>}
     </header>
   );

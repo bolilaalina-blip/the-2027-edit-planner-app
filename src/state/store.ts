@@ -1,6 +1,10 @@
 import { produce } from 'immer';
 import { create } from 'zustand';
 import { SLICE_NAMES, emptyData, emptyDay, emptyMonth, emptyWeek, type AppData, type SliceName } from '@/lib/model';
+import { deviceToday } from '@/lib/dates';
+import { settle } from '@/lib/play';
+import { play as playSound } from '@/lib/sound';
+import { tellMoments, type Moment } from './ui';
 import * as db from '@/lib/storage/db';
 
 interface State {
@@ -69,12 +73,21 @@ export async function start() {
     if (s.data === prev.data) return;
     if (s.data.settings.theme !== prev.data.settings.theme) applyTheme(s.data.settings.theme);
     if (fromOtherTab) return;
+    if (s.data.settings.sounds && s.data.garden.awards !== prev.data.garden.awards) playSound('click');
+    clearTimeout(tending);
+    tending = setTimeout(tend, 250);
     for (const n of SLICE_NAMES) if (s.data[n] !== prev.data[n]) dirty.add(n);
     clearTimeout(timer);
     timer = setTimeout(flush, 300);
   });
 
+  let seen = deviceToday();
+  const newDay = () => { if (deviceToday() !== seen) { seen = deviceToday(); tend(); } };
+  setInterval(newDay, 30_000);
+  document.addEventListener('visibilitychange', newDay);
+
   const leaving = () => {
+    tend();
     if (!dirty.size) return;
     db.savePending(patchOf(dirty));
     void flush();
@@ -88,6 +101,33 @@ export async function start() {
     useStore.setState((s) => ({ data: { ...s.data, ...patch } }));
     fromOtherTab = false;
   };
+  tend();
+}
+
+let tending: ReturnType<typeof setTimeout> | undefined;
+/** Lets quests, seals and levels catch up with what was just done. */
+function tend() {
+  clearTimeout(tending);
+  const { data } = useStore.getState();
+  const next = settle(data, deviceToday());
+  if (next === data) return;
+  useStore.setState({ data: next });
+  const news = newsBetween(data, next);
+  if (!news.length) return;
+  tellMoments(news);
+  if (next.settings.sounds) playSound('chime');
+}
+
+/** One card per piece of news. Many seals at once share a card. */
+function newsBetween(a: AppData, b: AppData): Moment[] {
+  const news: Moment[] = [];
+  for (const m of b.play.golden) if (!a.play.golden.includes(m)) news.push({ kind: 'golden', month: m });
+  if (b.play.level > a.play.level) news.push({ kind: 'level', level: b.play.level });
+  for (const k in b.play.challenges) { const c = b.play.challenges[k]!; if (c.doneOn && !a.play.challenges[k]?.doneOn) news.push({ kind: 'challenge', id: c.id, gift: c.gift }); }
+  const seals = Object.keys(b.play.badges).filter((id) => !a.play.badges[id]);
+  if (seals.length > 2) news.push({ kind: 'badges', ids: seals });
+  else for (const id of seals) news.push({ kind: 'badge', id });
+  return news;
 }
 
 /** Import and reset both go through here, and both can be undone once. */

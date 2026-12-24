@@ -1,41 +1,32 @@
 import { useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 
 const VARIANTS = {
-  primary: 'bg-accent text-on-accent border border-accent hover:bg-transparent hover:text-accent',
-  outline: 'border border-control hover:border-accent hover:text-accent',
-  quiet: 'underline decoration-line underline-offset-[6px] hover:decoration-accent hover:text-accent',
+  primary: 'bg-accent text-on-accent hover:brightness-110',
+  outline: 'bg-paper border border-control hover:bg-soft',
+  quiet: 'text-accent hover:bg-soft',
 };
 
 export function Button({ variant = 'primary', className = '', ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof VARIANTS }) {
-  return <button type="button" {...p} className={`inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2 text-[15px] transition-colors duration-150 disabled:opacity-45 ${VARIANTS[variant]} ${className}`} />;
+  return <button type="button" {...p} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 font-semibold transition-colors duration-150 disabled:opacity-45 ${VARIANTS[variant]} ${className}`} />;
 }
 
 export function Card({ title, children, className = '' }: { title?: string; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-[2px] bg-paper p-5 shadow-paper lg:border lg:border-line ${className}`}>
-      {title && <h3 className="mb-3 font-display text-2xl">{title}</h3>}
+    <section className={`rounded-card bg-paper p-4 shadow-card md:p-5 ${className}`}>
+      {title && <h3 className="mb-2 font-display text-[21px]">{title}</h3>}
       {children}
     </section>
   );
 }
 
-/** A loose slip of paper, set down slightly crooked. */
-export function NoteCard({ children, tilt = -0.3 }: { children: ReactNode; tilt?: number }) {
-  return (
-    <div className="rounded-[2px] bg-paper p-5 shadow-paper lg:border lg:border-line" style={{ transform: `rotate(${tilt}deg)` }}>
-      {children}
-    </div>
-  );
-}
-
-const control = 'w-full min-h-11 border-0 border-b border-control bg-transparent px-0 py-2 text-base placeholder:text-muted focus:border-accent';
+const control = 'mt-1 w-full min-h-12 rounded-control border border-control bg-paper px-3.5 py-2 text-base placeholder:text-muted';
 
 function Labelled({ label, hint, id, children }: { label: string; hint?: string; id: string; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="text-[13px] text-muted">{label}</label>
+      <label htmlFor={id} className="text-[15px] font-medium">{label}</label>
       {children}
-      {hint && <p id={`${id}-hint`} className="mt-1 font-serif text-[17px] italic text-muted">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="mt-1 text-sm text-muted">{hint}</p>}
     </div>
   );
 }
@@ -71,10 +62,10 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
   const name = useId();
   return (
     <fieldset>
-      <legend className="mb-1 text-[13px] text-muted">{label}</legend>
-      <div className="flex border border-control">
+      <legend className="mb-1 text-[15px] font-medium">{label}</legend>
+      <div className="flex gap-1 rounded-control bg-line p-1">
         {options.map((o) => (
-          <label key={o.id} className="relative flex min-h-11 flex-1 items-center justify-center px-2 text-center text-[15px] transition-colors duration-150 not-first:border-l not-first:border-control has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+          <label key={o.id} className="relative flex min-h-11 flex-1 items-center justify-center px-2 text-center text-[15px] rounded-[9px] transition-colors duration-150 has-checked:bg-paper has-checked:font-semibold has-checked:shadow-card has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
             <input type="radio" name={name} checked={value === o.id} onChange={() => onChange(o.id)} className="absolute inset-0 cursor-pointer appearance-none outline-none" />
             {o.label}
           </label>

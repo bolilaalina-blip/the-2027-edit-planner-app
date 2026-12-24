@@ -1,42 +1,69 @@
 import { useState } from 'react';
-import { Bloom } from '@/components/bloom/Bloom';
-import { PriorityRow } from '@/components/Stamp';
+import { Bloom, GrowthBar, STAGE_NAMES, type Stage } from '@/components/bloom/Bloom';
+import { CheckRow } from '@/components/Check';
+import { Icon, type IconName } from '@/components/Icon';
+import { PageTitle, SectionTitle } from '@/components/PageTitle';
+import { Ring, toneFor } from '@/components/Ring';
+import { Card } from '@/components/ui';
 import { FIRST_DAY, MONTHS, WEEKDAYS, dayOfYear, deviceToday, isoWeek, parts, plannerToday, weekday } from '@/lib/dates';
-import { EPIGRAPHS } from '@/data/months';
 
 const greeting = (h: number) => (h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening');
+
+// Sample content for the design preview. Phase 2 replaces it with saved data.
+const TASKS = ['Send the project draft', 'Call mum', 'Book a yoga class'];
+const HABITS: { name: string; icon: IconName }[] = [{ name: 'Water', icon: 'drop' }, { name: 'Walk', icon: 'walk' }, { name: 'Read', icon: 'book' }];
+const COMING = [{ name: 'Dentist', days: 3 }, { name: 'Rent', days: 5 }, { name: 'Lena’s birthday', days: 12 }];
 
 export default function Today() {
   const date = plannerToday();
   const { d, m } = parts(date);
-  const early = deviceToday() < FIRST_DAY;
-  const [rows, setRows] = useState([
-    { text: 'Choose one thing to look forward to', done: true },
-    { text: 'Call home', done: false },
-    { text: 'Ten quiet minutes with tea', done: false },
-  ]);
+  const [done, setDone] = useState([true, false, false, true, false, false]);
+  const set = (i: number, v: boolean) => setDone((x) => x.map((y, j) => (i === j ? v : y)));
+  const count = done.filter(Boolean).length;
+  const stage = Math.min(5, count) as Stage;
+
   return (
     <>
-      <div className="flex items-end justify-between gap-2">
-        <div className="min-w-0">
-          <p className="font-serif text-2xl text-muted italic">{greeting(new Date().getHours())}</p>
-          <h1 className="mt-1 font-display leading-[1.08] tracking-[-0.02em]">
-            <span className="block text-[34px] md:text-5xl">{WEEKDAYS[weekday(date)]},</span>
-            <span className="block text-[44px] md:text-[76px]">{d} {MONTHS[m - 1]}</span>
-            <span className="sr-only"> 2027</span>
-          </h1>
-          <p className="mt-4 text-[15px] text-muted">Week {isoWeek(date).week} · Day {dayOfYear(date)} of 365</p>
-        </div>
-        <div className="shrink-0 [&_svg]:h-[132px] [&_svg]:w-auto md:[&_svg]:h-[210px]"><Bloom stage={early ? 0 : 3} close /></div>
-      </div>
-      {early && <p className="mt-6 border-l-2 border-accent pl-4 font-serif text-xl italic">Your year opens on 1 January. Until then, plan ahead and take your time.</p>}
+      <PageTitle over={`${WEEKDAYS[weekday(date)]} ${d} ${MONTHS[m - 1]} · Week ${isoWeek(date).week} · Day ${dayOfYear(date)} of 365`}>{greeting(new Date().getHours())}, Mia</PageTitle>
+      {deviceToday() < FIRST_DAY && <p className="mb-5 rounded-control bg-soft px-4 py-3">Your year opens on 1 January. Until then, plan ahead and take your time.</p>}
 
-      <section className="mt-10">
-        <h2 className="border-b border-accent pb-2 font-display text-[28px]">Top 3</h2>
-        {rows.map((r, i) => <PriorityRow key={r.text} n={i + 1} text={r.text} done={r.done} onToggle={(done) => setRows((x) => x.map((y, j) => (i === j ? { ...y, done } : y)))} />)}
-        <p className="mt-3 text-[13px] text-muted">Sample entries. Yours arrive in phase 2.</p>
-      </section>
-      <p className="mt-12 text-center font-serif text-[26px] leading-snug italic">{EPIGRAPHS[m - 1]}</p>
+      <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
+        <Card className="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-3 md:row-span-2 md:grid-cols-1 md:place-items-center md:content-center md:text-center">
+          <div className="w-full max-w-[210px] md:max-w-[230px] [&_svg]:h-auto [&_svg]:w-full"><Bloom stage={stage} /></div>
+          <div className="w-full max-w-[320px]" aria-live="polite">
+            <h2 className="font-display text-[21px] leading-tight md:text-2xl">Your {MONTHS[m - 1]} rose</h2>
+            <p className="mt-1 mb-3 text-[15px] text-muted">{stage === 5 ? 'In full bloom. Look what you grew.' : `${STAGE_NAMES[stage]}. Tick a task or a habit and it grows.`}</p>
+            <GrowthBar stage={stage} />
+          </div>
+        </Card>
+
+        <Card title="Top 3 today">
+          <div className="divide-y divide-dashed divide-line">{TASKS.map((t, i) => <CheckRow key={t} text={t} done={done[i]!} onToggle={(v) => set(i, v)} />)}</div>
+        </Card>
+
+        <section>
+          <SectionTitle>Habits</SectionTitle>
+          <div className="grid grid-cols-3 gap-2.5">
+            {HABITS.map((h, i) => (
+              <button key={h.name} type="button" role="checkbox" aria-checked={done[i + 3]} onClick={() => set(i + 3, !done[i + 3])} className="grid min-h-22 place-content-center justify-items-center gap-1.5 rounded-card bg-paper shadow-card transition-colors duration-150 aria-checked:bg-soft aria-checked:font-semibold">
+                <Icon name={h.icon} size={26} />{h.name}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="md:col-span-2 md:order-first">
+          <SectionTitle aside="Sample entries">Coming up</SectionTitle>
+          <ul className="grid grid-cols-3 gap-2.5 md:gap-4">
+            {COMING.map((c) => (
+              <li key={c.name} className="rounded-card bg-paper p-3 shadow-card md:flex md:items-center md:gap-4 md:p-4">
+                <Ring days={c.days} />
+                <p className="mt-1.5 leading-snug md:mt-0"><span className="font-display text-2xl" style={{ color: toneFor(c.days) }}>{c.days}</span> <span className="text-sm text-muted">days</span><span className="block text-[15px] font-medium">{c.name}</span></p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </>
   );
 }

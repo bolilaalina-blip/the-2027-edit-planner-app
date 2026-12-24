@@ -1,11 +1,12 @@
 import { create } from 'zustand';
 import type { WeekStart } from '@/lib/dates';
 
-export type Theme = 'cream' | 'midnight' | 'blush';
+export type Theme = 'rose' | 'sage' | 'lavender' | 'midnight';
 export const THEMES: { id: Theme; label: string; note: string }[] = [
-  { id: 'cream', label: 'Cream', note: 'The original print' },
-  { id: 'midnight', label: 'Midnight Edit', note: 'For evenings' },
-  { id: 'blush', label: 'Blush', note: 'A softer light' },
+  { id: 'rose', label: 'Rose', note: 'Warm and soft' },
+  { id: 'sage', label: 'Sage', note: 'Fresh and calm' },
+  { id: 'lavender', label: 'Lavender', note: 'Light and dreamy' },
+  { id: 'midnight', label: 'Midnight', note: 'For evenings' },
 ];
 
 interface Prefs {
@@ -33,7 +34,7 @@ function load(): Partial<Pick<Prefs, 'theme' | 'weekStart' | 'coverOpened'>> {
 }
 
 export const usePrefs = create<Prefs>()((set) => ({
-  theme: 'cream',
+  theme: 'rose',
   weekStart: 'mon',
   coverOpened: false,
   ...load(),

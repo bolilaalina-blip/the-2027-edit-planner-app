@@ -1,6 +1,6 @@
 # The 2027 Edit: Phase 0 plan
 
-Status: the Phase 1 visual style was rejected. A new style is being chosen (design/styles.html); sections 6 and 10 will be rewritten after that.
+Status: Phase 1 rebuilt in the Rose style, ready for review.
 
 ## 1. Stack
 
@@ -176,70 +176,27 @@ kept as one undo copy.
 
 ## 5. Components
 
-- **Layout:** AppShell, Cover, Ribbon, SideTabs, BottomBar, RunningHeader, PageTurn, Sheet, Dialog
-- **Basics:** Button, IconButton, Card, NoteCard (tilt), RuledPaper, Field, TextArea, Select, Toggle, Segmented, Chip, Toast, EmptyState, Icon
-- **Planner:** Stamp, PriorityRow, TaskRow, QuickAdd, TimeBlocks, DayStrip, MonthGrid, MiniMonth, HabitGrid, YearStamps
+- **Layout:** AppShell (sidebar and bottom bar), Cover, PageTitle, SectionTitle, Sheet, Dialog
+- **Basics:** Button, IconButton, Card, RuledArea, Field, TextArea, Select, Toggle, Segmented, Chip, Toast, EmptyState, Icon
+- **Planner:** CheckRow, Ring, QuickAdd, TimeBlocks, DayStrip, MonthGrid, MiniMonth, HabitGrid, YearStamps
 - **Charts (SVG):** PlateChart, LineDots, YearBars, WheelOfLife, JarProgress, BookShelf
 - **Bloom:** Bloom, Vase, Greenhouse, ResourceTrio, BloomPostcard, LevelBadge, QuestCard, Seal, GardenReport
 
 `<Bloom flower stage progress variant? grafts? resting? size />` takes props only and knows nothing about the store.
 
-## 6. Design tokens
+## 6. Design: Rose
 
-### Colour
+A sister to the student planner: dotted background, soft rounded cards, a pink accent and a flower in a terracotta pot.
+It replaces the Cream Editorial direction of the original brief (cover frame, ribbon, side tabs, paper grain, Bodoni).
 
-| Token | Cream | Midnight Edit | Blush |
-|---|---|---|---|
-| `--bg` | `#F2EDE5` | `#171012` | `#F6E7E3` |
-| `--paper` | `#FBF8F3` | `#221719` | `#FDF6F3` |
-| `--ink` | `#20201E` | `#F2E9E1` | `#2A1D1F` |
-| `--accent` | `#702D3D` | `#D98A9A` | `#7A2E42` |
-| `--cherry` | `#A3243B` | `#E8738A` | `#A3243B` |
-| `--on-accent` | `#FBF8F3` | `#171012` | `#FDF6F3` |
-| `--text-muted` | `#6F6252` | `#B8A698` | `#75595A` |
-| `--olive-text` | `#5F6155` | `#A9AC9A` | `#5C5E52` |
-| `--control` (input borders, icons) | `#8C7D6B` | `#86706F` | `#97797A` |
-| `--line` (decorative only) | `#C4B5A2` | `#4A3436` | `#DDBFBA` |
-| `--blush` | `#E8CFCB` | `#4B2A32` | `#EBCBC6` |
-
-Measured contrast, lowest value against page or card:
-
-| Pair | Cream | Midnight | Blush | Needed |
-|---|---|---|---|---|
-| Ink | 14.00 | 14.54 | 13.49 | 4.5 |
-| Accent | 8.45 | 6.68 | 7.60 | 4.5 |
-| Cherry | 6.27 | 6.02 | 6.08 | 4.5 |
-| Muted text | 5.08 | 7.43 | 5.24 | 4.5 |
-| Olive text | 5.42 | 7.52 | 5.49 | 4.5 |
-| Control borders | 3.43 | 3.79 | 3.27 | 3.0 |
-
-Two colours in the brief fail AA as text on cream: taupe `#C4B5A2` (1.72) and olive `#77796C` (3.81). Both stay for
-lines and fills. Darker relatives, `--text-muted` and `--olive-text`, carry the text.
-
-### Type
-
-| Role | Font | Size, phone to desktop |
-|---|---|---|
-| Cover numeral | Bodoni Moda | 120 to 320 px |
-| Page title, big date | Bodoni Moda | 36 to 64 |
-| Section title | Bodoni Moda | 24 to 30 |
-| Epigraph, captions | Cormorant Garamond italic | 18 to 22 |
-| Body, inputs | DM Sans | 16 (below 16, iOS zooms into inputs) |
-| Labels, data | DM Sans | 13 to 14 |
-| Pen notes | Caveat | 18, a few words at most |
-
-**Font coverage.** The Bodoni Moda and DM Sans packages have no Cyrillic; Cormorant Garamond and Caveat do. A name or
-note typed in Ukrainian will therefore use Cormorant in headings and the system font in body text.
-
-### Shape, space, motion
-
-- Spacing: 4, 8, 12, 16, 24, 32, 48, 72
-- Corners: 2 px on cards, round only on stamps
-- Shadow: `0 1px 2px` plus `0 6px 18px`, both ink at 6% opacity
-- Tilt: -0.3 or 0.3 degrees, notes and stickers only
-- Tap target: 44 px minimum
-- Breakpoints: 360 base, 768 tablet, 1100 desktop
-- Motion: 160 ms fade, 220 ms stamp and page, 750 ms unfurl; none under `prefers-reduced-motion`
+- **Colours** live in `src/styles/themes.css`. Themes: Rose (default), Sage, Lavender, Midnight. Every text pair is at
+  least 4.5:1 and every control border at least 3:1 in all four.
+- **Type:** Gloock for headings and numbers, Figtree for everything else, 16 px in inputs. Neither font covers Ukrainian
+  letters, so Cyrillic text uses the device's own font.
+- **Shape:** cards 18 px, controls 12 px, buttons fully round, tap targets at least 44 px.
+- **Layout:** left sidebar from 1000 px, bottom bar below that.
+- **Motion:** 200 ms page, 220 ms tick, 700 ms unfurl, slow sway; none under `prefers-reduced-motion`.
+- **Kept from the brief:** Bloom, Greenhouse (pots on a shelf), Year in Stamps, original monthly lines, no emoji, no stock art.
 
 ## 7. Bloom: starting numbers
 
@@ -278,7 +235,7 @@ note typed in Ukrainian will therefore use Cormorant in headings and the system 
 
 | Phase | Result to review |
 |---|---|
-| 1 Skeleton | Cover, ribbon, navigation, 3 themes, UI kit page, first flower drawing; screenshots at 360, 820 and 1440 px |
+| 1 Skeleton | Cover, navigation, 4 themes, UI kit page, first flower drawing; screenshots at 360, 820 and 1440 px |
 | 2 Core | Onboarding, Today, Week, Month, Year, settings, export/import; date and storage tests |
 | 3a Habits, Wellbeing, Bloom | 12 flowers, 6 stages, Greenhouse, Bloom Day, Year in Stamps |
 | 3b Gamification | XP, 60 quests, 30 challenges, about 40 badges, unlocks, Garden Report, limit tests |

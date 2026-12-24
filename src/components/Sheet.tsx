@@ -15,11 +15,11 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
       aria-label={title}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-0 mt-auto w-full max-w-none bg-paper p-0 backdrop:bg-[rgb(23_16_18/0.5)] anim-sheet md:m-auto md:w-[480px]"
+      className="m-0 mt-auto w-full max-w-none rounded-t-[26px] bg-paper p-0 shadow-float backdrop:bg-[rgb(42_28_33/0.4)] anim-sheet md:m-auto md:w-[460px] md:rounded-[26px]"
     >
       <div className="px-5 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="font-display text-3xl">{title}</h2>
+          <h2 className="font-display text-[26px]">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="-mr-2 grid h-11 w-11 place-items-center"><Icon name="close" /></button>
         </div>
         {children}

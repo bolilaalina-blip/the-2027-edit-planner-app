@@ -1,18 +1,20 @@
 import { useId } from 'react';
 import { THEMES, usePrefs } from '@/app/prefs';
+import { Bloom } from '@/components/bloom/Bloom';
 
 export function ThemePicker() {
   const { theme, setTheme } = usePrefs();
   const name = useId();
   return (
     <fieldset>
-      <legend className="mb-3 text-[13px] text-muted">Theme</legend>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <legend className="mb-2 text-[15px] font-medium">Theme</legend>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {THEMES.map((t) => (
-          <label key={t.id} data-look={t.id} className="relative flex min-h-20 items-center gap-4 border border-line bg-bg p-4 text-ink has-checked:border-accent has-checked:ring-1 has-checked:ring-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent sm:flex-col sm:items-start">
+          <label key={t.id} data-look={t.id} className="dotted relative rounded-card p-3 text-center text-ink shadow-card has-checked:outline-3 has-checked:outline-accent has-focus-visible:outline-offset-4">
             <input type="radio" name={name} checked={theme === t.id} onChange={() => setTheme(t.id)} className="absolute inset-0 cursor-pointer appearance-none outline-none" />
-            <span aria-hidden="true" className="font-display text-4xl leading-none text-accent">27</span>
-            <span><span className="block">{t.label}</span><span className="font-serif text-[17px] text-muted italic">{t.note}</span></span>
+            <span aria-hidden="true" className="mx-auto block w-20 [&_svg]:h-auto [&_svg]:w-full"><Bloom stage={5} /></span>
+            <span className="mt-1 block font-display text-lg">{t.label}</span>
+            <span className="text-sm text-muted">{t.note}</span>
           </label>
         ))}
       </div>

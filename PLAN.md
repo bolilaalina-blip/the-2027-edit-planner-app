@@ -1,6 +1,14 @@
 # The 2027 Edit: Phase 0 plan
 
-Status: Phase 1 rebuilt in the Rose style, ready for review.
+Status: Phase 2 (onboarding, Today, Week, Month, Year, Settings, backup) ready for review.
+
+**What changed against the plan below (the code is the source of truth, see `src/lib/model.ts`):**
+- One Zustand store with separately saved slices. Types are inferred from the validators, so a backup file and the types cannot drift apart.
+- `settings.hidden` lists the hidden sections. `money`, `goals` and `library` join the schema in phase 4; missing fields fill in with defaults.
+- An award needs the item to be 10 seconds old, not 60, so that quick real tasks count.
+- Full bloom is at 74% of the possible points, counting only the sections in use (`growth.config.ts`).
+- Holiday lists are checked against Easter and weekday rules in tests, but still need a check against government pages (`verified: false`).
+- Time blocks are added by tapping an hour; dragging is not built.
 
 ## 1. Stack
 

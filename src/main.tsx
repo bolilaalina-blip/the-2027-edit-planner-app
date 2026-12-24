@@ -4,7 +4,11 @@ import '@fontsource/gloock/400.css';
 import '@fontsource-variable/figtree/wght.css';
 import './styles/index.css';
 import { App } from './app/App';
-import { startPrefs } from './app/prefs';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { start, useStore } from './state/store';
+import { setCover } from './state/ui';
 
-startPrefs();
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
+void start().then(() => {
+  setCover(useStore.getState().status === 'ready' && !useStore.getState().data.settings.onboarded);
+  createRoot(document.getElementById('root')!).render(<StrictMode><ErrorBoundary><App /></ErrorBoundary></StrictMode>);
+});

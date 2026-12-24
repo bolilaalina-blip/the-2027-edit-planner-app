@@ -1,24 +1,39 @@
 import { lazy } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router';
 import { SECTIONS } from '@/data/sections';
+import { useStore } from '@/state/store';
 import { AppShell } from './AppShell';
 
 const Today = lazy(() => import('@/features/today/Today'));
+const Week = lazy(() => import('@/features/week/Week'));
 const Month = lazy(() => import('@/features/month/Month'));
+const Year = lazy(() => import('@/features/year/Year'));
 const Settings = lazy(() => import('@/features/settings/Settings'));
-const Opener = lazy(() => import('@/features/sections/Opener'));
+const Soon = lazy(() => import('@/components/Soon'));
 const Kit = lazy(() => import('@/features/kit/Kit'));
 
 export function App() {
+  const status = useStore((s) => s.status);
+  if (status === 'failed') {
+    return (
+      <div className="dotted grid min-h-dvh place-content-center gap-3 p-6">
+        <h1 className="font-display text-3xl">Your planner could not be opened</h1>
+        <p className="max-w-[46ch]">Your entries were not changed. Close other tabs with the planner and reload this page.</p>
+      </div>
+    );
+  }
   return (
     <HashRouter>
       <Routes>
         <Route element={<AppShell />}>
           <Route path="/today" element={<Today />} />
+          <Route path="/day/:date" element={<Today />} />
+          <Route path="/week/:date?" element={<Week />} />
           <Route path="/month/:mm?" element={<Month />} />
+          <Route path="/year" element={<Year />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/kit" element={<Kit />} />
-          {SECTIONS.filter((s) => s.contents.length).map((s) => <Route key={s.id} path={`${s.path}/*`} element={<Opener section={s} />} />)}
+          {SECTIONS.filter((s) => s.contents.length).map((s) => <Route key={s.id} path={`${s.path}/*`} element={<Soon section={s} />} />)}
           <Route path="*" element={<Navigate to="/today" replace />} />
         </Route>
       </Routes>

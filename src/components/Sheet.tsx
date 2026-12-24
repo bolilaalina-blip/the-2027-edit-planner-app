@@ -9,13 +9,17 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
   }, [open]);
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null;
+    return () => before?.focus?.({ preventScroll: true }); // sheets that unmount still give focus back
+  }, []);
   return (
     <dialog
       ref={ref}
       aria-label={title}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-0 mt-auto w-full max-w-none rounded-t-[26px] bg-paper p-0 shadow-float backdrop:bg-[rgb(42_28_33/0.4)] anim-sheet md:m-auto md:w-[460px] md:rounded-[26px]"
+      className="m-0 mt-auto max-h-[92dvh] w-full overflow-y-auto max-w-none rounded-t-[26px] bg-paper p-0 shadow-float backdrop:bg-[rgb(42_28_33/0.4)] anim-sheet md:m-auto md:w-[460px] md:rounded-[26px]"
     >
       <div className="px-5 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
         <div className="mb-2 flex items-center justify-between">

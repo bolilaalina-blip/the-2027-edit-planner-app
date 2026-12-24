@@ -12,9 +12,9 @@ export interface Section {
 
 export const SECTIONS: Section[] = [
   { id: 'today', path: '/today', label: 'Today', icon: 'today', line: 'One page, one day.', contents: [] },
-  { id: 'week', path: '/week', label: 'Week', icon: 'week', line: 'Seven days, side by side.', phase: '2', contents: ['Weekly focus', 'Seven-day spread', 'Sunday review', 'Carry over what is left'] },
+  { id: 'week', path: '/week', label: 'Week', icon: 'week', line: 'Seven days, side by side.', contents: [] },
   { id: 'month', path: '/month', label: 'Month', icon: 'month', line: 'A chapter at a time.', contents: [] },
-  { id: 'year', path: '/year', label: 'Year', icon: 'year', line: 'The whole garden in one view.', phase: '2 and 3a', contents: ['Twelve small calendars', 'Key dates', 'The Greenhouse', 'Year in Stamps'] },
+  { id: 'year', path: '/year', label: 'Year', icon: 'year', line: 'The whole garden in one view.', contents: [] },
   { id: 'habits', path: '/habits', label: 'Habits', icon: 'habits', line: 'Small steps count.', phase: '3a', contents: ['Your habits', 'The stamp grid', 'Streaks and rest days', 'Ten to start from'] },
   { id: 'money', path: '/money', label: 'Money', icon: 'money', line: 'Know where it goes. Choose where it goes next.', phase: '4', contents: ['This month', 'Subscriptions', 'Savings jars', 'Debt, getting smaller', 'The year in money'] },
   { id: 'goals', path: '/goals', label: 'Goals', icon: 'goals', line: 'Big things, cut into small ones.', phase: '4', contents: ['Three words for 2027', 'Wheel of Life', 'Goals and milestones', 'Quarterly review', 'Year-end review'] },

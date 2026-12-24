@@ -1,0 +1,99 @@
+import { arr, bool, def, match, nullable, num, obj, oneOf, opt, rec, str, type Infer } from './schema';
+
+export const SCHEMA_VERSION = 1;
+
+const DATE = /^2027-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+const date = match(DATE, 'a 2027 date');
+const time = match(/^([01]\d|2[0-3]):[0-5]\d$/, 'a time');
+const level = oneOf(1, 2, 3, 4, 5);
+
+export const SECTION_IDS = ['week', 'month', 'year', 'habits', 'money', 'goals', 'wellbeing', 'library'] as const;
+export type SectionId = (typeof SECTION_IDS)[number];
+export const HABIT_ICONS = ['drop', 'walk', 'book', 'sun', 'leaf', 'wellbeing', 'notes', 'moon'] as const;
+
+const settings = obj({
+  name: def(str, () => ''),
+  theme: def(oneOf('rose', 'sage', 'lavender', 'midnight'), () => 'rose' as const),
+  weekStart: def(oneOf('mon', 'sun'), () => 'mon' as const),
+  currency: def(oneOf('€', '$', '£', '₴', 'zł', 'CA$', 'A$', 'CHF', 'kr', 'Kč'), () => '€' as const),
+  timeFormat: def(oneOf('24', '12'), () => '24' as const),
+  holidays: def(nullable(str), () => null),
+  hidden: def(arr(oneOf(...SECTION_IDS)), () => []),
+  bloom: def(bool, () => true),
+  onboarded: def(bool, () => false),
+  /** Device date of the first launch; scales the first month's target. Can be before 2027. */
+  startedOn: def(match(/^\d{4}-\d\d-\d\d$/, 'a date'), () => '2027-01-01'),
+});
+
+const checkIn = obj({ mood: opt(level), energy: opt(level), sleep: opt(num), water: opt(num) });
+
+const day = obj({
+  top3: def(arr(obj({ id: str, text: str, done: bool, createdAt: num })), () => []),
+  blocks: def(arr(obj({ id: str, start: time, end: time, text: str })), () => []),
+  habits: def(arr(str), () => []),
+  checkIn: def(checkIn, () => ({})),
+  line: def(str, () => ''),
+});
+
+const week = obj({ focus: def(str, () => ''), worked: def(str, () => ''), carry: def(str, () => ''), grateful: def(str, () => '') });
+
+const month = obj({
+  goal: def(str, () => ''),
+  results: def(arr(obj({ id: str, text: str, done: bool })), () => []),
+  wins: def(str, () => ''),
+  lessons: def(str, () => ''),
+  changing: def(str, () => ''),
+});
+
+const task = obj({
+  id: str,
+  text: str,
+  /** null = Later / Brain dump */
+  date: nullable(date),
+  time: opt(time),
+  priority: oneOf(0, 1, 2),
+  repeat: opt(obj({ kind: oneOf('daily', 'days', 'weekly', 'monthly'), days: opt(arr(num)), until: opt(date) })),
+  doneOn: arr(date),
+  createdAt: num,
+});
+
+const event = obj({ id: str, title: str, date, endDate: opt(date), time: opt(time), kind: oneOf('event', 'deadline', 'birthday', 'key') });
+
+const habit = obj({ id: str, name: str, icon: oneOf(...HABIT_ICONS), days: arr(num), startedOn: date, archivedOn: opt(date) });
+
+const garden = obj({
+  awards: def(rec(/^2027-\d\d-\d\d:[a-z]+:[\w-]+$/, obj({ pts: num, at: num })), () => ({})),
+  /** Highest stage each month has reached. It only ever goes up. */
+  stages: def(rec(/^2027-\d\d$/, oneOf(0, 1, 2, 3, 4, 5)), () => ({})),
+});
+
+export const SLICES = {
+  settings: def(settings, () => settings({}, '')),
+  days: def(rec(DATE, day), () => ({})),
+  weeks: def(rec(/^202[67]-\d\d-\d\d$/, week), () => ({})),
+  months: def(rec(/^2027-\d\d$/, month), () => ({})),
+  tasks: def(arr(task), () => []),
+  events: def(arr(event), () => []),
+  habits: def(arr(habit), () => []),
+  garden: def(garden, () => garden({}, '')),
+};
+export const appData = obj(SLICES);
+export type SliceName = keyof typeof SLICES;
+export const SLICE_NAMES = Object.keys(SLICES) as SliceName[];
+
+export type AppData = Infer<typeof appData>;
+export type Settings = Infer<typeof settings>;
+export type Day = Infer<typeof day>;
+export type CheckIn = Infer<typeof checkIn>;
+export type Week = Infer<typeof week>;
+export type Month = Infer<typeof month>;
+export type Task = Infer<typeof task>;
+export type CalendarEvent = Infer<typeof event>;
+export type Habit = Infer<typeof habit>;
+export type Garden = Infer<typeof garden>;
+
+export const emptyData = (): AppData => appData({}, '');
+export const emptyDay = (): Day => day({}, '');
+export const emptyWeek = (): Week => week({}, '');
+export const emptyMonth = (): Month => month({}, '');
+export const newId = () => crypto.getRandomValues(new Uint32Array(2)).reduce((s, n) => s + n.toString(36), '');

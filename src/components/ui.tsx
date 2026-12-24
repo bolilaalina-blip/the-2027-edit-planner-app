@@ -1,19 +1,21 @@
-import { useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { useId, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { Icon, type IconName } from './Icon';
 
 const VARIANTS = {
   primary: 'bg-accent text-on-accent hover:brightness-110',
   outline: 'bg-paper border border-control hover:bg-soft',
   quiet: 'text-accent hover:bg-soft',
+  danger: 'bg-paper border border-control text-(--urgent) hover:bg-soft',
 };
 
 export function Button({ variant = 'primary', className = '', ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof VARIANTS }) {
   return <button type="button" {...p} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 font-semibold transition-colors duration-150 disabled:opacity-45 ${VARIANTS[variant]} ${className}`} />;
 }
 
-export function Card({ title, children, className = '' }: { title?: string; children: ReactNode; className?: string }) {
+export function Card({ title, aside, children, className = '' }: { title?: string; aside?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section className={`rounded-card bg-paper p-4 shadow-card md:p-5 ${className}`}>
-      {title && <h3 className="mb-2 font-display text-[21px]">{title}</h3>}
+      {title && <div className="mb-1.5 flex min-h-8 items-center justify-between gap-3"><h2 className="font-display text-[21px]">{title}</h2>{aside}</div>}
       {children}
     </section>
   );
@@ -39,11 +41,6 @@ export function Field({ label, hint, ...p }: InputHTMLAttributes<HTMLInputElemen
 export function Select({ label, children, ...p }: SelectHTMLAttributes<HTMLSelectElement> & { label: string }) {
   const id = useId();
   return <Labelled {...{ label, id }}><select id={id} {...p} className={control}>{children}</select></Labelled>;
-}
-
-export function RuledArea({ label, ...p }: TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string }) {
-  const id = useId();
-  return <Labelled {...{ label, id }}><textarea id={id} rows={4} {...p} className="ruled block w-full resize-y border-0 bg-transparent p-0 text-base placeholder:text-muted" /></Labelled>;
 }
 
 export function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
@@ -72,5 +69,34 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
         ))}
       </div>
     </fieldset>
+  );
+}
+
+export function IconButton({ label, icon, className = '', ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; icon: IconName }) {
+  return <button type="button" aria-label={label} {...p} className={`grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-soft disabled:opacity-35 ${className}`}><Icon name={icon} size={20} /></button>;
+}
+
+/** One line to type into, with a plus. Enter adds and keeps the cursor for the next one. */
+export function QuickAdd({ label, hint = label, onAdd }: { label: string; hint?: string; onAdd: (text: string) => void }) {
+  const [text, setText] = useState('');
+  return (
+    <form
+      onSubmit={(e) => { e.preventDefault(); if (text.trim()) { onAdd(text.trim()); setText(''); } }}
+      className="mt-1 flex items-center gap-1"
+    >
+      <input value={text} onChange={(e) => setText(e.target.value)} aria-label={label} placeholder={hint} maxLength={200} enterKeyHint="done" className="min-h-11 min-w-0 flex-1 rounded-control bg-transparent text-base placeholder:text-muted" />
+      <IconButton type="submit" label={`${label}: add`} icon="plus" disabled={!text.trim()} className="text-accent" />
+    </form>
+  );
+}
+
+/** Writing space that grows with the text. */
+export function Lines({ label, hideLabel, rows = 2, ...p }: TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string; hideLabel?: boolean }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className={hideLabel ? 'sr-only' : 'text-[15px] font-medium'}>{label}</label>
+      <textarea id={id} rows={rows} maxLength={5000} {...p} className="ruled block w-full resize-none border-0 p-0 text-base [field-sizing:content] placeholder:text-muted" style={{ minHeight: rows * 32 }} />
+    </div>
   );
 }

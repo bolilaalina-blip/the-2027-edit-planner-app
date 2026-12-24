@@ -69,3 +69,28 @@ export function formatLong(date: ISODate) {
   const { d, m, y } = parts(date);
   return `${WEEKDAYS[weekday(date)]}, ${d} ${MONTHS[m - 1]} ${y}`;
 }
+
+export const inYear = (date: ISODate) => date >= FIRST_DAY && date <= LAST_DAY;
+export const clampToYear = (date: ISODate) => (date < FIRST_DAY ? FIRST_DAY : date > LAST_DAY ? LAST_DAY : date);
+export const isRealDate = (s: string) => /^2027-\d\d-\d\d$/.test(s) && addDays(s, 0) === s;
+export const monthKey = (date: ISODate) => date.slice(0, 7);
+
+/** The seven dates of the week that holds `date`. The edges of the year reach into 2026 and 2028. */
+export function weekDates(date: ISODate, start: WeekStart): ISODate[] {
+  const back = start === 'mon' ? weekday(date) : (weekday(date) + 1) % 7;
+  return Array.from({ length: 7 }, (_, i) => addDays(date, i - back));
+}
+
+/** Weeks are stored under their Monday, so changing the week start keeps every note. */
+export const weekKey = (date: ISODate, start: WeekStart) => weekDates(date, start).find((d) => weekday(d) === 0)!;
+
+export function formatShort(date: ISODate) {
+  const { d, m } = parts(date);
+  return `${WEEKDAYS[weekday(date)]!.slice(0, 3)} ${d} ${MONTHS[m - 1]!.slice(0, 3)}`;
+}
+
+export function formatTime(t: string, format: '12' | '24') {
+  if (format === '24') return t;
+  const [h, m] = t.split(':').map(Number) as [number, number];
+  return `${h % 12 || 12}:${pad(m)} ${h < 12 ? 'am' : 'pm'}`;
+}

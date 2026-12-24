@@ -4,7 +4,7 @@ import { Card } from '@/components/ui';
 import type { Section } from '@/data/sections';
 
 /** A section's first page, shown until the section itself is built. */
-export default function Opener({ section }: { section: Section }) {
+export default function Soon({ section }: { section: Section }) {
   return (
     <>
       <PageTitle line={section.line}>{section.label}</PageTitle>

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Bloom, GrowthBar, STAGE_NAMES, type Stage } from '@/components/bloom/Bloom';
-import { CheckRow } from '@/components/Check';
+import { CheckLine } from '@/components/Check';
 import { PageTitle } from '@/components/PageTitle';
 import { Sheet } from '@/components/Sheet';
-import { Button, Card, Field, RuledArea, Segmented, Select, Toggle } from '@/components/ui';
+import { Button, Card, Field, Lines, Segmented, Select, Toggle } from '@/components/ui';
 import { ThemePicker } from '@/features/settings/ThemePicker';
 
 const SWATCHES = ['bg', 'paper', 'ink', 'accent', 'soft', 'leaf', 'petal', 'pot'];
@@ -38,9 +38,9 @@ export default function Kit() {
         <Card title="Colour"><ul className="grid grid-cols-4 gap-3">{SWATCHES.map((s) => <li key={s} className="text-center text-[13px] text-muted"><span className="mx-auto mb-1 block h-12 w-12 rounded-full border border-line" style={{ background: `var(--${s})` }} />{s}</li>)}</ul></Card>
         <Card title="Type"><p className="font-display text-4xl">Gloock 0123</p><p className="mt-2 text-lg">Figtree for everything you read and tap.</p><p className="mt-1 text-sm text-muted">Small notes stay quiet.</p></Card>
         <Card title="Buttons"><div className="flex flex-wrap gap-2.5"><Button onClick={() => setSheet(true)}>Open a sheet</Button><Button variant="outline">Swap</Button><Button variant="quiet">Not today</Button><Button disabled>Unavailable</Button></div></Card>
-        <Card title="Tasks"><CheckRow text="Water the plant" done={done} onToggle={setDone} /></Card>
+        <Card title="Tasks"><ul><CheckLine text="Water the plant" done={done} onToggle={setDone} /></ul></Card>
         <Card title="Fields"><div className="space-y-4"><Field label="Name" placeholder="What should we call you?" hint="Only used to say hello." /><Select label="Currency"><option>€ Euro</option><option>£ Pound</option><option>$ Dollar</option><option>₴ Hryvnia</option><option>zł Złoty</option></Select></div></Card>
-        <Card title="Choices"><div className="space-y-4"><Segmented label="Show" value={seg} onChange={setSeg} options={[{ id: 'mood', label: 'Mood' }, { id: 'habits', label: 'Habits' }, { id: 'tasks', label: 'Tasks' }]} /><Toggle label="Soft sounds" checked={on} onChange={setOn} /><RuledArea label="One line about today" placeholder="Write on the lines" rows={3} /></div></Card>
+        <Card title="Choices"><div className="space-y-4"><Segmented label="Show" value={seg} onChange={setSeg} options={[{ id: 'mood', label: 'Mood' }, { id: 'habits', label: 'Habits' }, { id: 'tasks', label: 'Tasks' }]} /><Toggle label="Soft sounds" checked={on} onChange={setOn} /><Lines label="One line about today" placeholder="Write on the lines" rows={3} /></div></Card>
       </div>
       <Sheet open={sheet} onClose={() => setSheet(false)} title="A sheet">
         <p className="mb-5">It rises from the bottom on a phone and sits in the middle on a desktop.</p>

@@ -10,6 +10,7 @@ const level = oneOf(1, 2, 3, 4, 5);
 export const SECTION_IDS = ['week', 'month', 'year', 'habits', 'money', 'goals', 'wellbeing', 'library'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 export const HABIT_ICONS = ['drop', 'walk', 'book', 'sun', 'leaf', 'wellbeing', 'notes', 'moon'] as const;
+export const HABIT_COLORS = ['rose', 'coral', 'amber', 'green', 'teal', 'plum'] as const;
 
 const settings = obj({
   name: def(str, () => ''),
@@ -20,12 +21,14 @@ const settings = obj({
   holidays: def(nullable(str), () => null),
   hidden: def(arr(oneOf(...SECTION_IDS)), () => []),
   bloom: def(bool, () => true),
+  /** How many gentle days a month may have. */
+  gentleDays: def(oneOf(1, 2), () => 2 as const),
   onboarded: def(bool, () => false),
   /** Device date of the first launch; scales the first month's target. Can be before 2027. */
   startedOn: def(match(/^\d{4}-\d\d-\d\d$/, 'a date'), () => '2027-01-01'),
 });
 
-const checkIn = obj({ mood: opt(level), energy: opt(level), sleep: opt(num), water: opt(num) });
+const checkIn = obj({ mood: opt(level), energy: opt(level), sleep: opt(num), water: opt(num), movement: opt(num), note: opt(str) });
 
 const day = obj({
   top3: def(arr(obj({ id: str, text: str, done: bool, createdAt: num })), () => []),
@@ -33,6 +36,11 @@ const day = obj({
   habits: def(arr(str), () => []),
   checkIn: def(checkIn, () => ({})),
   line: def(str, () => ''),
+  gratitude: def(arr(str), () => []),
+  drained: def(str, () => ''),
+  filled: def(str, () => ''),
+  /** A gentle day pauses every habit without breaking a streak. */
+  gentle: opt(bool),
 });
 
 const week = obj({ focus: def(str, () => ''), worked: def(str, () => ''), carry: def(str, () => ''), grateful: def(str, () => '') });
@@ -59,12 +67,25 @@ const task = obj({
 
 const event = obj({ id: str, title: str, date, endDate: opt(date), time: opt(time), kind: oneOf('event', 'deadline', 'birthday', 'key') });
 
-const habit = obj({ id: str, name: str, icon: oneOf(...HABIT_ICONS), days: arr(num), startedOn: date, archivedOn: opt(date) });
+const habit = obj({
+  id: str,
+  name: str,
+  icon: oneOf(...HABIT_ICONS),
+  color: def(oneOf(...HABIT_COLORS), () => 'rose' as const),
+  /** Weekdays, Monday = 0. All seven when perWeek is set. */
+  days: arr(num),
+  perWeek: opt(num),
+  reminder: opt(str),
+  startedOn: date,
+  archivedOn: opt(date),
+});
 
 const garden = obj({
   awards: def(rec(/^2027-\d\d-\d\d:[a-z]+:[\w-]+$/, obj({ pts: num, at: num })), () => ({})),
   /** Highest stage each month has reached. It only ever goes up. */
   stages: def(rec(/^2027-\d\d$/, oneOf(0, 1, 2, 3, 4, 5)), () => ({})),
+  /** Months whose Bloom Day postcard has been shown. */
+  seen: def(arr(str), () => []),
 });
 
 export const SLICES = {

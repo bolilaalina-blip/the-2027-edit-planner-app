@@ -4,6 +4,7 @@ import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { BOTTOM_IDS, SECTIONS, sectionById, sectionForPath } from '@/data/sections';
 import { Cover } from '@/features/cover/Cover';
+import { BloomDay } from '@/features/garden/BloomDay';
 import { Toast } from '@/components/Toast';
 import { Onboarding } from '@/features/onboarding/Onboarding';
 import { useData } from '@/state/store';
@@ -82,6 +83,7 @@ export function AppShell() {
 
       {!onboarded && <Onboarding hidden={coverOpen} />}
       {coverOpen && <Cover onOpened={() => setCover(false)} />}
+      {!blocked && <BloomDay />}
       <Toast />
     </>
   );

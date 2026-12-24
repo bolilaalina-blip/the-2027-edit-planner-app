@@ -14,6 +14,7 @@ import { eventsOn, openBefore, tasksOn } from '@/lib/tasks';
 import { dayIn, update, useData } from '@/state/store';
 import { toast, useDeviceToday } from '@/state/ui';
 import { CheckInCard } from './CheckInCard';
+import { LaterCard } from '@/features/tasks/LaterCard';
 import { HabitTiles } from './HabitTiles';
 import { Schedule } from './Schedule';
 import { TopThree } from './TopThree';
@@ -41,7 +42,6 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
   const here = eventsOn(events, date);
   const holiday = holidayOn(settings.holidays, date);
   const early = isToday ? openBefore(tasks, date) : [];
-  const later = tasks.filter((t) => t.date === null && (!t.doneOn.length || t.doneOn.includes(date)));
   const coming = [1, 2, 3, 4, 5, 6, 7]
     .map((n) => addDays(date, n))
     .filter((x) => x <= LAST_DAY)
@@ -108,7 +108,7 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
               </ul>
             ) : <p className="rounded-card bg-paper px-4 py-3.5 text-muted shadow-card">Nothing in the next seven days. Birthdays, trips and deadlines will show up here.</p>}
           </section>
-          <Card title="Later"><p className="text-[15px] text-muted">Thoughts without a date. Tap one to give it a day.</p><TaskList tasks={later} date={date} /><QuickAdd label="Get it out of your head" onAdd={(t) => addTask(t, null)} /></Card>
+          <LaterCard date={date} />
           <Card title="One line about today"><Lines hideLabel label="One line about today" rows={2} placeholder="Small is fine." value={line} onChange={(e) => update((x) => { dayIn(x, date).line = e.target.value; })} /></Card>
         </div>
       </div>

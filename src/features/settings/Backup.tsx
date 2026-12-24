@@ -3,7 +3,7 @@ import { Sheet } from '@/components/Sheet';
 import { Button } from '@/components/ui';
 import { deviceToday } from '@/lib/dates';
 import { emptyData, type AppData } from '@/lib/model';
-import { fromBackup, saveFile, summarise, toBackup } from '@/lib/storage/backup';
+import { fromBackup, saveText, summarise, toBackup } from '@/lib/storage/backup';
 import { readUndo } from '@/lib/storage/db';
 import { replaceData, useStore } from '@/state/store';
 import { toast } from '@/state/ui';
@@ -13,7 +13,7 @@ const describe = (d: AppData) => { const s = summarise(d); return [plural(s.days
 
 export async function exportBackup() {
   const t = deviceToday();
-  if (await saveFile(`the-2027-edit-${t}.json`, toBackup(useStore.getState().data, t))) toast('Backup ready');
+  if (await saveText(`the-2027-edit-${t}.json`, toBackup(useStore.getState().data, t))) toast('Backup ready');
 }
 
 export function ImportButton({ label = 'Restore a backup', onDone }: { label?: string; onDone?: () => void }) {
@@ -55,9 +55,9 @@ export function BackupPanel() {
   const refresh = () => void readUndo().then(setUndo, () => setUndo(null));
   useEffect(refresh, []);
   const reset = async () => {
-    const { name, theme, weekStart, currency, timeFormat, holidays, hidden, bloom, onboarded } = data.settings;
+    const { name, theme, weekStart, currency, timeFormat, holidays, hidden, bloom, gentleDays, onboarded } = data.settings;
     const next = emptyData();
-    Object.assign(next.settings, { name, theme, weekStart, currency, timeFormat, holidays, hidden, bloom, onboarded, startedOn: deviceToday() });
+    Object.assign(next.settings, { name, theme, weekStart, currency, timeFormat, holidays, hidden, bloom, gentleDays, onboarded, startedOn: deviceToday() });
     await replaceData(next);
     setAsking(false);
     refresh();

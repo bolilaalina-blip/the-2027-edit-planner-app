@@ -4,10 +4,13 @@ import { deviceToday } from '@/lib/dates';
 
 interface Ui {
   coverOpen: boolean;
+  /** Month key of the postcard on screen. */
+  postcard: string | null;
   toast: { text: string; undo?: () => void; id: number } | null;
 }
-export const useUi = create<Ui>()(() => ({ coverOpen: false, toast: null }));
+export const useUi = create<Ui>()(() => ({ coverOpen: false, postcard: null, toast: null }));
 export const setCover = (coverOpen: boolean) => useUi.setState({ coverOpen });
+export const showPostcard = (postcard: string | null) => useUi.setState({ postcard });
 
 let n = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;

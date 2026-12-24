@@ -32,6 +32,9 @@ export const openBefore = (tasks: Task[], date: ISODate) =>
 export const eventsOn = (events: CalendarEvent[], date: ISODate) =>
   events.filter((e) => e.date <= date && date <= (e.endDate ?? e.date)).sort((a, b) => (a.time ?? '').localeCompare(b.time ?? ''));
 
+/** How much of one day's sun a habit asks for: three times a week is 3/7 of a day. */
+export const dueWeight = (habits: Habit[]) => habits.reduce((s, h) => s + (h.perWeek ? h.perWeek / 7 : 1), 0);
+
 export const habitsOn = (habits: Habit[], date: ISODate) =>
   habits.filter((h) => h.startedOn <= date && (!h.archivedOn || date < h.archivedOn) && h.days.includes(weekday(date)));
 

@@ -31,7 +31,7 @@ export function Onboarding({ hidden }: { hidden: boolean }) {
         <div className="flex gap-1.5" role="img" aria-label={`Step ${step + 1} of 4`}>{[0, 1, 2, 3].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-accent' : 'bg-line'}`} />)}</div>
         <div className="mt-6 flex items-end justify-between gap-3">
           <h1 ref={title} tabIndex={-1} className="font-display text-[32px] leading-[1.12] text-balance outline-none md:text-[42px]">{TITLES[step]}</h1>
-          <div className="w-20 shrink-0 md:w-28 [&_svg]:h-auto [&_svg]:w-full"><Bloom stage={[1, 2, 3, 5][step] as Stage} label="" /></div>
+          <div className="w-20 shrink-0 md:w-28 [&_svg]:h-auto [&_svg]:w-full"><Bloom stage={[1, 2, 3, 5][step] as Stage} still label="" /></div>
         </div>
         <div key={step} className="anim-page flex-1 py-6">
           {step === 0 && (

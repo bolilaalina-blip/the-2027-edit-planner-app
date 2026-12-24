@@ -1,0 +1,12 @@
+/* Each flower keeps its own colours in every theme. The rose has none here: it wears the colours of the theme. */
+[data-flower='snowdrop'] { --petal: #fdfcf6; --petal-2: #e3ead8; --petal-line: #82957a; --heart: #7fa564; }
+[data-flower='violet'] { --petal: #9a84d0; --petal-2: #7a60b8; --petal-line: #4c3791; --heart: #f3c85b; }
+[data-flower='daffodil'] { --petal: #fbdf7c; --petal-2: #f3c94f; --petal-line: #b07c14; --heart: #ef9532; }
+[data-flower='sweetpea'] { --petal: #f6c3d0; --petal-2: #df7296; --petal-line: #b9446a; --heart: #fbe9ec; }
+[data-flower='lily'] { --petal: #fffdf7; --petal-2: #e3ead8; --petal-line: #82957a; --heart: #e9c04a; }
+[data-flower='larkspur'] { --petal: #86a5dc; --petal-2: #6484c6; --petal-line: #3c5a9c; --heart: #fbf7e6; }
+[data-flower='poppy'] { --petal: #e2604a; --petal-2: #c8432f; --petal-line: #8f2519; --heart: #3a2a2e; }
+[data-flower='aster'] { --petal: #d3b0df; --petal-2: #b688c9; --petal-line: #7c4a93; --heart: #f3c246; }
+[data-flower='marigold'] { --petal: #f5aa45; --petal-2: #e68a2b; --petal-line: #ab5510; --heart: #c8631a; }
+[data-flower='chrysanthemum'] { --petal: #cd6679; --petal-2: #ad4359; --petal-line: #701f33; --heart: #e79aa0; }
+[data-flower='hollyrose'] { --petal: #fcf2f0; --petal-2: #eebfc6; --petal-line: #ad6b78; --heart: #e9c04a; --berry: #c2302e; }

@@ -24,13 +24,17 @@
   color-scheme: light;
   --bg: #f2eff9; --dot: #ddd6ee; --paper: #fcfbff; --ink: #231e33;
   --text-muted: #645d7d; --line: #e3ddf1; --control: #8b82a8;
-  --accent: #6a52b3; --soft: #e0d8f5; --on-accent: #ffffff; --shadow: rgb(60 40 120 / 0.18);
+  --accent: #654dae; --soft: #e0d8f5; --on-accent: #ffffff; --shadow: rgb(60 40 120 / 0.18);
   --leaf: #8aa58a; --leaf-2: #728f74; --stem: #647f66;
   --petal: #b6a3e6; --petal-2: #9b84d6; --petal-line: #6a52b3; --heart: #f3cf6b;
   --pot: #b9b3c9; --pot-2: #a29bb6; --pot-rim: #c8c3d5; --soil: #453c55;
   --soon: #96620a; --urgent: #b93a4a;
 }
+/* Habit colours: at least 4.5:1 against paper and against the tick inside. */
+:root { --h-rose: #b0426a; --h-coral: #b04a30; --h-amber: #8d5c0a; --h-green: #3b6b48; --h-teal: #28697a; --h-plum: #6a52b3; }
+
 [data-look='midnight'] {
+  --h-rose: #ec8aa7; --h-coral: #f0937a; --h-amber: #e7b04c; --h-green: #8cc48f; --h-teal: #7cc0d0; --h-plum: #b9a5ee;
   color-scheme: dark;
   --bg: #1b1416; --dot: #30242a; --paper: #261c1f; --ink: #f6e8ea;
   --text-muted: #bfa8ad; --line: #3d2d32; --control: #8d7279;

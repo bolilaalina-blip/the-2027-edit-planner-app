@@ -5,14 +5,16 @@ import { Icon } from '@/components/Icon';
 import { Bloom } from '@/components/bloom/Bloom';
 import { Button, Card, Field, IconButton, Lines, QuickAdd } from '@/components/ui';
 import { holidayOn } from '@/data/holidays';
+import { flowerOf } from '@/data/flowers';
 import { EPIGRAPHS } from '@/data/months';
 import { EventSheet, KINDS, kindOf } from '@/features/events/EventSheet';
 import { LAST_DAY, MONTHS, WEEKDAYS, clampToYear, daysInMonth, formatShort, leadingBlanks, monthKey, parts, toISO, weekday } from '@/lib/dates';
 import { stageOf } from '@/lib/growth';
 import { emptyMonth, newId, type CalendarEvent, type Month as MonthData } from '@/lib/model';
+import { completion, monthRange } from '@/lib/stats';
 import { eventsOn, tasksOn } from '@/lib/tasks';
 import { monthIn, update, useData } from '@/state/store';
-import { useDeviceToday } from '@/state/ui';
+import { showPostcard, useDeviceToday } from '@/state/ui';
 
 const mm = (m: number) => String(m).padStart(2, '0');
 const BLANK = emptyMonth();
@@ -24,6 +26,8 @@ export default function Month() {
   const settings = useData((d) => d.settings);
   const events = useData((d) => d.events);
   const tasks = useData((d) => d.tasks);
+  const habits = useData((d) => d.habits);
+  const allDays = useData((d) => d.days);
   const garden = useData((d) => d.garden);
   const [sheet, setSheet] = useState<{ event?: CalendarEvent } | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -32,6 +36,8 @@ export default function Month() {
   const key = `2027-${mm(ok ? m : 1)}`;
   const month = useData((d) => d.months[key]) ?? BLANK;
   if (!ok) return <Navigate to="/month" replace />;
+
+  const shown = settings.hidden.includes('habits') ? [] : habits.filter((h) => h.startedOn <= toISO(2027, m, daysInMonth(m)) && (!h.archivedOn || h.archivedOn > toISO(2027, m, 1)));
 
   const write = (patch: Partial<MonthData>) => update((d) => { Object.assign(monthIn(d, key), patch); });
   const start = settings.weekStart;
@@ -58,7 +64,7 @@ export default function Month() {
           <h1 className="font-display text-[40px] leading-[1.1] md:text-[56px]">{MONTHS[m - 1]}</h1>
           <p className="mt-1.5 max-w-[34ch] text-[17px] text-muted">{EPIGRAPHS[m - 1]}</p>
         </div>
-        {settings.bloom && <div className="w-20 shrink-0 md:w-28 [&_svg]:h-auto [&_svg]:w-full"><Bloom stage={stageOf(garden, key)} /></div>}
+        {settings.bloom && <div className="w-28 shrink-0 md:w-36 [&_svg]:h-auto [&_svg]:w-full text-center"><Bloom key={key} flower={flowerOf(m).id} stage={stageOf(garden, key)} />{stageOf(garden, key) === 5 && <button type="button" onClick={() => showPostcard(key)} className="min-h-11 rounded-full px-2 text-[15px] font-semibold text-accent hover:bg-soft">Postcard</button>}</div>}
       </header>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-6">
@@ -129,6 +135,17 @@ export default function Month() {
           </Card>
         </div>
       </div>
+
+      {shown.length > 0 && (
+        <Card title="Habits this month" className="mt-5 lg:mt-6" aside={<Link to="/habits" className="-mr-2 flex min-h-11 items-center rounded-full px-3 text-[15px] font-semibold text-accent hover:bg-soft">Open habits</Link>}>
+          <ul className="grid gap-x-8 md:grid-cols-2">
+            {shown.map((h) => {
+              const v = completion(h, allDays, ...monthRange(m), clampToYear(today));
+              return <li key={h.id} className="grid min-h-12 grid-cols-[20px_minmax(0,1fr)_56px_auto] items-center gap-2.5 md:grid-cols-[20px_minmax(0,1fr)_110px_52px]"><span style={{ color: `var(--h-${h.color})` }}><Icon name={h.icon} size={20} /></span><span className="truncate">{h.name}</span><span aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full" style={{ width: `${(v ?? 0) * 100}%`, background: `var(--h-${h.color})` }} /></span><span className="text-right text-sm text-muted">{v === null ? 'Not yet' : `${Math.round(v * 100)}%`}</span></li>;
+            })}
+          </ul>
+        </Card>
+      )}
 
       <Card title="Monthly reset" className="mt-5 lg:mt-6">
         <div className="grid gap-5 md:grid-cols-3">

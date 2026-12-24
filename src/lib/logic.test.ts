@@ -8,7 +8,7 @@ import { fromBackup, toBackup } from './storage/backup';
 import { eventsOn, habitsOn, isDone, moveUnfinished, occursOn, openBefore, tasksOn } from './tasks';
 
 const task = (o: Partial<Task>): Task => ({ id: 't', text: 'Call mum', date: '2027-01-01', priority: 0, doneOn: [], createdAt: 0, ...o });
-const habit = (id: string, days = [0, 1, 2, 3, 4, 5, 6]) => ({ id, name: id, icon: 'drop' as const, days, startedOn: '2027-01-01' });
+const habit = (id: string, days = [0, 1, 2, 3, 4, 5, 6]) => ({ id, name: id, icon: 'drop' as const, color: 'teal' as const, days, startedOn: '2027-01-01' });
 function sample(): AppData {
   const d = emptyData();
   d.settings.name = 'Олена "O" 🌷';

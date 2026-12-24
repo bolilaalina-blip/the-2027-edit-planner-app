@@ -31,9 +31,10 @@ export const summarise = (d: AppData) => ({
   habits: d.habits.length,
 });
 
+export const saveText = (name: string, text: string) => saveFile(new File([text], name, { type: 'application/json' }));
+
 /** The phone's share sheet where files can be shared, a download elsewhere. */
-export async function saveFile(name: string, text: string) {
-  const file = new File([text], name, { type: 'application/json' });
+export async function saveFile(file: File) {
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file] });
@@ -43,7 +44,7 @@ export async function saveFile(name: string, text: string) {
     }
   }
   const url = URL.createObjectURL(file);
-  const a = Object.assign(document.createElement('a'), { href: url, download: name });
+  const a = Object.assign(document.createElement('a'), { href: url, download: file.name });
   document.body.append(a);
   a.click();
   a.remove();

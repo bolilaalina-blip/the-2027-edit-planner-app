@@ -1,6 +1,6 @@
 # The 2027 Edit: Phase 0 plan
 
-Status: Phase 2 (onboarding, Today, Week, Month, Year, Settings, backup) ready for review.
+Status: Phase 3a (Habits, Wellbeing, twelve flowers, Greenhouse, Bloom Day, Year in Stamps) ready for review. Next: 3b, gamification.
 
 **What changed against the plan below (the code is the source of truth, see `src/lib/model.ts`):**
 - One Zustand store with separately saved slices. Types are inferred from the validators, so a backup file and the types cannot drift apart.
@@ -8,6 +8,9 @@ Status: Phase 2 (onboarding, Today, Week, Month, Year, Settings, backup) ready f
 - An award needs the item to be 10 seconds old, not 60, so that quick real tasks count.
 - Full bloom is at 74% of the possible points, counting only the sections in use (`growth.config.ts`).
 - Holiday lists are checked against Easter and weekday rules in tests, but still need a check against government pages (`verified: false`).
+- Gentle days belong to the day (`day.gentle`), not to a single habit, and pause every streak. One or two a month, set in Settings.
+- A check-in and a gratitude line share one daily portion of nutrients, so either is enough.
+- The postcard is encoded with `toDataURL`. `toBlob` hung for seconds in testing.
 - Time blocks are added by tapping an hour; dragging is not built.
 
 ## 1. Stack

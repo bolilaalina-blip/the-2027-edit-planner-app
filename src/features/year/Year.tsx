@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
+import { Greenhouse } from '@/features/garden/Greenhouse';
+import { YearStamps } from '@/features/garden/YearStamps';
 import { Icon } from '@/components/Icon';
 import { PageTitle } from '@/components/PageTitle';
-import { Button, Card, Select } from '@/components/ui';
+import { Button, Card, Segmented, Select } from '@/components/ui';
 import { COUNTRIES, holidayOn } from '@/data/holidays';
 import { EventSheet, KINDS, kindOf } from '@/features/events/EventSheet';
 import { FIRST_DAY, MONTHS, clampToYear, daysInMonth, formatShort, leadingBlanks, toISO, weekday, type WeekStart } from '@/lib/dates';
@@ -11,7 +13,25 @@ import { eventsOn } from '@/lib/tasks';
 import { update, useData } from '@/state/store';
 import { useDeviceToday } from '@/state/ui';
 
+type View = 'greenhouse' | 'stamps' | 'calendar';
+const LINES: Record<View, string> = { greenhouse: 'One flower for every month.', stamps: 'Every day leaves a mark.', calendar: 'Twelve months, all in one view.' };
+
 export default function Year() {
+  const { view: param } = useParams();
+  const navigate = useNavigate();
+  const bloom = useData((d) => d.settings.bloom);
+  const options = [...(bloom ? [{ id: 'greenhouse' as const, label: 'Greenhouse' }] : []), { id: 'stamps' as const, label: 'Stamps' }, { id: 'calendar' as const, label: 'Calendar' }];
+  const view = options.find((o) => o.id === param)?.id ?? options[0]!.id;
+  return (
+    <>
+      <PageTitle line={LINES[view]}>Your 2027</PageTitle>
+      <div className="mb-5 max-w-[480px] [&_legend]:sr-only"><Segmented label="View" value={view} onChange={(v) => navigate(`/year/${v}`, { replace: true })} options={options} /></div>
+      {view === 'greenhouse' ? <Greenhouse /> : view === 'stamps' ? <YearStamps /> : <Calendar />}
+    </>
+  );
+}
+
+function Calendar() {
   const settings = useData((d) => d.settings);
   const events = useData((d) => d.events);
   const today = useDeviceToday();
@@ -21,7 +41,6 @@ export default function Year() {
 
   return (
     <>
-      <PageTitle line="Twelve months, all in one view.">Your 2027</PageTitle>
       <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
         {MONTHS.map((name, i) => <li key={name}><Mini m={i + 1} name={name} start={settings.weekStart} events={events} country={settings.holidays} today={today} /></li>)}
       </ul>

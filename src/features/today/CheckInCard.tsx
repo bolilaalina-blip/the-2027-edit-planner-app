@@ -1,19 +1,19 @@
-import { Card, IconButton } from '@/components/ui';
+import { Card, IconButton, Lines } from '@/components/ui';
 import { deviceToday, type ISODate } from '@/lib/dates';
 import { award } from '@/lib/growth';
 import { emptyDay, type CheckIn } from '@/lib/model';
 import { dayIn, update, useData } from '@/state/store';
 
-const MOODS = ['Low', 'Meh', 'Okay', 'Good', 'Great'];
-const ENERGY = ['Empty', 'Tired', 'Steady', 'Lively', 'Full'];
+export const MOODS = ['Low', 'Meh', 'Okay', 'Good', 'Great'];
+export const ENERGY = ['Empty', 'Tired', 'Steady', 'Lively', 'Full'];
 const MOUTH = ['M13 28q7-7 14 0', 'M13 27q7-3 14 0', 'M13 26h14', 'M13 25q7 4 14 0', 'M12 23q8 10 16 0z'];
 type Level = 1 | 2 | 3 | 4 | 5;
 
 export function setCheckIn(date: ISODate, patch: Partial<CheckIn>) {
   update((d) => {
     const c = dayIn(d, date).checkIn;
-    for (const [k, v] of Object.entries(patch) as [keyof CheckIn, number | undefined][]) {
-      if (v === undefined) delete c[k]; else (c as Record<string, number>)[k] = v;
+    for (const [k, v] of Object.entries(patch) as [keyof CheckIn, number | string | undefined][]) {
+      if (v === undefined) delete c[k]; else (c as Record<string, number | string>)[k] = v;
     }
     if (c.mood || c.energy) award(d, { source: 'checkin', id: 'day', date }, deviceToday());
   });
@@ -34,7 +34,7 @@ function Scale({ label, names, value, onPick, draw }: { label: string; names: st
   );
 }
 
-function Stepper({ label, value, step, max, unit, onChange }: { label: string; value?: number; step: number; max: number; unit: string; onChange: (v: number) => void }) {
+function Stepper({ label, value, step, max, unit, first = step, onChange }: { label: string; value?: number; step: number; first?: number; max: number; unit: string; onChange: (v: number) => void }) {
   const v = value ?? 0;
   return (
     <div role="group" aria-label={label} className="rounded-control bg-bg p-1.5 text-center">
@@ -42,7 +42,7 @@ function Stepper({ label, value, step, max, unit, onChange }: { label: string; v
       <div className="flex items-center justify-between">
         <IconButton label={`${label}: less`} icon="minus" disabled={v <= 0} onClick={() => onChange(Math.max(0, v - step))} />
         <p aria-live="polite" className="leading-none"><span className="font-display text-2xl">{v}</span><span className="block text-[13px] text-muted">{unit}</span></p>
-        <IconButton label={`${label}: more`} icon="plus" disabled={v >= max} onClick={() => onChange(Math.min(max, value === undefined && step < 1 ? 7 : v + step))} />
+        <IconButton label={`${label}: more`} icon="plus" disabled={v >= max} onClick={() => onChange(Math.min(max, value === undefined ? first : v + step))} />
       </div>
     </div>
   );
@@ -50,7 +50,7 @@ function Stepper({ label, value, step, max, unit, onChange }: { label: string; v
 
 const NONE = emptyDay().checkIn;
 
-export function CheckInCard({ date }: { date: ISODate }) {
+export function CheckInCard({ date, full }: { date: ISODate; full?: boolean }) {
   const c = useData((d) => d.days[date]?.checkIn) ?? NONE;
   return (
     <Card title="How are you?">
@@ -59,8 +59,10 @@ export function CheckInCard({ date }: { date: ISODate }) {
         <Scale label="Energy" names={ENERGY} value={c.energy} onPick={(energy) => setCheckIn(date, { energy })} draw={(i) => <><path d="M9 14h20v12H9zM32 18v4" /><path d={`M13 20h${i * 3 + 0.01}`} strokeWidth="6" strokeLinecap="butt" /></>} />
         <div className="grid grid-cols-2 gap-2.5">
           <Stepper label="Water" unit="glasses" step={1} max={20} value={c.water} onChange={(water) => setCheckIn(date, { water })} />
-          <Stepper label="Sleep" unit="hours" step={0.5} max={16} value={c.sleep} onChange={(sleep) => setCheckIn(date, { sleep })} />
+          <Stepper label="Sleep" unit="hours" step={0.5} max={16} first={7} value={c.sleep} onChange={(sleep) => setCheckIn(date, { sleep })} />
+          {full && <div className="col-span-2"><Stepper label="Movement" unit="minutes" step={10} max={300} value={c.movement} onChange={(movement) => setCheckIn(date, { movement })} /></div>}
         </div>
+        {full && <Lines label="Notes" rows={2} placeholder="Symptoms, thoughts, anything worth keeping" value={c.note ?? ''} onChange={(e) => setCheckIn(date, { note: e.target.value || undefined })} />}
       </div>
     </Card>
   );

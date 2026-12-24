@@ -261,8 +261,8 @@ All numbers live in `src/gamification.config.ts`, all texts in `src/data/{quests
 | 1 Skeleton | Cover, navigation, 4 themes, UI kit page, first flower drawing; screenshots at 360, 820 and 1440 px |
 | 2 Core | Onboarding, Today, Week, Month, Year, settings, export/import; date and storage tests |
 | 3a Habits, Wellbeing, Bloom | 12 flowers, 6 stages, Greenhouse, Bloom Day, Year in Stamps |
-| 3b Gamification | XP, 60 quests, 30 challenges, about 40 badges, unlocks, Garden Report, limit tests |
-| 4 Money, Goals, Library | All three sections, plus goals grafted onto the flower |
+| 3b Gamification | XP, 60 quests, 30 challenges, 52 seals, unlocks, Garden Report, limit tests |
+| 4 Money, Goals, Library | Month, savings and year in money; goals, vision, wheel and reviews; books, watchlist and notes; milestones grafted onto the flower |
 | 5 Polish | Offline, print, accessibility, motion, Lighthouse scores |
 | 6 Packaging | Checklist results, README, deployment guide, Etsy screenshots |
 

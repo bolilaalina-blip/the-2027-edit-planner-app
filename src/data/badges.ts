@@ -1,6 +1,7 @@
 import { PLAY } from '@/gamification.config';
 import type { IconName } from '@/components/Icon';
 import { diffDays, parts, weekDates } from '@/lib/dates';
+import { leftOf } from '@/lib/money';
 import type { Habit } from '@/lib/model';
 import { dayStreak, written, type Book } from '@/lib/play/book';
 import { streaks } from '@/lib/stats';
@@ -59,12 +60,19 @@ export function factsOf(b: Book) {
     gentle: days.filter((x) => x.gentle).length,
     quests: Object.values(d.play.quests).reduce((n, q) => n + q.done.length, 0),
     challenges: Object.values(d.play.challenges).filter((c) => c.doneOn).length,
+    milestones: Object.values(d.garden.grafts).filter((g) => g.kind === 'milestone').length,
+    goals: Object.values(d.garden.grafts).filter((g) => g.kind === 'goal').length,
+    quarters: Object.values(d.vision.wheel).filter((w) => Object.keys(w).length === 8).length,
+    books: d.library.books.filter((x) => x.finishedOn && written(x.title)).length,
+    bookGoal: d.library.bookGoal,
+    notes: d.library.notes.filter((n) => written(n.text)).length,
+    jars: d.money.jars.filter((j) => j.doneOn).length,
+    debts: d.money.debts.filter((x) => x.start >= 100 && leftOf(x) <= 0).length,
     seasons: new Set(b.active.map((x) => Math.floor((parts(x).m % 12) / 3))).size,
   };
 }
 export type Facts = ReturnType<typeof factsOf>;
 
-/** Seals for books, savings and goals join when those sections open. */
 export const BADGES: Badge[] = [
   { id: 'firststep', name: 'First Step', hint: 'Make your first entry', goal: 1, count: (f) => f.entries, shape: 'round', color: 'green', mark: 'walk' },
   { id: 'firstbloom', name: 'First Bloom', hint: 'Bring one flower to full bloom', goal: 1, count: (f) => f.blooms, shape: 'scallop', color: 'rose', mark: 'bloom' },
@@ -108,6 +116,15 @@ export const BADGES: Badge[] = [
   { id: 'questbook', name: 'Quest Book', hint: 'Complete 150 quests', goal: 150, count: (f) => f.quests, shape: 'stamp', color: 'plum', mark: 'book' },
   { id: 'sayyes', name: 'Say Yes', hint: 'Complete a weekly challenge', goal: 1, count: (f) => f.challenges, shape: 'arch', color: 'teal', mark: 'goals' },
   { id: 'tenyes', name: 'Ten Times Yes', hint: 'Complete ten weekly challenges', goal: 10, count: (f) => f.challenges, shape: 'ribbon', color: 'amber', mark: '10' },
+  { id: 'bookworm', name: 'Book Worm', hint: 'Finish five books', goal: 5, count: (f) => f.books, shape: 'stamp', color: 'plum', mark: 'book' },
+  { id: 'fullshelf', name: 'Full Shelf', hint: 'Reach your reading goal', goal: 1, count: (f) => Number(!!f.bookGoal && f.bookGoal >= 3 && f.books >= f.bookGoal), shape: 'scallop', color: 'coral', mark: 'library' },
+  { id: 'pageturner', name: 'Margin Notes', hint: 'Keep ten notes', goal: 10, count: (f) => f.notes, shape: 'round', color: 'amber', mark: 'notes' },
+  { id: 'saver', name: 'Saver', hint: 'Fill your first savings jar', goal: 1, count: (f) => f.jars, shape: 'arch', color: 'green', mark: 'money' },
+  { id: 'lighter', name: 'Lighter', hint: 'Pay one debt off', goal: 1, count: (f) => f.debts, shape: 'scallop', color: 'teal', mark: 'leaf' },
+  { id: 'firstgraft', name: 'First Graft', hint: 'Reach a milestone of a goal', goal: 1, count: (f) => f.milestones, shape: 'round', color: 'green', mark: 'year' },
+  { id: 'orchard', name: 'Orchard', hint: 'Reach ten milestones', goal: 10, count: (f) => f.milestones, shape: 'ribbon', color: 'amber', mark: '10' },
+  { id: 'bigwin', name: 'Milestone Petal', hint: 'Complete a yearly goal', goal: 1, count: (f) => f.goals, shape: 'scallop', color: 'rose', mark: 'goals' },
+  { id: 'fullcircle', name: 'Full Circle', hint: 'Fill in your wheel in all four quarters', goal: 4, count: (f) => f.quarters, shape: 'round', color: 'plum', mark: 'repeat' },
   { id: 'fourseasons', name: 'Four Seasons', hint: 'Make an entry in every season', goal: 4, count: (f) => f.seasons, shape: 'scallop', color: 'green', mark: 'year' },
 ];
 export const badgeById = (id: string) => BADGES.find((b) => b.id === id);

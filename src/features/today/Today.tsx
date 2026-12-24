@@ -96,6 +96,7 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
         </div>
 
         <div className="grid gap-5 lg:gap-6">
+          {isToday && deviceDate >= '2027-12-01' && !settings.hidden.includes('goals') && <Link to="/goals/reviews/year" className="flex items-center gap-3 rounded-card bg-soft p-4 hover:brightness-97"><span className="min-w-0 flex-1"><span className="block font-display text-[21px]">Look back at 2027</span><span className="block text-[15px]">Eight gentle questions for the end of the year.</span></span><Icon name="right" size={20} /></Link>}
           {isToday && playOn(settings) && <><SundayReport today={deviceDate} /><QuestCard today={deviceDate} /></>}
           {!settings.hidden.includes('habits') && <HabitTiles date={date} />}
           {!settings.hidden.includes('wellbeing') && <CheckInCard date={date} />}

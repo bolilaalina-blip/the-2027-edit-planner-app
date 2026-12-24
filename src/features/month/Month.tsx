@@ -1,14 +1,18 @@
 import { useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
-import { Check } from '@/components/Check';
+import { Check, CheckLine } from '@/components/Check';
 import { Icon } from '@/components/Icon';
 import { MonthBloom } from '@/components/garden/MonthBloom';
 import { Button, Card, Field, IconButton, Lines, QuickAdd } from '@/components/ui';
 import { holidayOn } from '@/data/holidays';
 import { EPIGRAPHS } from '@/data/months';
 import { EventSheet, KINDS, kindOf } from '@/features/events/EventSheet';
+import { toggleStep } from '@/features/goals/actions';
+import { PlanBar } from '@/features/money/PlanBar';
 import { LAST_DAY, MONTHS, WEEKDAYS, clampToYear, daysInMonth, formatShort, leadingBlanks, monthKey, parts, toISO, weekday } from '@/lib/dates';
+import { stepsIn } from '@/lib/goals';
 import { stageOf } from '@/lib/growth';
+import { monthMoney } from '@/lib/money';
 import { emptyMonth, newId, type CalendarEvent, type Month as MonthData } from '@/lib/model';
 import { completion, monthRange } from '@/lib/stats';
 import { eventsOn, tasksOn } from '@/lib/tasks';
@@ -34,10 +38,13 @@ export default function Month() {
   const ok = Number.isInteger(m) && m >= 1 && m <= 12;
   const key = `2027-${mm(ok ? m : 1)}`;
   const month = useData((d) => d.months[key]) ?? BLANK;
+  const money = useData((d) => d.money);
+  const goals = useData((d) => d.goals);
   if (!ok) return <Navigate to="/month" replace />;
 
   const shown = settings.hidden.includes('habits') ? [] : habits.filter((h) => h.startedOn <= toISO(2027, m, daysInMonth(m)) && (!h.archivedOn || h.archivedOn > toISO(2027, m, 1)));
 
+  const steps = settings.hidden.includes('goals') ? [] : stepsIn(goals, m);
   const write = (patch: Partial<MonthData>) => update((d) => { Object.assign(monthIn(d, key), patch); });
   const start = settings.weekStart;
   const days = start === 'mon' ? WEEKDAYS : [WEEKDAYS[6], ...WEEKDAYS.slice(0, 6)];
@@ -134,6 +141,13 @@ export default function Month() {
           </Card>
         </div>
       </div>
+
+      {!(settings.hidden.includes('money') && !steps.length) && (
+        <div className="mt-5 grid items-start gap-5 md:grid-cols-2 lg:mt-6 lg:gap-6">
+          {!settings.hidden.includes('money') && <Card title="Month budget" aside={<Link to={`/money/${mm(m)}`} className="-mr-2 flex min-h-11 items-center rounded-full px-3 text-[15px] font-semibold text-accent hover:bg-soft hover:text-ink">Open money</Link>}><PlanBar month={key} spent={monthMoney(money, key, today).spent} /></Card>}
+          {steps.length > 0 && <Card title="Steps this month" aside={<Link to="/goals" className="-mr-2 flex min-h-11 items-center rounded-full px-3 text-[15px] font-semibold text-accent hover:bg-soft hover:text-ink">Open goals</Link>}><ul className="divide-y divide-dashed divide-line">{steps.map(({ goal, step }) => <CheckLine key={step.id} text={step.text} meta={goal.title} done={!!step.doneOn} onToggle={(v) => toggleStep(goal.id, step.id, v)} />)}</ul></Card>}
+        </div>
+      )}
 
       {shown.length > 0 && (
         <Card title="Habits this month" className="mt-5 lg:mt-6" aside={<Link to="/habits" className="-mr-2 flex min-h-11 items-center rounded-full px-3 text-[15px] font-semibold text-accent hover:bg-soft hover:text-ink">Open habits</Link>}>

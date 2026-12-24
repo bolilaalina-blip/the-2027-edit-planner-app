@@ -6,7 +6,10 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current!;
-    if (open && !d.open) d.showModal();
+    if (open && !d.open) {
+      d.showModal();
+      d.querySelector<HTMLElement>('[data-first]')?.focus(); // otherwise the close button has the focus
+    }
     if (!open && d.open) d.close();
   }, [open]);
   useEffect(() => {

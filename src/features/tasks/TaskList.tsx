@@ -27,6 +27,8 @@ const PRIORITY = ['', 'Important', 'Must do'];
 
 export function TaskList({ tasks, date, showDate }: { tasks: Task[]; date: ISODate; showDate?: boolean }) {
   const format = useData((d) => d.settings.timeFormat);
+  const goals = useData((d) => d.goals);
+  const goalOf = (step?: string) => step && goals.find((g) => g.milestones.some((m) => m.steps.some((s) => s.id === step)))?.title;
   const [open, setOpen] = useState<Task | null>(null);
   return (
     <>
@@ -38,12 +40,13 @@ export function TaskList({ tasks, date, showDate }: { tasks: Task[]; date: ISODa
             done={isDone(t, date)}
             onToggle={(v) => toggleTask(t.id, date, v)}
             onOpen={() => setOpen(t)}
-            meta={(t.time || t.priority || t.repeat || (showDate && t.date)) ? (
+            meta={(t.time || t.priority || t.repeat || goalOf(t.step) || (showDate && t.date)) ? (
               <>
                 {t.priority > 0 && <span className={t.priority === 2 ? 'font-semibold text-accent' : 'font-semibold'}>{PRIORITY[t.priority]}</span>}
                 {showDate && t.date && <span>{formatShort(t.date)}</span>}
                 {t.time && <span>{formatTime(t.time, format)}</span>}
                 {t.repeat && <span className="flex items-center gap-1"><Icon name="repeat" size={14} />Repeats</span>}
+                {goalOf(t.step) && <span className="flex min-w-0 items-center gap-1"><Icon name="goals" size={14} /><span className="truncate">{goalOf(t.step)}</span></span>}
               </>
             ) : undefined}
           />

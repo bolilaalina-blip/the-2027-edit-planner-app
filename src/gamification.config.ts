@@ -10,7 +10,9 @@ export const PLAY = {
     { name: 'Head Gardener', from: 9500 },
     { name: 'Bloom Keeper', from: 15000 },
   ],
-  xp: { top: 5, task: 2, habit: 3, checkin: 4, review: 15, quest: 8, challenge: 40, badge: 15, golden: 60 },
+  xp: { top: 5, task: 2, habit: 3, checkin: 4, review: 15, quest: 8, challenge: 40, badge: 15, golden: 60, milestone: 25, goal: 80 },
+  /** How many milestones a month's flower can show. All of them count. */
+  graftsShown: 3,
   quests: { perDay: 3, onEasyDays: 1, swaps: 1, noRepeatDays: 6, weakDays: 7 },
   /** A challenge does not come back for this many weeks. */
   challengeRestWeeks: 14,

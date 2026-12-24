@@ -20,6 +20,7 @@ export function xpOf(d: AppData) {
   let total = 0;
   for (const k of keysOf(d.garden)) total += xp[k.split(':')[1] as Source] ?? 0;
   total += Object.values(d.play.challenges).filter((c) => c.doneOn).length * xp.challenge;
+  for (const g of Object.values(d.garden.grafts)) total += xp[g.kind];
   return total + Object.keys(d.play.badges).length * xp.badge + d.play.golden.length * xp.golden;
 }
 export const levelFor = (xp: number) => PLAY.levels.reduce((n, l, i) => (xp >= l.from ? i + 1 : n), 1);
@@ -160,4 +161,10 @@ export function settle(data: AppData, today: ISODate, now = Date.now()): AppData
 export function lookOf(p: Play, month: string) {
   const own = (id: string | undefined) => (id && p.owned.includes(id) ? decorById(id) : undefined);
   return { flower: own(p.wear.flowers[month]), pot: own(p.wear.pots[month])?.id, golden: p.golden.includes(month) };
+}
+
+/** Grafts on a month's flower: up to three branches, and one petal for a finished goal. */
+export function graftsOf(g: AppData['garden'], month: string) {
+  const here = Object.values(g.grafts).filter((x) => x.month === month);
+  return { branches: Math.min(PLAY.graftsShown, here.filter((x) => x.kind === 'milestone').length), petal: here.some((x) => x.kind === 'goal') };
 }

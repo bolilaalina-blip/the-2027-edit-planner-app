@@ -52,11 +52,14 @@
   --soon: #8a5a08; --urgent: #b5372f;
 }
 /* Habit colours: at least 4.5:1 against paper and against the tick inside. */
-:root { --h-rose: #b0426a; --h-coral: #b04a30; --h-amber: #8d5c0a; --h-green: #3b6b48; --h-teal: #28697a; --h-plum: #6a52b3; }
+:root { --h-rose: #b0426a; --h-coral: #b04a30; --h-amber: #8d5c0a; --h-green: #3b6b48; --h-teal: #28697a; --h-plum: #6a52b3;
+  /* Money chart, in this order: checked for colour blindness and contrast on the paper colours. */
+  --m-fixed: #299abe; --m-variable: #90314e; --m-subs: #be7c1c; --m-debt: #7d6ac0; --m-save: #1d6835; }
 
 [data-look='midnight'],
 [data-look='dusk'] {
   --h-rose: #ec8aa7; --h-coral: #f0937a; --h-amber: #e7b04c; --h-green: #8cc48f; --h-teal: #7cc0d0; --h-plum: #b9a5ee;
+  --m-fixed: #05abd7; --m-variable: #b85570; --m-subs: #ce8b32; --m-debt: #7d6ac0; --m-save: #1d7d3e;
   color-scheme: dark;
   --bg: #1b1416; --dot: #30242a; --paper: #261c1f; --ink: #f6e8ea;
   --text-muted: #bfa8ad; --line: #3d2d32; --control: #8d7279;

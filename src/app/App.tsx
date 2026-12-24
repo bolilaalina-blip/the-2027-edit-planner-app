@@ -1,6 +1,5 @@
 import { lazy } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router';
-import { SECTIONS } from '@/data/sections';
 import { useStore } from '@/state/store';
 import { AppShell } from './AppShell';
 
@@ -12,7 +11,9 @@ const Habits = lazy(() => import('@/features/habits/Habits'));
 const Wellbeing = lazy(() => import('@/features/wellbeing/Wellbeing'));
 const Garden = lazy(() => import('@/features/garden/Garden'));
 const Settings = lazy(() => import('@/features/settings/Settings'));
-const Soon = lazy(() => import('@/components/Soon'));
+const Money = lazy(() => import('@/features/money/Money'));
+const Goals = lazy(() => import('@/features/goals/Goals'));
+const Library = lazy(() => import('@/features/library/Library'));
 const Kit = lazy(() => import('@/features/kit/Kit'));
 
 export function App() {
@@ -39,7 +40,9 @@ export function App() {
           <Route path="/garden/:view?" element={<Garden />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/kit" element={<Kit />} />
-          {SECTIONS.filter((s) => s.contents.length).map((s) => <Route key={s.id} path={`${s.path}/*`} element={<Soon section={s} />} />)}
+          <Route path="/money/:view?" element={<Money />} />
+          <Route path="/goals/:view?/:id?" element={<Goals />} />
+          <Route path="/library/:view?/:id?" element={<Library />} />
           <Route path="*" element={<Navigate to="/today" replace />} />
         </Route>
       </Routes>

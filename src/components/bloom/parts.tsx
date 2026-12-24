@@ -71,6 +71,35 @@ export const Glints = () => (
   </g>
 );
 
+const SPRIGS = [['M64 141C54 135 46 128 41 114', 41, 114, -14], ['M96 141C106 135 114 128 119 114', 119, 114, 14], ['M60 142C48 141 36 138 27 129', 27, 129, -42]] as const;
+/** Grafted onto the plant: one budding branch for each milestone, and a petal flower for a finished goal. */
+export function Grafts({ branches, petal }: { branches: number; petal: boolean }) {
+  return (
+    <>
+      {SPRIGS.slice(0, branches).map(([d, x, y, r]) => (
+        <g key={x}>
+          <path d={d} fill="none" stroke="var(--stem)" strokeWidth="2.200" strokeLinecap="round" />
+          <Leaf x={x + (x < 80 ? 9 : -9)} y={y + 14} left={x > 80} s={0.42} r={-20} />
+          <g transform={`translate(${x} ${y}) rotate(${r}) scale(0.62)`}>
+            <path d="M0 0C-9-5-10-15 0-22C10-15 9-5 0 0Z" fill="var(--accent)" />
+            <path d="M0-22C4-14 3-6 0 0C9-5 10-15 0-22Z" fill="var(--on-accent)" opacity="0.28" />
+            <path d="M0 2C-8 0-9-6-7-10Q-3-6 0-9Q3-6 7-10C9-6 8 0 0 2Z" fill="var(--leaf-2)" />
+          </g>
+        </g>
+      ))}
+      {petal && (
+        <g>
+          <path d="M100 142C112 141 124 138 132 128" fill="none" stroke="var(--stem)" strokeWidth="2.200" strokeLinecap="round" />
+          <g transform="translate(133 124)">
+            {[0, 72, 144, 216, 288].map((a) => <path key={a} transform={`rotate(${a})`} d="M0 0C-6-3-6-10 0-12.500C6-10 6-3 0 0Z" fill="var(--accent)" stroke="var(--paper)" strokeWidth="0.900" />)}
+            <circle r="3" fill="var(--heart)" />
+          </g>
+        </g>
+      )}
+    </>
+  );
+}
+
 export function Bud({ delay = 0 }: { delay?: number }) {
   return (
     <g className="anim-unfurl" style={at('50% 100%', delay)}>

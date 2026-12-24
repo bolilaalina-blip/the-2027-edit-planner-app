@@ -106,4 +106,11 @@ export const stageOf = (g: Garden, key: string) => (g.stages[key] ?? 0) as Stage
 export const isResting = (g: Garden, today: ISODate) =>
   stageOf(g, monthKey(today)) > 0 && ![0, 1, 2].some((n) => sum(g, `${addDays(today, -n)}:`) > 0);
 
+/** Adds a finished milestone or goal to this month's flower, once. The same limits apply as for tasks. */
+export function graft(d: AppData, x: { id: string; kind: 'milestone' | 'goal'; text: string; createdAt: number }, today: ISODate, now = Date.now()) {
+  if (d.garden.grafts[x.id] || today < FIRST_DAY || today > LAST_DAY) return;
+  if (x.text.trim().length < GROWTH.limits.minText || now - x.createdAt < GROWTH.limits.minSecondsOpen * 1000) return;
+  d.garden.grafts[x.id] = { month: monthKey(today), kind: x.kind, at: now };
+}
+
 export const weekAwardId = (monday: ISODate) => `w${isoWeek(monday).week}`;

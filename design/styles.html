@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Четыре стиля планера</title>
+<meta name="claude:search" content="Style chooser for a 2027 planner: the same Today screen drawn four ways, a soft dotted card style, a windowsill garden, bright colour blocks and a paper scrapbook. Tick tasks and habits to watch each plant grow. Also: design options, mockups, moodboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400;500;600&family=Gloock&family=Karla:wght@400;500;700&family=Nunito:wght@400;600;700;800&family=Young+Serif&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#241d20;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.top{padding:36px 20px 20px;max-width:1240px;margin:auto}
+.top h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.top p{margin-top:10px;max-width:56ch}
+.jump{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #e6e0e2}
+.jump div{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 12px}
+.jump a{color:inherit;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:grid;place-items:center;border-radius:10px}
+.jump a:hover{background:#f4eff1}
+.st{padding:44px 16px 52px}
+.st>div{max-width:1240px;margin:auto}
+.cap{display:grid;gap:6px;margin-bottom:24px}
+.cap h2{font-size:clamp(28px,5vw,40px);line-height:1.1;font-weight:700}
+.cap p{max-width:62ch}
+.pair{display:grid;gap:36px;justify-content:center;align-items:end;grid-template-columns:minmax(0,390px)}
+.scr{container-type:inline-size;position:relative;overflow:hidden;background:var(--bg);color:var(--ink)}
+.ph{border-radius:38px;border:8px solid #231c1f;height:800px}
+.lp{display:none;border-radius:18px;border:10px solid #231c1f;height:640px}
+@media(min-width:1000px){.pair{grid-template-columns:minmax(0,1fr) 340px}.lp{display:block}.ph{height:720px}}
+.in{height:100%;overflow-y:auto;padding:22px 16px 92px;scrollbar-width:none}
+.in::-webkit-scrollbar{display:none}
+.nav{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);height:68px;background:var(--card);z-index:3;font-size:13px}
+.nav span{display:grid;place-items:center;align-content:center;gap:2px}
+.nav svg,.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .on{color:var(--a);font-weight:700}
+.brand{display:none}
+@container(min-width:600px){
+ .nav{inset:0 auto 0 0;width:168px;height:auto;grid-template-columns:1fr;align-content:start;gap:4px;padding:20px 12px;font-size:15px}
+ .nav span{display:flex;justify-content:start;gap:10px;min-height:44px;padding:0 12px;border-radius:12px}
+ .nav .on{background:var(--a2);color:var(--ink)}
+ .brand{display:block;padding:0 12px 12px;font:20px/1.1 var(--hd)}
+ .in{margin-left:168px;padding:24px 24px 28px}
+}
+.d{font-size:14px;color:var(--mut)}
+.hi{font:32px/1.1 var(--hd);margin:2px 0 16px}
+h3{font:20px/1.2 var(--hd)}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 0}
+.row .t{flex:1}
+.row[aria-pressed=true] .t{text-decoration:line-through;opacity:.72}
+.bx{width:26px;height:26px;border:2px solid var(--mut);border-radius:8px;display:grid;place-items:center;flex:none}
+.bx svg{width:16px;height:16px;fill:none;stroke:var(--aink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+[aria-pressed=true] .bx{background:var(--a);border-color:var(--a)}
+[aria-pressed=true] .bx svg{opacity:1}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:g .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes g{from{transform:scale(.3)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.bar{display:flex;gap:4px;margin-top:10px}.bar i{flex:1;height:7px;border-radius:9px;background:var(--line)}.bar .f{background:var(--leaf)}
+.hs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+/* A */
+.A{--hd:Gloock,Georgia,serif;--bg:#fbf1ef;--card:#fffaf9;--ink:#2a1c21;--mut:#745c62;--line:#efdcd9;--a:#b84a6d;--a2:#f4d6dc;--aink:#fff;--leaf:#6f9a6a}
+.stA{background:#f4d6dc}
+.A .scr,.A.scr{background:var(--bg) radial-gradient(#ecd3d1 1.1px,transparent 1.3px) 0 0/18px 18px;font-family:Figtree,sans-serif}
+.A .c{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px #78283c2e,0 6px 16px -8px #78283c2e}
+.A .g{display:grid;gap:18px}
+.A .pl{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:center}.A .pl svg{width:116px;height:145px}
+.A h3{margin-bottom:8px}.A .pl h3{margin-bottom:4px}
+.A .row+.row{border-top:1px dashed var(--line)}
+.A .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.A .rg .c{padding:12px;font-size:14px;line-height:1.3}
+.A .rg b{font:24px/1.2 var(--hd);display:block;margin-top:4px}.A .rg svg{width:42px;height:42px;display:block}
+.A .hs button{background:var(--card);border-radius:16px;min-height:82px;display:grid;place-items:center;align-content:center;gap:4px;box-shadow:0 1px 2px #78283c2e;font-size:15px}
+.A .hs [aria-pressed=true]{background:var(--a2);font-weight:600}
+@container(min-width:600px){.A .g{grid-template-columns:1.25fr 1fr}.A .rs{grid-column:1/-1;order:-1}.A .pl{grid-template-columns:1fr;text-align:center}.A .pl svg{margin:auto;width:170px;height:250px}.A .s2{grid-row:span 2}}
+
+/* B */
+.B{--hd:"Young Serif",Georgia,serif;--bg:#fdf9ec;--card:#fffdf5;--ink:#22352a;--mut:#54675a;--line:#dfe5cf;--a:#2f6b48;--a2:#dcebcf;--aink:#fff;--leaf:#4f8f5b}
+.stB{background:#cfe3c4}
+.B.scr{font-family:Nunito,sans-serif}
+.B .in{padding-top:0;padding-inline:0}
+.B .sc{position:relative;height:350px;overflow:hidden}.B .sc>svg{position:absolute;inset:0;width:100%;height:100%}
+.B .tx{position:relative;padding:20px}.B .tx .d{color:var(--ink)}.B .hi{margin:0;font-size:28px;white-space:nowrap}
+.B .g{position:relative;margin-top:-26px;background:var(--bg);border-radius:28px 28px 0 0;padding:22px 20px 0;display:grid;gap:22px}
+.B h3{margin-bottom:6px;font-size:22px}
+.B .bx{border-radius:50%}
+.B .row{border-bottom:1.5px solid var(--line)}
+.B .hs button{display:grid;justify-items:center;gap:6px;font-weight:700;font-size:15px}
+.B .hs i{width:72px;height:72px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center}
+.B .hs .i{width:30px;height:30px}
+.B .hs [aria-pressed=true] i{background:#f7d774;border-color:#f7d774}
+.B .up{background:#f6dcc8;border-radius:22px;padding:16px 18px}.B .up p{display:flex;justify-content:space-between;padding:5px 0;font-weight:600}
+@container(min-width:600px){.B .in{padding-bottom:0}.B .sc{height:330px}.B .g{grid-template-columns:1fr 1fr;padding:22px 24px}.B .s2{grid-row:span 2}.B .hi{font-size:30px}}
+
+/* C */
+.C{--hd:Fredoka,sans-serif;--bg:#fff;--card:#fff;--ink:#2b1a3d;--mut:#665a75;--line:#ffffff99;--a:#6b3fc4;--a2:#ffe27a;--aink:#fff;--leaf:#2f9e6d}
+.stC{background:#ffe27a}
+.C.scr{font-family:Fredoka,sans-serif;font-size:17px}
+.C h3{font-weight:600;font-size:21px}
+.C .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.C .c{border-radius:26px;padding:16px}
+.C .dt{background:#ff9fc3}.C .dt b{display:block;font-size:84px;line-height:.95;font-weight:600}
+.C .pl{background:#bfeacb;padding:8px;grid-row:span 2;display:grid;place-items:end center}.C .pl svg{width:100%;height:240px}
+.C .md{background:#ffe27a}.C .fc{display:flex;gap:4px;margin-top:8px}.C .fc svg{width:100%;max-width:38px}
+.C .tp{background:#d9c8ff;grid-column:1/-1}.C .bx{border-radius:50%;width:32px;height:32px;border-color:var(--ink);background:#fff}.C [aria-pressed=true] .bx{background:var(--a);border-color:var(--a)}
+.C .hs{grid-column:1/-1}.C .hs button{border-radius:22px;min-height:88px;padding:12px;background:#f1edf5;display:grid;align-content:space-between;font-weight:500}
+.C .hs [aria-pressed=true]:nth-child(1){background:#a9dcff}.C .hs [aria-pressed=true]:nth-child(2){background:#ffc48a}.C .hs [aria-pressed=true]:nth-child(3){background:#ff9fc3}
+.C .hi{font-weight:600}.C .up{background:#ffc48a;grid-column:1/-1}.C .up p{display:flex;justify-content:space-between;padding:3px 0}
+@container(min-width:600px){.C .g{grid-template-columns:1fr 1.15fr 1.7fr;grid-template-areas:"d p t" "m p t" "h h u"}.C .dt{grid-area:d}.C .pl{grid-area:p}.C .md{grid-area:m}.C .tp{grid-area:t}.C .hs{grid-area:h}.C .up{grid-area:u}.C .pl svg{height:300px}.C .fc svg{max-width:32px}.C .hs button{min-height:130px}}
+
+/* D */
+.D{--hd:"Caveat Brush",cursive;--bg:#f7f3e8;--card:#fffdf6;--ink:#2d3047;--mut:#5f6178;--line:#d5d9e6;--a:#cf4b3c;--a2:#ffd9a8;--aink:#fff;--leaf:#5d9b63}
+.stD{background:#e7b98f}
+.D.scr{font-family:Karla,sans-serif;background:#f7f3e8 linear-gradient(#dfe3ee 1px,transparent 1px) 0 0/100% 20px;background-image:linear-gradient(#dde2ee 1px,transparent 1px),linear-gradient(90deg,#dde2ee 1px,transparent 1px);background-size:20px 20px}
+.D h3{font-size:27px}.D .hi{font-size:40px;line-height:1}
+.D .g{display:grid;gap:26px}
+.D .c{position:relative;background:var(--card);padding:20px 18px 16px;box-shadow:0 2px 3px #2d304726,0 10px 18px -12px #2d304766}
+.D .c::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:25px;margin-left:-48px;transform:rotate(-2deg);background:repeating-linear-gradient(45deg,#f2a7a0 0 7px,#f7c3bd 7px 14px);opacity:.92}
+.D .c:nth-child(2n)::before{left:26%;transform:rotate(4deg);background:repeating-linear-gradient(90deg,#9cc9c4 0 6px,#bcdcd8 6px 12px)}
+.D .c:nth-child(1){transform:rotate(-.6deg)}.D .c:nth-child(2){transform:rotate(.5deg)}.D .c:nth-child(3){transform:rotate(-.4deg)}
+.D .pl{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:8px}.D .pl svg{width:130px;height:162px}
+.D .pl p{font:23px/1.1 var(--hd)}
+.D .bx{border-radius:7px 4px 8px 5px;border-color:var(--ink)}
+.D .row{border-bottom:1.5px dashed var(--line)}
+.D .hs button{display:grid;justify-items:center;gap:4px;font:21px/1 var(--hd);min-height:84px}
+.D .hs i{width:56px;height:56px;border:2.500px solid var(--ink);border-radius:52% 48% 55% 45%/48% 55% 45% 52%;display:grid;place-items:center}
+.D .hs [aria-pressed=true] i{background:var(--a2);transform:rotate(-6deg)}
+.D .up p{display:flex;justify-content:space-between;padding:4px 0}.D .up b{font:23px/1.1 var(--hd);color:var(--a)}
+@container(min-width:600px){.D .g{grid-template-columns:1fr 1fr;gap:28px}}
+</style></head><body>
+<header class="top"><h1>Какой стиль ваш?</h1><p>Один и тот же экран Today в четырёх вариантах. Отмечайте задачи и привычки: цветок растёт в каждом стиле по-своему. Содержимое экранов вымышленное.</p></header>
+<nav class="jump" aria-label="Стили"><div><a href="#A">1. Rose</a><a href="#B">2. Garden</a><a href="#C">3. Pop</a><a href="#D">4. Scrap</a></div></nav>
+<div id="root"></div>
+<script>{
+const X={
+A:['1. Rose','Родная сестра студенческого планера: фон в точку, мягкие карточки, розовый акцент, цветок в терракотовом горшке. Планеры будут смотреться как одна серия.'],
+B:['2. Garden','Цветок стоит на подоконнике, за окном сад. Зелёный, сливочный и солнечно-жёлтый. Самый уютный вариант, цветок здесь главный.'],
+C:['3. Pop','Яркие цветные блоки, крупные цифры, цветок с улыбкой. Самый весёлый и заметный на картинках для Etsy и в Stories.'],
+D:['4. Scrap','Бумажный дневник: клетка, цветные ленты, рукописные заголовки, цветок как наклейка. Самый «ручной» вариант.']};
+const S={A:[1,0,0,1,1,0],B:[1,0,0,1,1,0],C:[1,0,0,1,1,0],D:[1,0,0,1,1,0]};
+const T=['Send the project draft','Call mum','Book a yoga class'],H=[['Water','M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],['Walk','M6 4c3 0 4 3 4 6l-1 4H5c-1-4-1-10 1-10zM5 17h4v2a2 2 0 0 1-4 0zM17 7c-3 0-4 3-4 5l1 4h4c1-4 1-9-1-9zM14 18h4v1a2 2 0 0 1-4 0z'],['Read','M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13']];
+const UP=[['Dentist',3,'#c9413a'],['Rent',5,'#b97a10'],['Lena’s birthday',12,'#b84a6d']];
+const N=[['Today','M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M19 5l-1 1M6 18l-1 1'],['Week','M4 5h16v15H4zM4 10h16M9 10v10M15 10v10'],['Month','M4 6h16v14H4zM8 3v5M16 3v5M4 11h16'],['Year','M12 21v-9M12 12c-5 0-6-4-6-7 4 0 6 3 6 7zM12 14c0-4 2-6 6-6 0 4-2 6-6 6z'],['More','M5 12h.01M12 12h.01M19 12h.01']];
+const ic=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const range=n=>Array.from({length:n},(_,i)=>i);
+const rot=(n,f)=>range(n).map(i=>`<g transform="rotate(${360/n*i})">${f}</g>`).join('');
+
+// Plants: n runs from 1 to 7 and 7 is in flower. Stem base sits at (80,142).
+const P={
+A(n){const y=142-n*14;let s=`<path d="M80 144C74 ${144-n*5} 87 ${144-n*9} 80 ${y}" fill="none" stroke="#4d7550" stroke-width="4" stroke-linecap="round"/>`;
+ range(n-1).forEach(i=>{const k=i%2?1:-1;s+=`<g transform="translate(80 ${132-i*13}) scale(${k} 1) rotate(-14)"><path class="grow" d="M0 0C6-15 21-17 30-10C25 3 11 6 0 0Z" fill="${i%2?'#6f9a6a':'#5f8d5f'}"/></g>`});
+ if(n==7)s+=`<g transform="translate(80 ${y-6})"><g class="grow">${rot(5,'<path d="M0 0C-17-9-15-31 0-27C15-31 17-9 0 0Z" fill="#e07d9a" stroke="#c0486c" stroke-width="1.2"/>')}<circle r="7" fill="#f3c85b"/></g></g>`;
+ else if(n>4)s+=`<g transform="translate(80 ${y+3})"><path class="grow" d="M0 0C-10-6-7-18 0-23C7-18 10-6 0 0Z" fill="#e07d9a"/></g>`;
+ return s+`<ellipse cx="80" cy="190" rx="38" ry="5" fill="#ecd3d1"/><path d="M52 148h56l-7 41H59z" fill="#cd8a63"/><path d="M88 148h20l-7 41H86z" fill="#b87450"/><rect x="47" y="139" width="66" height="13" rx="4" fill="#d9976f"/><ellipse cx="80" cy="141" rx="28" ry="3.500" fill="#5b3a2c"/>`},
+B(n){let s='';[[0,1,0],[-17,.74,-9],[18,.82,9]].forEach(([x,k,r],j)=>{const h=n*14*k;s+=`<g transform="translate(${80+x*.5} 146) rotate(${r})"><path d="M0 0Q4 ${-h/2} 0 ${-h}" fill="none" stroke="#3c7a4b" stroke-width="4.500" stroke-linecap="round"/><path d="M0 0C-22 -8-26 ${-h*.62-8}-20 ${-h*.7-10}C-6 ${-h*.5} 0-20 0 0Z" fill="${j%2?'#6bab6c':'#4f8f5b'}"/>`;
+ const c=['#e8735a','#f2b134','#f3a5a0'][j];
+ if(n>3)s+=`<g transform="translate(0 ${-h}) scale(${n==7?1.15:n==6?.85:n==5?.65:.45})"><g class="grow"><path d="M0 4C-20 2-21-22-15-32L-7-22L0-35L7-22L15-32C21-22 20 2 0 4Z" fill="${c}"/><path d="M0 4C-9-3-9-22 0-35C9-22 9-3 0 4Z" fill="#fff" opacity=".24"/></g></g>`;s+='</g>'});
+ return s+`<path d="M50 144h60c2 22-6 44-12 46H62c-6-2-14-24-12-46z" fill="#fffaf0"/><path d="M51 158q7.500 7 15 0t15 0 15 0 13 0l-1.500 11q-6 5-12 0t-14 0-14 0-12 0z" fill="#5c8fb5"/><rect x="46" y="138" width="68" height="10" rx="5" fill="#fffaf0"/>`},
+C(n){const y=146-n*13;let s=`<rect x="75.500" y="${y}" width="9" height="${150-y}" rx="4.500" fill="#2f9e6d"/>`;
+ range(Math.min(6,n-1)).forEach(i=>{const k=i%2?1:-1;s+=`<g transform="translate(80 ${138-i*12}) scale(${k} 1)"><path class="grow" d="M3 0A25 25 0 0 1 28-23A25 25 0 0 1 3 0Z" fill="${i%2?'#46bd87':'#2f9e6d'}"/></g>`});
+ const f=n==7?1:n>4?.5:0;if(f)s+=`<g transform="translate(80 ${y-4}) scale(${f})"><g class="grow">${rot(6,'<circle cy="-21" r="15" fill="#ff5f8f"/>')}<circle r="18" fill="#ffd23f"/><g fill="none" stroke="#2b1a3d" stroke-width="2.800" stroke-linecap="round"><path d="M-6-3v1M6-3v1M-6 5q6 6 12 0"/></g></g></g>`;
+ return s+`<path d="M48 144h64v22a26 26 0 0 1-26 26H74a26 26 0 0 1-26-26z" fill="#6b3fc4"/><circle cx="66" cy="163" r="5" fill="#ffe27a"/><circle cx="82" cy="175" r="5" fill="#ff9fc3"/><circle cx="96" cy="160" r="5" fill="#a9dcff"/>`},
+D(n){const y=142-n*14,L='stroke="#2d3047" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"';let s=`<path d="M80 146C73 ${146-n*5} 88 ${146-n*8} 80 ${y}" fill="none" ${L} style="stroke-width:3.400"/>`;
+ range(n-1).forEach(i=>{const k=i%2?1:-1;s+=`<g transform="translate(80 ${134-i*13}) scale(${k} 1)"><g class="grow"><path d="M0 0C7-17 21-17 29-12C24 2 12 7 0 0Z" fill="#8cc08f" ${L}/><path d="M3-1L18-8" ${L} style="stroke-width:1.600"/></g></g>`});
+ if(n==7)s+=`<g transform="translate(80 ${y-4})"><g class="grow">${rot(9,`<path d="M0-6C-9-15-7-29 1-30C8-28 8-14 0-6Z" fill="#fffdf6" ${L}/>`)}<circle r="10" fill="#f4b942" ${L}/></g></g>`;
+ else if(n>4)s+=`<path class="grow" d="M80 ${y+3}c-11-6-9-17-1-23c9 6 11 16 1 23z" fill="#fffdf6" ${L}/>`;
+ s+=`<path d="M52 147h57l-8 42q-20 4-41 0z" fill="#e8856b" ${L}/><path d="M47 138q33-4 67 0l-2 13q-32 3-63 0z" fill="#f2a08a" ${L}/><path d="M62 170q6-7 12 0t12 0 12-1" fill="none" ${L}/>`;
+ return `<g style="filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 2px #2d304755)">${s}</g>`}};
+const plant=(k,n)=>`<svg viewBox="${k=='C'?'34 14 92 182':k=='A'?'24 14 112 182':'0 0 160 200'}" role="img" aria-label="Цветок, стадия ${n} из 7">${P[k](n)}</svg>`;
+const row=(k,i)=>`<button class="row" data-k="${k}" data-i="${i}" aria-pressed="${!!S[k][i]}"><span class="t">${T[i]}</span><span class="bx"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11l4 4 8-10"/></svg></span></button>`;
+const top3=k=>`<h3>Top 3 today</h3>${[0,1,2].map(i=>row(k,i)).join('')}`;
+const habits=(k,wrap)=>`<div class="hs">${H.map(([n,d],i)=>`<button data-k="${k}" data-i="${i+3}" aria-pressed="${!!S[k][i+3]}">${wrap?`<i>${ic(d)}</i>`:ic(d)}<span>${n}</span></button>`).join('')}</div>`;
+const up=`<h3>Coming up</h3>${UP.map(([n,d])=>`<p><span>${n}</span><b>${d} days</b></p>`).join('')}`;
+const ring=(d,c)=>`<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" fill="none" stroke="#efdcd9" stroke-width="5"/><circle cx="21" cy="21" r="17" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${107*(1-d/16)} 107" transform="rotate(-90 21 21)"/></svg>`;
+const face=(m,on)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${on?'#2b1a3d':'#fff'}"/><path d="M14 16v1M26 16v1M13 ${m<0?28:25}q7 ${m*7} 14 0" fill="none" stroke="${on?'#ffe27a':'#2b1a3d'}" stroke-width="3" stroke-linecap="round"/></svg>`;
+const date='Friday 1 January',hi='<p class="hi">Good morning, Mia</p>';
+const M={
+A:n=>`<p class="d">${date}</p>${hi}<div class="g"><div class="c pl s2">${plant('A',n)}<div><h3>Your January rose</h3><p class="d">${n==7?'In full bloom. Look what you grew.':'Tick a task or habit to grow a leaf.'}</p><div class="bar">${range(7).map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}</div></div></div><section class="rs"><h3>Coming up</h3><div class="rg">${UP.map(([t,d,c])=>`<div class="c">${ring(d,c)}<b style="color:${c}">${d}</b>days<br>${t}</div>`).join('')}</div></section><div class="c">${top3('A')}</div><section><h3>Habits</h3>${habits('A')}</section></div>`,
+B:n=>`<div class="sc"><svg viewBox="0 0 400 336" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="336" fill="#cfe8ee"/><path d="M0 222Q90 150 190 205T400 178V336H0z" fill="#a9cf9a"/><path d="M0 252Q120 200 230 244T400 226V336H0z" fill="#7fb67c"/><g fill="#4f8f5b"><circle cx="38" cy="226" r="22"/><circle cx="66" cy="236" r="16"/><path d="M376 232l-17-60-17 60z"/></g><path d="M200 0V280M0 92H400" stroke="#fffdf5" stroke-width="9"/><rect y="274" width="400" height="62" fill="#fffdf5"/><rect y="286" width="400" height="6" fill="#e6dcc0"/></svg><svg viewBox="0 0 400 336" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Цветок на подоконнике, стадия ${n} из 7"><circle cx="330" cy="142" r="28" fill="#f7d774"/><g transform="translate(146 64) scale(1.16)">${P.B(n)}</g><g transform="translate(66 246)"><path d="M0 0h42v20q0 18-21 18T0 20z" fill="#e8735a"/><path d="M42 6q15 0 13 11T38 28" fill="none" stroke="#e8735a" stroke-width="5"/><path d="M14-8q-5-7 0-14M27-8q-5-7 0-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg><div class="tx"><p class="d">${date}</p>${hi}</div></div><div class="g"><section class="s2">${top3('B')}</section><section><h3 style="margin-bottom:12px">Habits</h3>${habits('B',1)}</section><section class="up">${up}</section></div>`,
+C:n=>`${hi}<div class="g"><div class="c dt">Friday<b>1</b>January</div><div class="c pl">${plant('C',n)}</div><div class="c md"><h3>Mood</h3><div class="fc">${face(-1)}${face(0)}${face(1,1)}</div></div><div class="c tp">${top3('C')}</div>${habits('C')}<div class="c up">${up}</div></div>`,
+D:n=>`<p class="d">${date}</p>${hi}<div class="g" style="padding-top:12px"><div class="c pl">${plant('D',n)}<div><p>${n==7?'It bloomed! All yours.':'Little by little, a little becomes a lot of leaves.'}</p></div></div><div class="c">${top3('D')}</div><div class="c"><h3 style="margin-bottom:10px">Habits</h3>${habits('D',1)}</div><div class="c up">${up}</div></div>`};
+const nav=`<div class="nav" aria-hidden="true"><b class="brand" style="font-weight:400">My 2027</b>${N.map(([n,d],i)=>`<span class="${i?'':'on'}">${ic(d)}${n}</span>`).join('')}</div>`;
+const count=k=>1+S[k].reduce((a,b)=>a+b,0);
+document.getElementById('root').innerHTML=Object.keys(X).map(k=>`<section class="st st${k}" id="${k}"><div><div class="cap"><h2>${X[k][0]}</h2><p>${X[k][1]}</p></div><div class="pair"><div class="scr lp ${k}"><div class="in" data-s="${k}"></div>${nav}</div><div class="scr ph ${k}"><div class="in" data-s="${k}"></div>${nav}</div></div></div></section>`).join('');
+const draw=k=>document.querySelectorAll(`[data-s=${k}]`).forEach(e=>{e.innerHTML=M[k](count(k))});
+Object.keys(X).forEach(draw);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const {k,i}=b.dataset,box=b.closest('[data-s]'),y=box.scrollTop;S[k][i]=S[k][i]?0:1;draw(k);box.scrollTop=y;box.querySelector(`[data-i="${i}"]`).focus({preventScroll:true})});
+}</script></body></html>

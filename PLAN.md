@@ -1,6 +1,6 @@
 # The 2027 Edit: Phase 0 plan
 
-Status: Phase 1 ready for review.
+Status: the Phase 1 visual style was rejected. A new style is being chosen (design/styles.html); sections 6 and 10 will be rewritten after that.
 
 ## 1. Stack
 

@@ -53,6 +53,13 @@ Results and open points: [docs/QA.md](docs/QA.md).
 Opens the planner with the demo year in `shop/demo-year.json` and writes plain screenshots to `shop/out/screens` and
 finished 3000 x 2250 listing pictures to `shop/out/listing`. Texts and layouts are in `shop/listing.mjs`.
 
+## The PDF for buyers and the listing text
+
+    npm run build && npm run buyer-pdf -- https://2027.example.com/
+
+Use the final address. The result is `shop/out/The-2027-Edit.pdf`, with a link and a QR code. Without an address the command
+makes a draft. The listing text, tags and alt texts are in [shop/LISTING.md](shop/LISTING.md).
+
 ## Good to know
 
 - **No sync.** Each browser keeps its own planner. A backup file moves it.

@@ -42,7 +42,7 @@ export const listing = (flowers) => {
       ${[['1', 'Download the PDF', 'It arrives right after your purchase.'], ['2', 'Open your link', 'On a phone, a tablet or a computer.'], ['3', 'Start writing', 'Add it to your home screen like an app.']].map(([n, t, l], i) => `<div class="at" style="left:${90 + i * 450}px;top:225px;width:420px;text-align:center"><p class="big accent" style="font-size:110px">${n}</p><p class="big" style="font-size:42px;margin-top:8px">${t}</p><p class="muted" style="margin-top:12px;font-size:28px">${l}</p></div>`).join('')}
       <div class="at" style="left:90px;top:570px;width:1320px;box-sizing:border-box;background:var(--paper);border-radius:34px;padding:26px 56px;box-shadow:0 14px 36px rgb(60 20 35 / 0.1);display:grid;grid-template-columns:1fr 1fr;column-gap:70px">
         <ul><li>No account and no subscription</li><li>Works offline after the first visit</li><li>Everything you write stays on your device</li></ul>
-        <ul><li>Each device keeps its own planner, there is no automatic sync</li><li>A backup file moves it to a new device</li></ul></div>
+        <ul><li>Each device keeps its own planner, there is no automatic sync</li><li>A backup file moves it to a new device</li><li>Opens in a browser, not in GoodNotes or other note apps</li></ul></div>
       <p class="at muted" style="left:90px;top:1010px;width:1320px;text-align:center">A digital product for the year 2027, in English. Nothing is shipped.</p>`],
   ];
 };

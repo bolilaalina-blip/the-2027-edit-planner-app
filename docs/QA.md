@@ -55,5 +55,5 @@ For example, in the USA 4 July is shown and the day off is Monday 5 July. In Ukr
 - [ ] Final web address chosen and connected ([DEPLOY.md](DEPLOY.md))
 - [ ] The five phone checks in step 4 of that guide
 - [ ] Holiday lists opened on the official pages
-- [ ] PDF for buyers with the final address
+- [ ] PDF for buyers made with the final address (`npm run buyer-pdf`), its link and QR code tried on a phone
 - [ ] Listing says: digital product, no sync between devices, English only

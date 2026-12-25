@@ -1,6 +1,6 @@
 # The 2027 Edit: Phase 0 plan
 
-Status: Phase 3a (Habits, Wellbeing, twelve flowers, Greenhouse, Bloom Day, Year in Stamps) ready for review. Next: 3b, gamification.
+Status: version 1.0.0, all six phases built. Results and open points: `docs/QA.md`.
 
 **What changed against the plan below (the code is the source of truth, see `src/lib/model.ts`):**
 - One Zustand store with separately saved slices. Types are inferred from the validators, so a backup file and the types cannot drift apart.

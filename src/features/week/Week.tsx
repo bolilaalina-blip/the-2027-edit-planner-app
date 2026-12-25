@@ -71,7 +71,7 @@ export default function Week() {
 
       <div className="mb-5 max-w-[640px]"><Field label="Weekly focus" placeholder="If only one thing goes well, let it be…" maxLength={140} value={week.focus} onChange={(e) => write({ focus: e.target.value })} /></div>
 
-      <ol ref={strip} aria-label="Days" tabIndex={0} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pt-1 pb-4 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10 xl:mx-0 xl:grid xl:grid-cols-7 xl:gap-2 xl:overflow-visible xl:px-0">
+      <ol ref={strip} aria-label="Days" tabIndex={0} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pt-1 pb-4 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10 xl:-mx-8 xl:grid xl:grid-cols-7 xl:gap-2 xl:overflow-visible xl:px-0 min-[1600px]:-mx-28">
         {dates.map((x) => <DayColumn key={x} date={x} today={x === today} data={data} />)}
       </ol>
 

@@ -1,14 +1,15 @@
 {
   "name": "the-2027-edit",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run src",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "shots": "node shop/shoot.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",

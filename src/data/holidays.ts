@@ -3,6 +3,7 @@ import type { ISODate } from '@/lib/dates';
 /**
  * Public holidays 2027, national only.
  * TODO before the first sale: check every list against the government page of that country, then set `verified: true`.
+ * December 2026: the dates agree with public sources found by search (see docs/QA.md), but not every government page was opened.
  * Left out on purpose, because they differ by region or are not settled:
  *   Australia: King's Birthday, Labour Day, substitute days for ANZAC Day, Christmas and Boxing Day
  *   Canada: provincial holidays (Family Day, Civic Holiday, Boxing Day)

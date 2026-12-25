@@ -28,7 +28,7 @@ export function GoalPage({ goal: g }: { goal: Goal }) {
     <>
       <Link to="/goals" className="mb-1 -ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 font-semibold text-accent hover:bg-soft hover:text-ink"><Icon name="left" size={18} />All goals</Link>
       <h1 className="sr-only">{g.title}</h1>
-      <textarea aria-label="Goal" value={g.title} rows={1} maxLength={100} onChange={(e) => edit((x) => { x.title = e.target.value.replace(/\n/g, ' '); })} className="mb-4 block w-full resize-none rounded-control bg-transparent font-display text-[34px] leading-[1.15] [field-sizing:content] md:text-[42px]" />
+      <textarea aria-label="Goal" value={g.title} rows={1} maxLength={100} onChange={(e) => edit((x) => { x.title = e.target.value.replace(/\n/g, ' '); })} className="mb-4 block min-h-11 w-full resize-none rounded-control bg-transparent font-display text-[34px] leading-[1.15] [field-sizing:content] md:text-[42px]" />
       <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-6">
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 md:order-2 lg:gap-6">
           <Card>

@@ -72,9 +72,9 @@ export function BackupPanel() {
   const refresh = () => void readUndo().then(setUndo, () => setUndo(null));
   useEffect(refresh, []);
   const reset = async () => {
-    const { name, theme, weekStart, currency, timeFormat, holidays, hidden, bloom, gentleDays, onboarded } = data.settings;
+    const { name, theme, weekStart, currency, timeFormat, holidays, hidden, bloom, gamification, sounds, gentleDays, onboarded } = data.settings;
     const next = emptyData();
-    Object.assign(next.settings, { name, theme, weekStart, currency, timeFormat, holidays, hidden, bloom, gentleDays, onboarded, startedOn: deviceToday() });
+    Object.assign(next.settings, { name, theme, weekStart, currency, timeFormat, holidays, hidden, bloom, gamification, sounds, gentleDays, onboarded, startedOn: deviceToday() });
     await replaceData(next);
     setAsking(false);
     refresh();

@@ -29,6 +29,8 @@ const settings = obj({
   onboarded: def(bool, () => false),
   /** Device date of the first launch; scales the first month's target. Can be before 2027. */
   startedOn: def(match(/^\d{4}-\d\d-\d\d$/, 'a date'), () => '2027-01-01'),
+  /** The last time a backup was saved, or the reminder was put off. */
+  backupOn: opt(match(/^\d{4}-\d\d-\d\d$/, 'a date')),
 });
 
 const checkIn = obj({ mood: opt(level), energy: opt(level), sleep: opt(num), water: opt(num), movement: opt(num), note: opt(str) });

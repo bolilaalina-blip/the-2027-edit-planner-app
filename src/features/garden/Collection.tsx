@@ -28,7 +28,7 @@ export function Collection() {
           <section key={k.id} aria-labelledby={`d-${k.id}`}>
             <h2 id={`d-${k.id}`} className="font-display text-[21px]">{k.title}</h2>
             <p className="mb-3 text-muted">{k.line}</p>
-            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 lg:gap-4">{items.map((x) => <Item key={x.id} x={x} owned={play.owned.includes(x.id)} />)}</ul>
+            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:gap-4 xl:grid-cols-6">{items.map((x) => <Item key={x.id} x={x} owned={play.owned.includes(x.id)} />)}</ul>
           </section>
         );
       })}

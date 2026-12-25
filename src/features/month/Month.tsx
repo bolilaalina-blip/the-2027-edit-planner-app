@@ -8,6 +8,7 @@ import { holidayOn } from '@/data/holidays';
 import { EPIGRAPHS } from '@/data/months';
 import { EventSheet, KINDS, kindOf } from '@/features/events/EventSheet';
 import { toggleStep } from '@/features/goals/actions';
+import { PrintMonth } from '@/features/print/PrintMonth';
 import { PlanBar } from '@/features/money/PlanBar';
 import { LAST_DAY, MONTHS, WEEKDAYS, clampToYear, daysInMonth, formatShort, leadingBlanks, monthKey, parts, toISO, weekday } from '@/lib/dates';
 import { stepsIn } from '@/lib/goals';
@@ -16,7 +17,7 @@ import { monthMoney } from '@/lib/money';
 import { emptyMonth, newId, type CalendarEvent, type Month as MonthData } from '@/lib/model';
 import { completion, monthRange } from '@/lib/stats';
 import { eventsOn, tasksOn } from '@/lib/tasks';
-import { monthIn, update, useData } from '@/state/store';
+import { monthIn, update, useData, useStore } from '@/state/store';
 import { showPostcard, useDeviceToday } from '@/state/ui';
 
 const mm = (m: number) => String(m).padStart(2, '0');
@@ -38,6 +39,7 @@ export default function Month() {
   const ok = Number.isInteger(m) && m >= 1 && m <= 12;
   const key = `2027-${mm(ok ? m : 1)}`;
   const month = useData((d) => d.months[key]) ?? BLANK;
+  const data = useStore((s) => s.data);
   const money = useData((d) => d.money);
   const goals = useData((d) => d.goals);
   if (!ok) return <Navigate to="/month" replace />;
@@ -93,10 +95,11 @@ export default function Month() {
                         const says = [formatShort(date), holiday, ...ev.map((e) => e.title), open ? `${open} ${open === 1 ? 'task' : 'tasks'}` : ''].filter(Boolean).join(', ');
                         return (
                           <td key={c} className="p-0">
-                            <Link to={`/day/${date}`} aria-label={says} aria-current={date === today ? 'date' : undefined} className={`flex h-15 flex-col items-center gap-0.5 overflow-hidden rounded-control p-1 hover:bg-soft md:h-23 md:items-stretch md:p-1.5 ${weekday(date) > 4 || holiday ? 'bg-soft/50' : 'bg-bg/70'}`}>
-                              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-lg ${date === today ? 'bg-accent text-on-accent' : holiday ? 'text-accent' : ''}`}>{d}</span>
-                              <span className="flex gap-1 md:hidden">{ev.slice(0, 3).map((e) => <span key={e.id} className="h-1.5 w-1.5 rounded-full" style={{ background: kindOf(e.kind).dot }} />)}{open > 0 && <span className="h-1.5 w-1.5 rounded-full border border-control" />}</span>
-                              <span className="hidden text-[13px] leading-snug md:block">
+                            <Link to={`/day/${date}`} aria-current={date === today ? 'date' : undefined} className={`relative flex h-15 flex-col items-center gap-0.5 overflow-hidden rounded-control p-1 hover:bg-soft md:h-23 md:items-stretch md:p-1.5 ${weekday(date) > 4 || holiday ? 'bg-soft/50' : 'bg-bg/70'}`}>
+                              <span className="sr-only">{says}</span>
+                              <span aria-hidden="true" className={`grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-lg ${date === today ? 'bg-accent text-on-accent' : holiday ? 'text-accent' : ''}`}>{d}</span>
+                              <span aria-hidden="true" className="flex gap-1 md:hidden">{ev.slice(0, 3).map((e) => <span key={e.id} className="h-1.5 w-1.5 rounded-full" style={{ background: kindOf(e.kind).dot }} />)}{open > 0 && <span className="h-1.5 w-1.5 rounded-full border border-control" />}</span>
+                              <span aria-hidden="true" className="hidden text-[13px] leading-snug md:block">
                                 {holiday && <span className="block truncate text-accent">{holiday}</span>}
                                 {ev.slice(0, 2).map((e) => <span key={e.id} className="flex items-center gap-1"><span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: kindOf(e.kind).dot }} /><span className="truncate">{e.title}</span></span>)}
                                 {ev.length > 2 ? <span className="text-muted">{ev.length - 2} more</span> : open > 0 && !(holiday && ev.length > 1) && <span className="text-muted">{open} {open === 1 ? 'task' : 'tasks'}</span>}
@@ -111,9 +114,11 @@ export default function Month() {
               </table>
             </Card>
           </div>
-          <nav aria-label="Change month" className="mt-4 flex items-center justify-between">
+          <nav aria-label="Change month" className="mt-4 flex items-center justify-between gap-2">
             {m > 1 ? <Link to={`/month/${mm(m - 1)}`} className="group flex items-center gap-3"><span className={arrow}><Icon name="left" size={20} /></span>{MONTHS[m - 2]}</Link> : <span />}
+            <Button variant="quiet" className="px-4 text-[15px]" onClick={() => print()}><Icon name="print" size={18} />Print</Button>
             {m < 12 && <Link to={`/month/${mm(m + 1)}`} className="group flex items-center gap-3">{MONTHS[m]}<span className={arrow}><Icon name="right" size={20} /></span></Link>}
+            {m === 12 && <span className="w-11" />}
           </nav>
         </div>
 
@@ -167,6 +172,7 @@ export default function Month() {
           <Lines label="What I am changing" rows={3} value={month.changing} onChange={(e) => write({ changing: e.target.value })} />
         </div>
       </Card>
+      <PrintMonth m={m} month={month} data={data} />
       {sheet && <EventSheet event={sheet.event} date={monthKey(today) === key && today <= LAST_DAY ? today : toISO(2027, m, 1)} onClose={() => setSheet(null)} />}
     </div>
   );

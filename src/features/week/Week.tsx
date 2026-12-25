@@ -6,6 +6,7 @@ import { PageTitle } from '@/components/PageTitle';
 import { Button, Card, Field, Lines, QuickAdd } from '@/components/ui';
 import { holidayOn } from '@/data/holidays';
 import { kindOf } from '@/features/events/EventSheet';
+import { PrintWeek } from '@/features/print/PrintWeek';
 import { TaskList, addTask } from '@/features/tasks/TaskList';
 import { toggleHabit } from '@/features/today/HabitTiles';
 import { toggleTop } from '@/features/today/TopThree';
@@ -54,12 +55,13 @@ export default function Week() {
   const n = isoWeek(key);
   const [a, b] = [parts(clampToYear(dates[0]!)), parts(clampToYear(dates[6]!))];
   const range = a.m === b.m ? `${a.d} to ${b.d} ${MONTHS[a.m - 1]}` : `${a.d} ${MONTHS[a.m - 1]!.slice(0, 3)} to ${b.d} ${MONTHS[b.m - 1]!.slice(0, 3)}`;
+  const over = n.year < 2027 ? 'The first days of the year' : `Week ${n.week} of 52`;
   const arrow = 'grid h-11 w-11 place-items-center rounded-full bg-paper shadow-card hover:bg-soft';
 
   return (
     <>
       <div className="flex items-start justify-between gap-3">
-        <PageTitle over={n.year < 2027 ? 'The first days of the year' : `Week ${n.week} of 52`}>{range}</PageTitle>
+        <PageTitle over={over}>{range}</PageTitle>
         <nav aria-label="Change week" className="flex shrink-0 gap-2">
           {dates[0]! > FIRST_DAY && <Link to={`/week/${clampToYear(addDays(dates[0]!, -7))}`} aria-label="Previous week" className={arrow}><Icon name="left" size={20} /></Link>}
           {dates[6]! < LAST_DAY && <Link to={`/week/${dates[6]! < LAST_DAY ? addDays(dates[6]!, 1) : LAST_DAY}`} aria-label="Next week" className={arrow}><Icon name="right" size={20} /></Link>}
@@ -76,6 +78,7 @@ export default function Week() {
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <Button variant="outline" disabled={!open} onClick={move}>Move unfinished to next week</Button>
         <span className="text-muted">{open ? `${open} still open. They can wait.` : 'Nothing left open.'}</span>
+        <Button variant="quiet" className="px-4 text-[15px] md:ml-auto" onClick={() => print()}><Icon name="print" size={18} />Print the week</Button>
       </div>
 
       <Card title="Weekly review" className="mt-6">
@@ -86,6 +89,7 @@ export default function Week() {
           <Lines label="One thing I am grateful for" value={week.grateful} onChange={(e) => write({ grateful: e.target.value })} rows={3} />
         </div>
       </Card>
+      <PrintWeek title={range} over={over} dates={dates} week={week} data={data} />
     </>
   );
 }

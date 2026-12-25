@@ -36,10 +36,10 @@ export function Greenhouse() {
             const resting = current && today >= FIRST_DAY && isResting(garden, today);
             return (
               <li key={name} className="border-line [&:not(:nth-child(3n))]:border-r md:[&:nth-child(3n)]:border-r md:[&:nth-child(4n)]:border-r-0! lg:[&:nth-child(4n)]:border-r! lg:[&:nth-child(6n)]:border-r-0!">
-                <Link to={`/month/${key.slice(5)}`} aria-label={`${name}: ${flower.golden ? 'golden ' : ''}${flower.name}, ${STAGE_NAMES[stage]}${resting ? ', resting' : ''}`} className="group flex h-full flex-col text-center">
+                <Link to={`/month/${key.slice(5)}`} aria-label={`${name} ${flower.golden ? 'golden ' : ''}${flower.name}, ${STAGE_NAMES[stage]}${resting ? ', resting' : ''}`} className="group flex h-full flex-col text-center">
                   <span className="mx-auto block w-full max-w-[150px] flex-1 px-1 pt-3 transition-transform duration-200 group-hover:-translate-y-1 md:px-3 [&_svg]:-mb-[5%] [&_svg]:h-auto [&_svg]:w-full"><MonthBloom month={key} stage={stage} resting={resting} label="" /></span>
                   <span className="relative border-t-[7px] border-(--pot-rim) bg-(--soft)/60 px-1 py-2 leading-tight">
-                    <span className={`inline-block rounded-full px-2 font-display text-[17px] ${current ? 'bg-accent text-on-accent' : ''}`}><span className="sm:hidden">{name.slice(0, 3)}</span><span className="hidden sm:inline">{name}</span></span>
+                    <span className={`inline-block rounded-full px-1.5 font-display text-[15px] sm:px-2 sm:text-[17px] ${current ? 'bg-accent text-on-accent' : ''}`}>{name}</span>{' '}
                     <span className="mt-0.5 block text-[13px] text-balance text-ink">{flower.name}</span>
                   </span>
                 </Link>

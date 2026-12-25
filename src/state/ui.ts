@@ -10,7 +10,7 @@ interface Ui {
   postcard: string | null;
   /** Seals, levels and other good news, shown one at a time. */
   moments: Moment[];
-  toast: { text: string; undo?: () => void; id: number } | null;
+  toast: { text: string; undo?: () => void; label?: string; id: number } | null;
 }
 export const useUi = create<Ui>()(() => ({ coverOpen: false, postcard: null, moments: [], toast: null }));
 export const tellMoments = (list: Moment[]) => useUi.setState((s) => ({ moments: [...s.moments, ...list] }));
@@ -20,9 +20,9 @@ export const showPostcard = (postcard: string | null) => useUi.setState({ postca
 
 let n = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
-export function toast(text: string, undo?: () => void) {
+export function toast(text: string, undo?: () => void, label = 'Undo') {
   clearTimeout(timer);
-  useUi.setState({ toast: { text, undo, id: ++n } });
+  useUi.setState({ toast: { text, undo, label, id: ++n } });
   timer = setTimeout(() => useUi.setState({ toast: null }), undo ? 7000 : 3500);
 }
 export const closeToast = () => { clearTimeout(timer); useUi.setState({ toast: null }); };

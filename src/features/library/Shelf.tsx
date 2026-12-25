@@ -32,7 +32,7 @@ export function Shelf({ books, onOpen }: { books: Book[]; onOpen: (b: Book) => v
                 {band === 0 && <path d={`M1 10h${w - 2}M1 14h${w - 2}M1 ${h - 12}h${w - 2}`} {...pale} />}
                 {band === 1 && <path d={`M1 ${h - 18}h${w - 2}M1 ${h - 8}h${w - 2}M${w / 2} ${h - 16}l3 3-3 3-3-3z`} {...pale} />}
                 {band === 2 && <circle cx={w / 2} cy={h - 12} r="4" {...pale} />}
-                {lines.map((t, i) => <text key={i} transform={`translate(${w / 2 + (lines.length > 1 ? (i ? -14 : 4) : -5)} 19) rotate(90)`} fontFamily="Gloock, Georgia, serif" fontSize="14.500" fill="var(--paper)">{t}</text>)}
+                {lines.map((t, i) => <text key={i} transform={`translate(${w / 2 + (lines.length > 1 ? (i ? -14 : 4) : -5)} 19) rotate(90)`} fontFamily="Gloock, Georgia, serif" fontSize="14.500" fill="var(--paper)">{`${t} `}</text>)}
               </svg>
             </button>
           </li>

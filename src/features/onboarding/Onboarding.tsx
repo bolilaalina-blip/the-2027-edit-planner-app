@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { Bloom, type Stage } from '@/components/bloom/Bloom';
 import { Button, Field } from '@/components/ui';
 import { ImportButton } from '@/features/settings/Backup';
+import { AppleSteps } from '@/features/settings/HomeScreen';
 import { RegionOptions, SectionOptions } from '@/features/settings/Options';
 import { ThemePicker } from '@/features/settings/ThemePicker';
 import { deviceToday } from '@/lib/dates';
+import { isApple, isInstalled } from '@/state/app';
 import { update, useData } from '@/state/store';
 
 const TIPS = [
@@ -37,6 +39,7 @@ export function Onboarding({ hidden }: { hidden: boolean }) {
           {step === 0 && (
             <div className="space-y-5">
               <p className="text-muted">It takes about a minute. Everything stays on this device. No account, no sign-up.</p>
+              {isApple() && !isInstalled() && <section className="rounded-card bg-paper p-4 shadow-card"><h2 className="font-display text-[21px]">First, a place on your home screen</h2><AppleSteps /><p className="mt-2 text-[15px] text-muted">The planner there keeps its own pages, so it is best to start from the icon.</p></section>}
               <Field label="What should we call you?" placeholder="Your first name" value={name} maxLength={40} autoComplete="given-name" onChange={(e) => update((d) => { d.settings.name = e.target.value; })} />
               <ThemePicker />
               <div className="flex flex-wrap items-center gap-3"><span className="text-muted">Used it before?</span><ImportButton /></div>

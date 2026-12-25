@@ -22,7 +22,7 @@ Status: Phase 3a (Habits, Wellbeing, twelve flowers, Greenhouse, Bloom Day, Year
 | Routing | React Router, hash routing | As specified; works on any static host |
 | State | Zustand, one store per data slice | Small, and testable without React |
 | Storage | IndexedDB via `idb-keyval`, localStorage fallback | We load slices into memory, so Dexie's queries are not needed |
-| PWA | `vite-plugin-pwa` | Precaches the app shell, fonts and all lazy-loaded sections |
+| PWA | Own small build plugin, `build/offline.ts` | Saves the app, fonts and all lazy-loaded sections for offline use |
 | Tests | Vitest for logic, Playwright for flows | Covers dates, growth, caps, migration, export/import and offline |
 
 No chart, animation, date or icon libraries. Those parts are small and hand-made.
@@ -239,6 +239,17 @@ All numbers live in `src/gamification.config.ts`, all texts in `src/data/{quests
 - **Golden Bloom:** full bloom plus balance on 66% of the month's days.
 - **Low-energy mode:** three days in a row with mood or energy at 1 or 2 give one simple quest and softer daily goals.
 - **Off switch:** hides quests, seals, levels and the Garden page. Nothing earned is deleted.
+
+### Offline, print and checks (phase 5)
+
+- **Service worker** is written by our own small build plugin, `build/offline.ts`. The first visit saves every file. A new
+  edition waits until the reader chooses Refresh, so nothing changes while someone is writing.
+- **Print:** month and week have their own paper layout (landscape, one sheet, A4 and Letter). Other pages print without
+  the navigation.
+- **Backup reminder:** a card on Today, once a month at most, only after more than six written days. A backup file
+  carries the date it was made, so a restored planner does not ask again at once.
+- **Checks:** `npm test` for the rules and dates, `npm run build && npm run e2e` for the browser: offline, print,
+  accessibility, layout, keyboard, motion and backup. Stop `npm run preview` first, Vite allows one per project.
 
 ## 8. Decisions made for unclear points
 

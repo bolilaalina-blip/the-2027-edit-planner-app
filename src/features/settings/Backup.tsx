@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Sheet } from '@/components/Sheet';
-import { Button } from '@/components/ui';
-import { deviceToday } from '@/lib/dates';
+import { Button, Card } from '@/components/ui';
+import { deviceToday, diffDays, type ISODate } from '@/lib/dates';
 import { emptyData, type AppData } from '@/lib/model';
 import { fromBackup, saveText, summarise, toBackup } from '@/lib/storage/backup';
 import { readUndo } from '@/lib/storage/db';
-import { replaceData, useStore } from '@/state/store';
+import { replaceData, update, useData, useStore } from '@/state/store';
 import { toast } from '@/state/ui';
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
@@ -13,7 +13,24 @@ const describe = (d: AppData) => { const s = summarise(d); return [plural(s.days
 
 export async function exportBackup() {
   const t = deviceToday();
-  if (await saveText(`the-2027-edit-${t}.json`, toBackup(useStore.getState().data, t))) toast('Backup ready');
+  const { data } = useStore.getState();
+  if (!(await saveText(`the-2027-edit-${t}.json`, toBackup({ ...data, settings: { ...data.settings, backupOn: t } }, t)))) return;
+  putOff();
+  toast('Backup ready');
+}
+const putOff = () => update((d) => { d.settings.backupOn = deviceToday(); });
+
+/** Once a month, and only when there is something to keep. */
+export function BackupReminder({ today }: { today: ISODate }) {
+  const since = useData((d) => d.settings.backupOn ?? d.settings.startedOn);
+  const written = useData((d) => Object.keys(d.days).length > 6);
+  if (!written || diffDays(since, today) < 30) return null;
+  return (
+    <Card title="A copy for safekeeping">
+      <p className="text-muted">Your planner lives only on this device. A backup takes a few seconds.</p>
+      <div className="mt-3 flex flex-wrap gap-2.5"><Button variant="outline" onClick={() => void exportBackup()}>Save a backup</Button><Button variant="quiet" onClick={putOff}>Next month</Button></div>
+    </Card>
+  );
 }
 
 export function ImportButton({ label = 'Restore a backup', onDone }: { label?: string; onDone?: () => void }) {

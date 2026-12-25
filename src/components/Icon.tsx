@@ -34,6 +34,7 @@ const PATHS = {
   swap: 'M4 8h13l-3-3M20 16H7l3 3',
   lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3',
   pin: 'M9 3h6l-1 6 4 4H6l4-4zM12 13v8',
+  print: 'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z',
   search: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20',
   film: 'M4 5h16v14H4zM8 5v14M16 5v14M4 10h4M4 14h4M16 10h4M16 14h4',
   chevron: 'M7 10l5 5 5-5',

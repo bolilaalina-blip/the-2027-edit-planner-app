@@ -22,7 +22,7 @@ export function Plate({ slices }: { slices: Slice[] }) {
   let a = 0;
   const parts = slices.map((s) => { const from = a; a += (s.cents / all) * 2 * Math.PI; return { s, d: wedge(from, a) }; });
   return (
-    <div className="grid items-start gap-5 md:grid-cols-[220px_minmax(0,1fr)]">
+    <div className="@container"><div className="grid items-start gap-5 @min-[440px]:grid-cols-[200px_minmax(0,1fr)]">
       <svg viewBox="0 0 220 220" className="mx-auto w-full max-w-[220px]" aria-hidden="true" onPointerLeave={() => setOn(null)}>
         <circle cx="110" cy="110" r="106" fill="var(--bg)" stroke="var(--line)" strokeWidth="1.500" />
         <circle cx="110" cy="110" r="92" fill="var(--paper)" stroke="var(--line)" />
@@ -42,6 +42,6 @@ export function Plate({ slices }: { slices: Slice[] }) {
           );
         })}
       </div>
-    </div>
+    </div></div>
   );
 }

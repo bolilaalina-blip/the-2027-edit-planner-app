@@ -31,7 +31,7 @@ export function Moments() {
   }, [m, waiting]);
   const t = m && !waiting ? tell(m) : null;
   return (
-    <div role="status" className="pointer-events-none fixed inset-x-3 top-[calc(0.75rem+env(safe-area-inset-top))] z-40 grid justify-items-center">
+    <div role="status" className="no-print pointer-events-none fixed inset-x-3 top-[calc(0.75rem+env(safe-area-inset-top))] z-40 grid justify-items-center">
       {t && (
         <div key={`${m!.kind}${t.title}`} className="anim-drop pointer-events-auto flex w-full max-w-[420px] items-center gap-3 rounded-card border border-line bg-paper py-2.5 pr-1.5 pl-3.5 shadow-float">
           {t.art}

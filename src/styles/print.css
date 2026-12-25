@@ -1,0 +1,49 @@
+/* Month and week have pages of their own for paper. Everything else prints as it is, without the navigation. */
+.print-sheet { display: none; }
+
+@page { margin: 12mm; }
+@media print {
+  html, body { background: #fff !important; }
+  :root[data-look] { --bg: #fff; --paper: #fff; }
+  main * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  :root[data-look='midnight'], :root[data-look='dusk'] {
+    color-scheme: light;
+    --ink: #2a1c21; --text-muted: #5f5058; --line: #ddd2d4; --control: #8d7a80;
+    --accent: #8a3556; --soft: #f4e3e7; --on-accent: #fff; --shadow: transparent;
+  }
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+  .dotted { background: none; }
+  .no-print, nav[aria-label="Sections"], nav[aria-label="Main"] { display: none !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  main li { break-inside: avoid; }
+  body:has(.print-sheet) > :not(.print-sheet) { display: none !important; }
+
+  .print-sheet { display: block; color: #2a1c21; font-size: 8.500pt; line-height: 1.35; }
+  .print-sheet h1 { font: 400 25pt/1 var(--font-display); }
+  .print-sheet h1 small { font: 400 10pt/1 var(--font-sans); color: #5f5058; }
+  .print-sheet h2 { font: 400 13pt/1.2 var(--font-display); margin-bottom: 1mm; }
+  .print-sheet h2 span { font: 400 9pt/1 var(--font-sans); color: #5f5058; }
+  .print-sheet h3 { font-weight: 600; margin-top: 1.500mm; }
+  .print-sheet p { overflow-wrap: anywhere; }
+  .print-sheet b { font-weight: 650; }
+  .print-tick { display: inline-block; vertical-align: -0.500px; margin-right: 0.800mm; }
+  .print-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; margin-bottom: 4mm; }
+  .print-goal { flex: 1; max-width: 130mm; }
+  .print-blank { display: inline-block; width: 60mm; border-bottom: 0.300mm solid #c9b3b7; }
+  .print-holiday { color: #8a3556; }
+  .print-line { height: 5.500mm; border-bottom: 0.200mm solid #ddccd0; }
+  .print-text { white-space: pre-line; }
+
+  .print-month { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .print-month th { font-weight: 600; text-align: left; padding: 0 1.500mm 1mm; }
+  .print-month td { border: 0.250mm solid #c9b3b7; padding: 1mm 1.500mm; vertical-align: top; font-size: 7.500pt; line-height: 1.3; }
+  .print-month td p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .print-month tr { break-inside: avoid; }
+  .print-day { font: 400 12pt/1.1 var(--font-display); }
+
+  .print-week { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
+  /* Four across also on upright paper: Safari does not turn the page by itself. */
+  .print-week section { border: 0.250mm solid #c9b3b7; border-radius: 2mm; padding: 2mm 2.500mm; min-height: 78mm; break-inside: avoid; }
+  .print-off { border-style: dashed !important; color: #8d7a80; }
+  .print-habits { display: flex; flex-wrap: wrap; gap: 0.500mm 3mm; margin-top: 2mm; font-size: 7.500pt; }
+}

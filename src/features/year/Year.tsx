@@ -71,7 +71,7 @@ function Calendar() {
 function Mini({ m, name, start, events, country, today }: { m: number; name: string; start: WeekStart; events: CalendarEvent[]; country: string | null; today: string }) {
   const blanks = leadingBlanks(m, start);
   return (
-    <Link to={`/month/${String(m).padStart(2, '0')}`} aria-label={`Open ${name}`} className="block h-full rounded-card bg-paper p-3 shadow-card hover:bg-soft/40">
+    <Link to={`/month/${String(m).padStart(2, '0')}`} className="block h-full rounded-card bg-paper p-3 shadow-card hover:bg-soft/40">
       <h2 className="mb-1.5 font-display text-lg">{name}</h2>
       <div aria-hidden="true" className="grid grid-cols-7 text-center text-[11px] leading-none md:text-xs">
         {Array.from({ length: blanks }, (_, i) => <span key={`b${i}`} />)}

@@ -1,0 +1,78 @@
+/* The only place colours are defined. Themes change these variables and nothing else. */
+:root,
+[data-look='rose'] {
+  color-scheme: light;
+  --bg: #fbf1ef; --dot: #ecd3d1; --paper: #fffaf9; --ink: #2a1c21;
+  --text-muted: #745c62; --line: #efdcd9; --control: #a07f86;
+  --accent: #b0426a; --soft: #f4d6dc; --on-accent: #ffffff; --shadow: rgb(120 40 60 / 0.18);
+  --leaf: #6f9a6a; --leaf-2: #5b8a5c; --stem: #4d7550;
+  --petal: #e88ba6; --petal-2: #d96b8c; --petal-line: #b9446a; --heart: #f3c85b;
+  --pot: #cd8a63; --pot-2: #b87450; --pot-rim: #d9976f; --soil: #5b3a2c;
+  --soon: #96600a; --urgent: #c03a33;
+}
+[data-look='sage'] {
+  color-scheme: light;
+  --bg: #eef2ea; --dot: #d4dfcf; --paper: #fbfcf9; --ink: #1d2820;
+  --text-muted: #55655a; --line: #dbe4d6; --control: #7b8f7f;
+  --accent: #3b6b48; --soft: #d3e4d1; --on-accent: #ffffff; --shadow: rgb(40 70 45 / 0.18);
+  --leaf: #6b9c6b; --leaf-2: #548657; --stem: #3c6a43;
+  --petal: #fbf3dc; --petal-2: #f1e0b4; --petal-line: #b59a56; --heart: #e9b23f;
+  --pot: #d9cdb8; --pot-2: #c2b498; --pot-rim: #e4dac8; --soil: #5a4a38;
+  --soon: #96620a; --urgent: #b93a33;
+}
+[data-look='lavender'] {
+  color-scheme: light;
+  --bg: #f2eff9; --dot: #ddd6ee; --paper: #fcfbff; --ink: #231e33;
+  --text-muted: #645d7d; --line: #e3ddf1; --control: #8b82a8;
+  --accent: #654dae; --soft: #e0d8f5; --on-accent: #ffffff; --shadow: rgb(60 40 120 / 0.18);
+  --leaf: #8aa58a; --leaf-2: #728f74; --stem: #647f66;
+  --petal: #b6a3e6; --petal-2: #9b84d6; --petal-line: #6a52b3; --heart: #f3cf6b;
+  --pot: #b9b3c9; --pot-2: #a29bb6; --pot-rim: #c8c3d5; --soil: #453c55;
+  --soon: #96620a; --urgent: #b93a4a;
+}
+/* Three more to earn. */
+[data-look='seaglass'] {
+  color-scheme: light;
+  --bg: #eaf3f3; --dot: #cbdfe0; --paper: #fafdfd; --ink: #17282c;
+  --text-muted: #4d6469; --line: #d5e5e6; --control: #6f8c91;
+  --accent: #1f6a78; --soft: #cbe5e7; --on-accent: #ffffff; --shadow: rgb(20 80 90 / 0.18);
+  --leaf: #7da785; --leaf-2: #628f6e; --stem: #48765a;
+  --petal: #f6b9a6; --petal-2: #ea9580; --petal-line: #ad5540; --heart: #fbe3a0;
+  --pot: #a9c6c9; --pot-2: #87abaf; --pot-rim: #bed6d8; --soil: #40494a;
+  --soon: #8a5a08; --urgent: #b5372f;
+}
+[data-look='apricot'] {
+  color-scheme: light;
+  --bg: #fdf3e7; --dot: #f1dbc1; --paper: #fffcf7; --ink: #33231a;
+  --text-muted: #74594a; --line: #f3e3d0; --control: #a3836d;
+  --accent: #a84a1c; --soft: #fbdcc0; --on-accent: #ffffff; --shadow: rgb(140 80 30 / 0.18);
+  --leaf: #8ba06a; --leaf-2: #718854; --stem: #5f7746;
+  --petal: #f9b27c; --petal-2: #ee9154; --petal-line: #a9531c; --heart: #fff0c4;
+  --pot: #8fa7a0; --pot-2: #748d86; --pot-rim: #a5bab4; --soil: #54402f;
+  --soon: #8a5a08; --urgent: #b5372f;
+}
+/* Habit colours: at least 4.5:1 against paper and against the tick inside. */
+:root { --h-rose: #b0426a; --h-coral: #b04a30; --h-amber: #8d5c0a; --h-green: #3b6b48; --h-teal: #28697a; --h-plum: #6a52b3;
+  /* Money chart, in this order: checked for colour blindness and contrast on the paper colours. */
+  --m-fixed: #299abe; --m-variable: #90314e; --m-subs: #be7c1c; --m-debt: #7d6ac0; --m-save: #1d6835; }
+
+[data-look='midnight'],
+[data-look='dusk'] {
+  --h-rose: #ec8aa7; --h-coral: #f0937a; --h-amber: #e7b04c; --h-green: #8cc48f; --h-teal: #7cc0d0; --h-plum: #b9a5ee;
+  --m-fixed: #05abd7; --m-variable: #b85570; --m-subs: #ce8b32; --m-debt: #7d6ac0; --m-save: #1d7d3e;
+  color-scheme: dark;
+  --bg: #1b1416; --dot: #30242a; --paper: #261c1f; --ink: #f6e8ea;
+  --text-muted: #bfa8ad; --line: #3d2d32; --control: #8d7279;
+  --accent: #ec8aa7; --soft: #4a2a35; --on-accent: #2a0f19; --shadow: rgb(0 0 0 / 0.5);
+  --leaf: #7dab78; --leaf-2: #659463; --stem: #7fae7f;
+  --petal: #e88ba6; --petal-2: #d0607f; --petal-line: #f6bccb; --heart: #f3c85b;
+  --pot: #b87450; --pot-2: #9c5f40; --pot-rim: #c98560; --soil: #3a241b;
+  --soon: #e7b04c; --urgent: #f2867e;
+}
+[data-look='dusk'] {
+  --bg: #161c26; --dot: #27313f; --paper: #1f2734; --ink: #eaeef4;
+  --text-muted: #a8b3c2; --line: #313c4c; --control: #76859a;
+  --accent: #f0b48a; --soft: #3a3b46; --on-accent: #2c1608; --shadow: rgb(0 0 0 / 0.5);
+  --petal: #f0b48a; --petal-2: #d98f62; --petal-line: #ffdcc2; --heart: #fbe7b0;
+  --pot: #6c7d96; --pot-2: #55657c; --pot-rim: #8393aa; --soil: #2a2f38;
+}

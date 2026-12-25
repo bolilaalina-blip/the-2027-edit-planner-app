@@ -1,0 +1,59 @@
+# QA checklist, version 1.0.0
+
+Checked on 25 December 2026 against the acceptance criteria of the brief, on the finished build in Chromium.
+`npm test`: 76 of 76. `npm run e2e`: 25 of 25.
+
+| Criterion | Result | How it is checked |
+|---|---|---|
+| Cover, set-up, Today in under 60 seconds, no sign-up | Yes, six taps and a name | `e2e/planner`; not timed with a real person |
+| Works without the internet after the first visit | Yes, all 26 pages open and save | `e2e/offline` |
+| Entries survive a reload and closing the browser | Yes | `e2e/acceptance` |
+| Backup, reset, restore without loss | Yes, the file after equals the file before | `e2e/acceptance` |
+| 2027 dates are right, month edges included | Yes | `src/lib/dates` tests |
+| 360 px: no sideways scroll, no clipped text | Yes, also 768, 1000 and 1440 px | `e2e/access` |
+| Controls at least 44 px high | Yes, one field was lower and is fixed | `e2e/acceptance` |
+| AA contrast, keyboard use | No findings in Rose, Sage, Lavender, Midnight | axe-core and a keyboard walk in `e2e/access` |
+| No requests to other sites | None | `e2e/planner` |
+| Flower: six stages, never wilts, still under reduced motion | Yes | growth tests, `e2e/access` |
+| Postcard saved as an image without outside requests | Yes | checked by script in phase 3 |
+| Levels never fall, limits hold, rest days keep streaks | Yes | unit tests |
+| Game switched off hides all of it | Yes | `e2e/acceptance` |
+| Month and week print on one sheet, A4 and Letter | Yes | `e2e/print` |
+| Lighthouse, phone, first page | Performance 96, Accessibility 100, Best Practices 100, PWA 100, SEO 91 | SEO is lower on purpose: the page asks not to be listed |
+
+Fixed during this check: "Reset the year" switched the game back on for readers who had turned it off.
+
+## Not checked
+
+- [ ] **A real iPhone and iPad**: opening, home screen icon, airplane mode, backup through the share sheet, printing.
+- [ ] A real Android phone, and Safari and Firefox on a computer.
+- [ ] Soft sounds, by ear.
+- [ ] A screen reader in real use. The automatic checks pass, but they do not replace a person.
+
+## Public holidays 2027
+
+Compared with public sources found by search. All dates in `src/data/holidays.ts` that the sources named agree.
+`verified` stays `false` until someone opens the official page.
+
+| Country | Agreed with | Still to open |
+|---|---|---|
+| UK (England and Wales) | Royal proclamation of 8 July 2026 (1 January, 3 May, 28 December), council websites | gov.uk/bank-holidays |
+| Ireland | Several calendar sites | citizensinformation.ie |
+| USA | Several calendar sites, by law 5 U.S.C. 6103 | opm.gov |
+| Ukraine | Ukrainian accounting press, by article 73 of the Labour Code | zakon.rada.gov.ua |
+| Poland | Polish press, except 15 August, 1 and 11 November, which were not named there; they are fixed dates | gov.pl |
+| Germany | ADAC and others | |
+| France | Service-Public (11 days), Weblex; Whit Monday follows from the date of Easter | service-public.gouv.fr |
+| Canada | Newfoundland government list (Thanksgiving), calendar sites (Good Friday, Victoria Day) | canada.ca |
+| Australia | Fair Work for ANZAC Day; the other dates follow from the calendar | fairwork.gov.au |
+
+Known limits: a holiday that falls on a weekend is shown on its own date, without the substitute day off, except in the UK.
+For example, in the USA 4 July is shown and the day off is Monday 5 July. In Ukraine these days are not days off under martial law.
+
+## Before the first sale
+
+- [ ] Final web address chosen and connected ([DEPLOY.md](DEPLOY.md))
+- [ ] The five phone checks in step 4 of that guide
+- [ ] Holiday lists opened on the official pages
+- [ ] PDF for buyers made with the final address (`npm run buyer-pdf`), its link and QR code tried on a phone
+- [ ] Listing says: digital product, no sync between devices, English only

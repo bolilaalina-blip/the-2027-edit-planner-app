@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" data-look="rose">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fbf1ef" />
+    <meta name="description" content="A planner for the year 2027. Private, offline, yours." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="2027 Edit" />
+    <script>try{document.documentElement.dataset.look=localStorage.getItem('edit2027:look')||'rose'}catch{}</script>
+    <!-- The planner is a paid product, so search engines are asked not to list it. -->
+    <meta name="robots" content="noindex" />
+    <title>The 2027 Edit</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+import { expect, type BrowserContext, type Page } from '@playwright/test';
+
+type Slices = Record<string, unknown>;
+const days = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`2027-03-${String(i + 1).padStart(2, '0')}`, { top3: [], blocks: [], habits: ['w'], checkIn: { mood: 4 } }]));
+
+/** A planner with a little of everything in it. */
+export const year = (settings: Slices = {}): Slices => ({
+  settings: { name: 'Anna', onboarded: true, startedOn: '2026-12-20', backupOn: '2027-03-01', ...settings },
+  days: days(9),
+  tasks: [{ id: 't1', text: 'Send the invoice', date: '2027-03-10', priority: 2, doneOn: [], createdAt: 1, time: '14:00' }],
+  events: [{ id: 'e1', title: 'Mia’s birthday', date: '2027-03-13', kind: 'birthday' }],
+  habits: [{ id: 'w', name: 'Walk outside', icon: 'walk', color: 'green', days: [0, 1, 2, 3, 4, 5, 6], startedOn: '2027-01-01' }],
+  months: { '2027-03': { goal: 'Move slowly', results: [], wins: '', lessons: '', changing: '' } },
+  goals: [{ id: 'g1', title: 'Run ten', why: '', createdAt: 1, milestones: [{ id: 'm1', text: 'Run five', quarter: 1, createdAt: 1, steps: [{ id: 's1', text: 'Buy shoes', month: 3, createdAt: 1 }] }] }],
+  library: { bookGoal: 12, books: [{ id: 'b1', title: 'The Salt House', author: 'Ada Holm', status: 'finished', percent: 100, rating: 4, review: 'Quiet.', finishedOn: '2027-02-02', color: 'teal', createdAt: 1 }], watch: [], notes: [{ id: 'n1', title: 'Gift ideas', text: 'A green teapot', tags: ['people'], pinned: true, createdAt: 1, updatedAt: 1 }] },
+});
+
+/** Opens the planner on a given day, with these entries in it from the start. */
+export async function open(context: BrowserContext, { on = '2027-03-10T09:30:00', data = year(), path = '' }: { on?: string; data?: Slices | null; path?: string } = {}): Promise<Page> {
+  if (data) await context.addInitScript((patch) => {
+    if (location.protocol === 'about:' || localStorage.getItem('test')) return;
+    localStorage.setItem('test', '1');
+    localStorage.setItem('edit2027:pending', JSON.stringify({ version: 1, patch }));
+  }, data);
+  const page = await context.newPage();
+  await page.clock.setFixedTime(new Date(on));
+  await page.goto(`./#/${path}`);
+  return page;
+}
+/** Saving waits a moment for the next change. */
+export const saved = (page: Page) => page.waitForTimeout(800);
+
+export const PAGES = ['today', 'week', 'month', 'year', 'year/stamps', 'year/calendar', 'habits', 'wellbeing', 'garden', 'garden/seals', 'garden/collection', 'money', 'money/savings', 'money/year', 'goals', 'goals/goal/g1', 'goals/vision', 'goals/wheel', 'goals/reviews', 'goals/reviews/year', 'library', 'library/watchlist', 'library/notes', 'library/notes/n1', 'settings', 'kit'];
+export async function visit(page: Page, path: string) {
+  await page.evaluate((p) => { location.hash = `#/${p}`; }, path);
+  await page.waitForFunction((p) => location.hash === `#/${p}`, path);
+  await page.waitForTimeout(150);
+  await expect(page.locator('main h1').first(), path).toBeVisible();
+}

@@ -1,0 +1,40 @@
+/* Each flower keeps its own colours in every theme. The rose has none here: it wears the colours of the theme. */
+[data-flower='snowdrop'] { --petal: #fdfcf6; --petal-2: #e3ead8; --petal-line: #82957a; --heart: #7fa564; }
+[data-flower='violet'] { --petal: #9a84d0; --petal-2: #7a60b8; --petal-line: #4c3791; --heart: #f3c85b; }
+[data-flower='daffodil'] { --petal: #fbdf7c; --petal-2: #f3c94f; --petal-line: #b07c14; --heart: #ef9532; }
+[data-flower='sweetpea'] { --petal: #f6c3d0; --petal-2: #df7296; --petal-line: #b9446a; --heart: #fbe9ec; }
+[data-flower='lily'] { --petal: #fffdf7; --petal-2: #e3ead8; --petal-line: #82957a; --heart: #e9c04a; }
+[data-flower='larkspur'] { --petal: #86a5dc; --petal-2: #6484c6; --petal-line: #3c5a9c; --heart: #fbf7e6; }
+[data-flower='poppy'] { --petal: #e2604a; --petal-2: #c8432f; --petal-line: #8f2519; --heart: #3a2a2e; }
+[data-flower='aster'] { --petal: #d3b0df; --petal-2: #b688c9; --petal-line: #7c4a93; --heart: #f3c246; }
+[data-flower='marigold'] { --petal: #f5aa45; --petal-2: #e68a2b; --petal-line: #ab5510; --heart: #c8631a; }
+[data-flower='chrysanthemum'] { --petal: #cd6679; --petal-2: #ad4359; --petal-line: #701f33; --heart: #e79aa0; }
+[data-flower='hollyrose'] { --petal: #fcf2f0; --petal-2: #eebfc6; --petal-line: #ad6b78; --heart: #e9c04a; --berry: #c2302e; }
+[data-flower='orchid'] { --petal: #5b4a8c; --petal-2: #413468; --petal-line: #261c46; --heart: #f0c35a; }
+
+/* Rare varieties. They follow the everyday colours, so they win over them. */
+[data-variety='honeysnowdrop'] { --petal: #fff0c2; --petal-2: #f3d489; --petal-line: #a47a22; --heart: #dd9a2f; }
+[data-variety='whiteviolet'] { --petal: #fbf8fd; --petal-2: #ddd3ea; --petal-line: #7f6d9c; --heart: #f0bf4c; }
+[data-variety='peachdaffodil'] { --petal: #fff4ea; --petal-2: #fbdcc6; --petal-line: #b8704a; --heart: #f08c6c; }
+[data-variety='midnightpea'] { --petal: #7d74bd; --petal-2: #443a80; --petal-line: #2a2258; --heart: #d8d0f3; }
+[data-variety='blushlily'] { --petal: #fbdbe1; --petal-2: #f0b3c0; --petal-line: #a85268; --heart: #e9c04a; }
+[data-variety='goldenrose'] { --petal: #f7cf62; --petal-2: #e6ac34; --petal-line: #99690f; --heart: #fff0bd; }
+[data-variety='dawnlarkspur'] { --petal: #f6bfae; --petal-2: #e59385; --petal-line: #a5503f; --heart: #fff6dc; }
+[data-variety='lemonpoppy'] { --petal: #fae27a; --petal-2: #efc845; --petal-line: #a27a12; --heart: #4a3a22; }
+[data-variety='snowaster'] { --petal: #ffffff; --petal-2: #dfe6ee; --petal-line: #71839a; --heart: #f3c246; }
+[data-variety='embermarigold'] { --petal: #dd5f34; --petal-2: #b23c1e; --petal-line: #6b1d0c; --heart: #f4b942; }
+[data-variety='greenteamum'] { --petal: #d8e2a6; --petal-2: #b3c475; --petal-line: #66782c; --heart: #f2f3d4; }
+[data-variety='inkhellebore'] { --petal: #62465f; --petal-2: #8a5f82; --petal-line: #2f1b2f; --heart: #ecc75c; --berry: #d9a62e; }
+
+/* Pots. Terracotta has no rule: it wears the colours of the theme. */
+[data-pot='ceramic'] { --pot: #b9d3d3; --pot-2: #7fa5a8; --pot-rim: #3f7480; }
+[data-pot='minimal'] { --pot: #f4f0ea; --pot-2: #ddd6cc; --pot-line: #a89e92; }
+[data-pot='painted'] { --pot: #f0ddc0; --pot-2: #c95f4a; --pot-rim: #e6cda8; --pot-line: #fff5e2; }
+[data-pot='painted'] path[stroke-width='1.8'] { stroke: #3f7480; }
+[data-pot='basket'] { --pot: #cfa468; --pot-2: #a87d43; --pot-rim: #dbb67e; --pot-line: #8d6632; }
+[data-pot='vintage'] { --pot: #cfcabb; --pot-2: #aca695; --pot-rim: #dedacd; --pot-line: #8b8573; }
+[data-pot='cup'] { --pot: #fdf6ee; --pot-2: #e2cfc3; --pot-rim: #efdfd3; --pot-line: #c8596f; }
+[data-pot='enamel'] { --pot: #f6f4ec; --pot-2: #dcd9cc; --pot-rim: #2e4a74; --pot-line: #2e4a74; }
+
+/* A Golden Bloom keeps its petals and gets a gilded rim, edge and light. */
+[data-golden] { --petal-line: #a9770f; --pot-rim: #dcae3c; --glint: #f3cf6b; --glint-line: #a9770f; }

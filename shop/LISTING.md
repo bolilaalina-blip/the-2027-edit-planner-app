@@ -106,7 +106,7 @@ Upload from `shop/out/listing` in this order.
 
 | File | Alt text |
 |---|---|
-| 01-cover | The 2027 Edit digital planner on a tablet and a phone, next to two potted flowers |
+| 01-cover (square) | The 2027 Edit planner app on a laptop and a phone, on a desk with a daffodil and a pink sweet pea in pots |
 | 02-today | Today page and wellbeing check-in on two phones |
 | 03-greenhouse | Year page with a greenhouse of twelve monthly flowers on a computer |
 | 04-week-and-month | September calendar on a tablet and a weekly plan on a phone |
@@ -144,11 +144,12 @@ eRank, USA, 25 December 2026, free plan. The free plan shows monthly searches, b
 - `goodnotes planner` is left out on purpose. It would bring buyers who need a different product.
 
 Price: 25 top results for `planner web app` run from about 4 to 37, the middle one is about 10, and twelve of them are at 16 or more.
-14.99 is a judgement, not a measured best price.
+A comparable web app planner with sync and reviews was on sale for 35.98 EUR on 26 December 2026.
+14.99 is a judgement, not a measured best price. It leaves room to go up to 19.99 after the first reviews.
 
 ## Before you publish
 
-- [ ] The final address is live, and the PDF is made with it (not the draft)
+- [x] The final address is live, and the PDF is made with it (not the draft)
 - [ ] Checked on a real iPhone and iPad; the pictures and the text promise both
 - [ ] You agree with "How it was made". Etsy asks sellers to say in the description when an item was created with AI
 - [ ] You agree with the return terms and the personal-use terms

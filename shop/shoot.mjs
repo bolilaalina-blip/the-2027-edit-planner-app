@@ -57,9 +57,12 @@ async function cover() {
   await page.screenshot({ path: new URL('screens/rose-phone-cover.png', out).pathname });
   await page.context().close();
 }
+const only = process.argv[2]; // `npm run shots -- 01` redraws one finished picture
+if (!only) {
 await Promise.all([screens('phone', 'rose'), screens('phone', 'midnight'), screens('tablet', 'rose')]);
 await Promise.all([screens('desktop', 'rose'), screens('desktop', 'midnight'), screens('tablet', 'midnight', ['today', 'greenhouse', 'week'])]);
 await Promise.all([screens('phone', 'sage', ['today', 'month']), screens('phone', 'lavender', ['today', 'month']), cover()]);
+}
 
 /** Paper pages as pictures, and the flowers as drawings. */
 async function paper() {
@@ -89,11 +92,13 @@ await page.route('**/shop/**', async (r) => {
   const name = decodeURIComponent(new URL(r.request().url()).pathname.split('/').pop());
   await r.fulfill({ body: await readFile(new URL(`screens/${name}`, out)), contentType: 'image/png' });
 });
-for (const [name, body] of listing(flowers)) {
+for (const [name, body] of listing(flowers).filter(([n]) => !only || n.startsWith(only))) {
+  const high = name === '01-cover' ? 1500 : 1125; // the first picture is square
+  await page.setViewportSize({ width: 1500, height: high });
   await page.goto(url);
-  await page.setContent(`<!doctype html><html data-look="${name.includes('midnight') ? 'midnight' : 'rose'}">${style}<link rel="stylesheet" href="${url}assets/${css}">${body}</html>`, { waitUntil: 'networkidle' });
+  await page.setContent(`<!doctype html><html data-look="${name.includes('midnight') ? 'midnight' : 'rose'}">${style}<style>body { height: ${high}px }</style><link rel="stylesheet" href="${url}assets/${css}">${body}</html>`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  const spills = await page.evaluate(() => [...document.querySelectorAll('h1,h2,p,li')].filter((e) => { const b = e.getBoundingClientRect(); return b.left < 40 || b.right > 1460 || b.top < 30 || b.bottom > 1100; }).map((e) => e.textContent.slice(0, 40)));
+  const spills = await page.evaluate((h) => [...document.querySelectorAll('h1,h2,p,li')].filter((e) => { const b = e.getBoundingClientRect(); return b.left < 40 || b.right > 1460 || b.top < 30 || b.bottom > h - 25; }).map((e) => e.textContent.slice(0, 40)), high);
   const empty = await page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).length);
   if (empty) problems.push(`${name}: ${empty} pictures did not load`);
   if (spills.length) problems.push(`${name}: ${spills.join(' | ')}`);

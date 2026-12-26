@@ -12,6 +12,19 @@ export const style = `<style>
   .flower { position: absolute; } .flower svg { width: 100%; height: auto; display: block; overflow: visible; }
   .label { font-size: 27px; font-weight: 600; text-align: center; }
   [data-look='midnight'] :is(.phone, .desk) { border-color: #57434c; }
+  .room { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(100deg, #6d2540, #8f3a55 55%, #7a2c47); }
+  .room .light { position: absolute; left: 560px; top: -90px; width: 860px; height: 1120px; transform: skew(-14deg, 9deg); display: grid; grid-template-columns: 1fr 1fr; gap: 34px; filter: blur(15px); opacity: 0.34; }
+  .room .light i { background: linear-gradient(200deg, #ffd9b8, #f3a58f); }
+  .room .leaf { position: absolute; filter: blur(13px); opacity: 0.3; }
+  .room .wood { position: absolute; left: 0; right: 0; bottom: 0; height: 292px; background: linear-gradient(#e9c3a4, #cf9a78); box-shadow: 0 -2px 0 #f6dcc6; }
+  .room .wood::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 38%, rgb(255 236 214 / 0.5) 52%, rgb(255 236 214 / 0.5) 74%, transparent 88%); }
+  .pill { background: #fffaf9; color: #2a1c21; border-radius: 99px; padding: 15px 32px; font-size: 32px; font-weight: 600; white-space: nowrap; }
+  .lid { position: absolute; background: #241820; border-radius: 26px 26px 6px 6px; padding: 18px 18px 22px; box-sizing: border-box; box-shadow: 0 30px 60px rgb(40 8 22 / 0.4); }
+  .lid img { display: block; width: 100%; border-radius: 8px; }
+  .base { position: absolute; height: 30px; background: linear-gradient(#f3e9e6, #b9a5a2); border-radius: 4px 4px 26px 26px; box-shadow: 0 22px 26px rgb(70 25 20 / 0.42); }
+  .base::before { content: ''; position: absolute; left: 50%; top: 0; width: 170px; height: 11px; margin-left: -85px; background: #c9b7b3; border-radius: 0 0 11px 11px; }
+  .crop { position: absolute; overflow: hidden; border-radius: 24px; box-shadow: 0 22px 44px rgb(40 8 22 / 0.42); }
+  .crop img { position: absolute; display: block; max-width: none; }
 </style>`;
 const box = (kind, file, x, y, w) => `<div class="${kind}" style="left:${x}px;top:${y}px;width:${w}px;box-sizing:border-box"><img src="/shop/${file}.png"></div>`;
 const phone = (f, x, y, w = 370) => box('phone', f, x, y, w);
@@ -23,9 +36,15 @@ const top = (title, line) => `<div class="at" style="left:90px;top:66px;width:13
 export const listing = (flowers) => {
   const flower = (m, x, y, w) => `<div class="flower" style="left:${x}px;top:${y}px;width:${w}px">${flowers[m - 1]}</div>`;
   return [
-    ['01-cover', `${tablet('rose-tablet-today', 760, 90, 660)}${phone('rose-phone-greenhouse', 590, 400, 330)}
-      <div class="at" style="left:90px;top:120px;width:640px"><h1 style="font-size:138px">The <span class="accent">2027</span> Edit</h1><p style="font-size:42px;margin-top:30px;line-height:1.25;width:470px">The digital planner that blooms with you</p></div>
-      ${flower(4, 80, 730, 270)}${flower(3, 320, 775, 235)}`],
+    ['01-cover', `<div class="room"><div class="light"><i></i><i></i><i></i><i></i></div>
+        <svg class="leaf" style="left:1010px;top:60px" width="470" height="800" viewBox="0 0 470 800" fill="#4a1229"><path d="M300 800C290 560 260 330 190 90l12-4c80 240 110 470 118 714z"/>${[[205, 130, -38], [225, 210, 34], [245, 300, -42], [262, 390, 36], [276, 480, -40], [288, 570, 38]].map(([x, y, a]) => `<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0C-52-60-52-150 0-215 52-150 52-60 0 0z"/>`).join('')}</svg>
+        <div class="wood"></div></div>
+      <div class="at" style="left:60px;top:70px;width:1380px;text-align:center;color:#fff6f1"><h1 style="font-size:200px">The 2027 Edit</h1><p style="font-size:56px;margin-top:20px;line-height:1.2">The planner app that blooms with you</p></div>
+      <div class="at" style="left:0;top:430px;width:1500px;display:flex;justify-content:center;gap:22px"><span class="pill">Phone, tablet, computer</span><span class="pill">No subscription</span><span class="pill">Works offline</span></div>
+      <div class="lid" style="left:300px;top:570px;width:1080px"><img src="/shop/rose-desktop-greenhouse.png"></div><div class="base" style="left:215px;top:1266px;width:1250px"></div>
+      ${phone('rose-phone-today', 80, 690, 345)}
+      <div class="crop" style="left:1040px;top:640px;width:420px;height:203px"><img src="/shop/rose-desktop-today.png" style="width:1190px;left:-701px;top:-138px"></div>
+      ${flower(3, 985, 1190, 205)}${flower(4, 1175, 1110, 262)}`],
     ['02-today', `${text(90, 200, 560, 'Your day on one calm page', ['Three priorities, not thirty', 'Tasks, hours and habits together', 'Mood, sleep and water in a tap'])}${phone('rose-phone-today', 700, 90, 390)}${phone('rose-phone-wellbeing', 1040, 230, 390)}`],
     ['03-greenhouse', `${top('Twelve months, twelve flowers', 'Small steps grow the flower of the month. It never wilts.')}${desk('rose-desktop-greenhouse', 150, 270, 1200)}`],
     ['04-week-and-month', `${text(90, 120, 560, 'The week, the month, the bigger picture', ['A focus for every week', 'Unfinished tasks move on with one tap', 'Goals and results for every month'])}${tablet('rose-tablet-month', 700, 90, 620)}${phone('rose-phone-week', 1090, 330, 340)}`],

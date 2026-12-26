@@ -120,6 +120,8 @@ Upload from `shop/out/listing` in this order.
 | 12-print | Printed month and week pages of the planner |
 | 13-how-it-works | How it works: download the PDF, open the link, start writing |
 
+The video is `shop/out/video.mp4`, made with `npm run build && npm run video`: 14.5 seconds, square, no sound.
+
 ## Settings
 
 | Field | Value |

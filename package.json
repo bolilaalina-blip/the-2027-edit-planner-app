@@ -10,6 +10,7 @@
     "test": "vitest run src",
     "e2e": "playwright test",
     "shots": "node shop/shoot.mjs",
+    "video": "node shop/video.mjs",
     "buyer-pdf": "node shop/buyer-pdf.mjs"
   },
   "dependencies": {

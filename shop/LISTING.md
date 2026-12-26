@@ -19,7 +19,7 @@ This is a web app for the year 2027. It is not a printed planner, and it is not 
 
 WHAT YOU RECEIVE
 
-One PDF with your personal-use link, a QR code and short setup steps for iPhone, iPad, Android and computers. No account to create and no subscription.
+A 10-page PDF with your personal-use link, a QR code, setup steps for iPhone, iPad, Android and computers, and a short guide to every section. No account to create and no subscription.
 
 
 WHAT IS INSIDE

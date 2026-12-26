@@ -1,6 +1,7 @@
 /**
  * The PDF a buyer downloads from Etsy.
- *   npm run build && npm run buyer-pdf -- https://2027.example.com/
+ *   npm run build && npm run shots && npm run buyer-pdf -- https://2027.example.com/
+ * The pictures come from `npm run shots`, so run that first.
  * Without an address it makes a draft that cannot be mistaken for the real file.
  */
 import { mkdir, readFile, readdir } from 'node:fs/promises';
@@ -9,6 +10,7 @@ import QR from 'qrcode';
 import { preview } from 'vite';
 
 const given = process.argv[2];
+if (given?.includes('#')) { console.error('Leave out everything from # on.'); process.exit(1); }
 if (given && !/^https:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/.test(given)) { console.error('The address must start with https://'); process.exit(1); }
 const address = given ? given.replace(/\/?$/, '/') : null;
 const shown = address ? address.replace(/^https:\/\//, '').replace(/\/$/, '') : 'your address goes here';
@@ -31,7 +33,10 @@ const qr = address ? await QR.toString(address, { type: 'svg', margin: 0, errorC
 
 const steps = (title, list) => `<section><h2>${title}</h2><ol>${list.map((x) => `<li>${x}</li>`).join('')}</ol></section>`;
 const ask = (q, a) => `<div style="padding:7px 0"><h3>${q}</h3><p>${a}</p></div>`;
+const ask2 = (q, a) => `<div style="padding:6px 16px 0"><h3>${q}</h3><p>${a}</p></div>`;
 const flower = (m, style) => `<div class="flower" style="${style}">${flowers[m - 1]}</div>`;
+const shot = async (name, size) => `<img class="phone" style="${size}" alt="" src="data:image/png;base64,${(await readFile(new URL(`out/screens/rose-phone-${name}.png`, here))).toString('base64')}">`;
+const half = async (name, title, list) => `<div class="half">${await shot(name, 'width:44mm;height:76mm')}<div><h2>${title}</h2><ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul></div></div>`;
 const button = `<a class="button" href="${address ?? '#'}">Open my planner</a>`;
 
 const html = `<!doctype html><html lang="en" data-look="rose"><head><title>The 2027 Edit: your planner link</title><link rel="stylesheet" href="${url}assets/${css}"><style>
@@ -45,6 +50,9 @@ const html = `<!doctype html><html lang="en" data-look="rose"><head><title>The 2
   .lead { margin-top: 8px; color: var(--text-muted); font-size: 15px; }
   section { background: var(--paper); border-radius: 14px; padding: 12px 16px; margin-top: 10px; }
   ol { margin: 0; padding-left: 20px; list-style: decimal; } li { padding: 2px 0; } li::marker { color: var(--accent); font-weight: 700; }
+  ul { margin: 0; padding-left: 16px; list-style: disc; }
+  .phone { flex: none; object-fit: cover; object-position: top; border-radius: 14px; border: 3px solid var(--ink); box-sizing: border-box; }
+  .half { display: flex; gap: 7mm; align-items: center; margin-top: 6mm; }
   .button { display: inline-block; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 600; padding: 13px 30px; border-radius: 99px; text-decoration: none; }
   .flower { position: absolute; } .flower svg { width: 100%; height: auto; display: block; }
   .foot { position: absolute; left: 14mm; right: 14mm; bottom: 8mm; font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between; }
@@ -62,6 +70,30 @@ const html = `<!doctype html><html lang="en" data-look="rose"><head><title>The 2
    ${steps('Android', ['Open the link in <b>Chrome</b>.', 'Tap the three dots, then <b>Add to Home screen</b> or <b>Install</b>.', 'Open the planner from its new icon.'])}
    ${steps('Computer', ['Open the link in your browser and save it as a bookmark.', 'In Chrome or Edge you can also choose <b>Install</b> in the address bar or the menu.'])}
    <p style="margin-top:12px">After the first visit the planner also opens without the internet.</p>`,
+  `<h1>Your first five minutes</h1><p class="lead">A short setup asks for your name, country, currency and theme. You can skip it and change everything later.</p>
+   <div style="display:flex;gap:7mm;margin-top:6mm">${await shot('today', 'width:52mm;height:112.5mm')}<div>
+   <h2>Find your way</h2><p><b>Today, Week, Month and Year</b> are at the bottom of the phone screen. Everything else is under <b>More</b>. On a wide screen the menu is on the side.</p>
+   <h2 style="margin-top:14px">Try this first</h2><ol><li>Open <b>Today</b> and write one line in <b>Top 3</b>.</li><li>Choose a habit or two in <b>Habits</b>.</li><li>Open <b>Month</b> and add a birthday.</li><li>Tick the first thing you finish.</li></ol>
+   <p style="margin-top:14px">There is no save button for the day. The planner keeps what you write as you go.</p></div></div>`,
+  `<h1>Plan your day</h1><p class="lead">Today is the page to open every morning. Fill in what helps and leave the rest.</p>
+   ${steps('Tasks', ['Type a task and press Enter or the plus.', 'Tap its text to add a time, a priority, a repeat or another date.', 'Tap the box to tick it.'])}
+   ${ask2('Top 3', 'The three things that matter most today. One is plenty.')}
+   ${ask2('Hour by hour', 'Open it and tap an hour to block time for work, sport or dinner.')}
+   ${ask2('Later', 'Thoughts without a date wait here. Tap one to give it a day.')}
+   ${ask2('How are you?', 'Mood, energy, water, sleep and movement, in a few taps.')}
+   ${ask2('Another day', 'Use the arrows at the top to look back or plan ahead.')}${flower(10, 'right:12mm;bottom:15mm;width:38mm')}${flower(9, 'right:52mm;bottom:15mm;width:36mm')}`,
+  `<h1>See what is ahead</h1>
+   ${await half('week', 'Week', ['Write one <b>weekly focus</b> at the top.', 'Swipe to see all seven days. On a computer they stand side by side.', 'Add a task under any day.', '<b>Move unfinished to next week</b> carries open tasks on.', 'Finish with the short <b>weekly review</b>.'])}
+   ${await half('month', 'Month', ['Tap <b>Add a date</b> for birthdays, trips and deadlines.', 'Set one goal and up to three key results.', 'Close the month with <b>Monthly reset</b>.', 'Tap <b>Print</b> for a paper copy.'])}`,
+  `<h1>Grow your flowers</h1>
+   ${await half('habits', 'Habits', ['Start with a ready idea or tap <b>New habit</b>.', 'Choose every day, set days or a few times a week.', 'Tap a day to mark it.', 'Need a pause? <b>Take one today</b> gives you a gentle day and keeps your streaks.'])}
+   ${await half('greenhouse', 'Year and Garden', ['Each month has its own flower. Tasks are its <b>water</b>, habits its <b>sun</b>, check-ins and reviews its <b>food</b>.', 'It never wilts. After a break it waits for you.', 'Find all twelve in <b>Year</b>, and seals, pots and themes in <b>Garden</b>.', 'Prefer it plain? Turn it off in <b>Settings</b>.'])}`,
+  `<h1>Money and big plans</h1>
+   ${await half('money', 'Money', ['Tap <b>Add</b> and type the amount. Choose a category and save.', 'Set a <b>spending plan</b> for the month.', 'Add subscriptions once and they count by themselves.', 'Open <b>Savings</b> to make a jar for a trip or a rainy day.'])}
+   ${await half('goals', 'Goals', ['Add a goal and open it.', 'Give each quarter a <b>milestone</b> and cut it into <b>steps</b>.', 'Give a step a month and it shows up in Month.', 'See <b>Vision</b>, <b>Wheel</b> and <b>Reviews</b> for the bigger picture.'])}`,
+  `<h1>A little time for you</h1>
+   ${await half('wellbeing', 'Wellbeing', ['Check in once a day. The charts draw themselves.', 'Write down <b>three good things</b>.', 'Too much in your head? Put it in <b>Brain dump</b>.'])}
+   ${await half('library', 'Library', ['Add a book under <b>Want to read</b>.', 'Move the slider while you read.', 'Finished books stand on your shelf. Choose the colour of the spine.', 'Films and series go to <b>Watchlist</b>, everything else to <b>Notes</b>.'])}`,
   `<h1>Keep your pages safe</h1><p class="lead">Everything you write stays on your device. It is not sent anywhere, so nobody can bring it back for you.</p>
    ${steps('Save a backup once a month', ['Open <b>Settings</b> and find <b>Backup</b>.', 'Tap <b>Save a backup</b> and keep the file in your cloud folder or email.', 'On a new device, open the planner, tap <b>Restore a backup</b> and choose the file.'])}
    <section><h2>Good to know</h2><p>Phone and tablet do not sync. Choose one as your main planner, or carry a backup file across.</p><p style="margin-top:6px">Clearing browser data also clears the planner. Save a backup before you do.</p><p style="margin-top:6px">Private windows forget everything when they close.</p></section>
@@ -74,13 +106,13 @@ const html = `<!doctype html><html lang="en" data-look="rose"><head><title>The 2
    ${ask('Is it too much for me?', 'Hide any section in Settings. You can bring it back later with everything you wrote.')}
    ${ask('Something does not work.', 'Send me a message on Etsy. Say which device and browser you use, and I will help.')}</section>
    <p style="margin-top:10px;font-size:11.5px;color:var(--text-muted)">For your personal use. Please do not share or resell the link. The money pages are for personal tracking and not financial advice. The wellbeing pages are a personal journal and not medical advice.</p>`,
-].map((body, i) => `<div class="sheet">${address ? '' : '<p class="draft">DRAFT, the link is not set yet</p>'}${body}<p class="foot"><span>The 2027 Edit</span><span>${i + 1} of 4</span></p></div>`).join('')}</body></html>`;
+].map((body, i) => `<div class="sheet">${address ? '' : '<p class="draft">DRAFT, the link is not set yet</p>'}${body}<p class="foot"><span>The 2027 Edit</span><span>${i + 1} of 10</span></p></div>`).join('')}</body></html>`;
 
 await page.setContent(html, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
 const spills = await page.evaluate(() => [...document.querySelectorAll('.sheet')].flatMap((sheet, i) => {
   const edge = sheet.querySelector('.foot').getBoundingClientRect().top;
-  return [...sheet.querySelectorAll('section, p:not(.foot), a')].filter((e) => e.getBoundingClientRect().bottom > edge).map((e) => `page ${i + 1}: ${e.textContent.slice(0, 40)}`);
+  return [...sheet.querySelectorAll('section, p:not(.foot), a, li, img')].filter((e) => e.getBoundingClientRect().bottom > edge).map((e) => `page ${i + 1}: ${e.textContent.slice(0, 40)}`);
 }));
 const file = new URL(`out/${address ? 'The-2027-Edit.pdf' : 'The-2027-Edit-DRAFT.pdf'}`, here).pathname;
 await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true, tagged: true });

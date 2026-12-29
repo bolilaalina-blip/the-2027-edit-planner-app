@@ -1,7 +1,7 @@
 /** The finished shop pictures: real screenshots and the planner's own flowers on its own paper. */
 export const style = `<style>
-  body { width: 1500px; height: 1125px; overflow: hidden; position: relative; background: var(--bg) radial-gradient(var(--soft) 2.2px, transparent 2.6px) 0 0 / 27px 27px; color: var(--ink); font-family: 'Figtree Variable', sans-serif; margin: 0; }
-  h1, h2, .big { font-family: Gloock, serif; font-weight: 400; line-height: 1.04; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+  body { width: 1500px; height: 1125px; overflow: hidden; position: relative; background: var(--bg) radial-gradient(var(--soft) 2.2px, transparent 2.6px) 0 0 / 27px 27px; color: var(--ink); font-family: 'Outfit Variable', sans-serif; margin: 0; }
+  h1, h2, .big { font-family: 'Libre Bodoni Variable', serif; font-weight: 400; line-height: 1.04; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
   h2 { font-size: 78px; } p { text-wrap: balance; } p, li { font-size: 31px; line-height: 1.38; margin: 0; } ul { list-style: none; margin: 0; padding: 0; }
   li { padding: 17px 0; border-top: 2px dashed var(--line); text-wrap: balance; } li:first-child { border: 0; }
   .at { position: absolute; } .muted { color: var(--text-muted); } .accent { color: var(--accent); }

@@ -67,4 +67,4 @@ makes a draft. The listing text, tags and alt texts are in [shop/LISTING.md](sho
 - **The link is the product.** Anyone who has the address can open the planner. There is no login by design. Search
   engines are asked not to list it (`noindex` in `index.html`).
 - **Private windows** forget entries when they close.
-- Fonts: Gloock, Figtree and Caveat, all under the SIL Open Font License, bundled with the site; the licence travels along as `font-licenses.txt`.
+- Fonts: Libre Bodoni, Outfit and Pinyon Script, all under the SIL Open Font License, bundled with the site; the licence travels along as `font-licenses.txt`.

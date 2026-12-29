@@ -16,15 +16,22 @@
   --color-soft: var(--soft);
   --color-on-accent: var(--on-accent);
   --color-leaf: var(--leaf);
-  --font-display: 'Gloock', Georgia, serif;
-  --font-hand: 'Caveat', 'Segoe Script', cursive;
-  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --color-side: var(--side);
+  --color-on-side: var(--on-side);
+  --color-room: var(--room);
+  --color-on-room: var(--on-room);
+  --color-pill: var(--pill);
+  --color-on-pill: var(--on-pill);
+  --color-note: var(--note);
+  --font-display: 'Libre Bodoni Variable', Georgia, serif;
+  --font-script: 'Pinyon Script', 'Segoe Script', cursive;
+  --font-sans: 'Outfit Variable', system-ui, sans-serif;
   --breakpoint-sm: 560px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1000px;
-  --radius-card: 18px;
+  --radius-card: 14px;
   --radius-control: 12px;
-  --shadow-card: 0 1px 2px var(--shadow), 0 6px 16px -8px var(--shadow);
+  --shadow-card: 0 0 0 1px var(--line), 0 10px 24px -16px var(--shadow);
   --shadow-float: 0 10px 40px -8px var(--shadow);
 }
 
@@ -35,6 +42,7 @@
   button:disabled { cursor: not-allowed; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   main:focus { outline: none; }
+  .font-display { letter-spacing: -0.012em; }
   ::selection { background: var(--soft); }
   dialog { color: inherit; }
 }

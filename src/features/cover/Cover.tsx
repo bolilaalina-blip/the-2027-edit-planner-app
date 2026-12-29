@@ -16,14 +16,14 @@ export function Cover({ onOpened }: { onOpened: () => void }) {
       role="region"
       aria-label="Cover"
       onAnimationEnd={(e) => e.target === e.currentTarget && leaving && onOpened()}
-      className={`dotted fixed inset-0 z-50 flex flex-col overflow-x-hidden overflow-y-auto shadow-float outline-none ${leaving ? 'anim-lift' : ''}`}
+      className={`bg-room text-on-room fixed inset-0 z-50 flex flex-col overflow-x-hidden overflow-y-auto shadow-float outline-none ${leaving ? 'anim-lift' : ''}`}
     >
-      <p className="px-6 pt-6 text-center text-[15px] text-muted">HerPlanToBloom</p>
+      <p className="px-6 pt-6 text-center text-[15px]">HerPlanToBloom</p>
       <div className="flex flex-1 flex-col items-center justify-center px-5 py-6 text-center">
-        <h1 className="font-display text-[clamp(112px,34vw,260px)] leading-[0.95] tracking-[-0.03em] text-accent">2027</h1>
-        <p className="mt-3 text-balance font-display text-[28px] leading-tight md:text-4xl">A year that grows with you</p>
-        <p className="mt-2 max-w-[34ch] text-muted">Plan your days, tend your habits, and watch a flower open every month.</p>
-        <Button className="mt-6 min-h-13 px-9 text-[17px]" disabled={leaving} onClick={() => (reduced() ? onOpened() : setLeaving(true))}>Open my planner</Button>
+        <h1 className="font-display text-[clamp(112px,34vw,260px)] leading-[0.95] tracking-[-0.03em]">2027</h1>
+        <p className="mt-4 text-balance font-script text-[40px] leading-none md:text-[56px]">A year that grows with you</p>
+        <p className="mt-4 max-w-[34ch]">Plan your days, tend your habits, and watch a flower open every month.</p>
+        <Button className="mt-6 min-h-13 bg-on-room! px-9 text-[17px] text-room! outline-on-room!" disabled={leaving} onClick={() => (reduced() ? onOpened() : setLeaving(true))}>Open my planner</Button>
       </div>
       <div aria-hidden="true" className="shrink-0">
         <div className="relative z-1 mx-auto flex max-w-[1000px] items-end justify-center gap-[1.500vw] px-3 md:gap-8 [&_svg]:h-auto [&_svg]:w-full">

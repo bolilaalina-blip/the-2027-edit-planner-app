@@ -11,7 +11,7 @@ export async function drawPostcard(plant: SVGSVGElement, { month, flower, line, 
   const css = getComputedStyle(plant);
   const root = getComputedStyle(document.documentElement);
   const v = (n: string) => css.getPropertyValue(n).trim();
-  await Promise.all([document.fonts.load('80px Gloock', 'A'), document.fonts.load('500 40px "Figtree Variable"', 'A')]);
+  await Promise.all([document.fonts.load('80px "Libre Bodoni Variable"', 'A'), document.fonts.load('500 40px "Outfit Variable"', 'A')]);
 
   const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
   const c = canvas.getContext('2d')!;
@@ -33,9 +33,9 @@ export async function drawPostcard(plant: SVGSVGElement, { month, flower, line, 
 
   c.textAlign = 'center';
   const write = (text: string, y: number, font: string, color: string) => { c.font = font; c.fillStyle = v(color); c.fillText(text, W / 2, y, W - 240); };
-  const sans = '"Figtree Variable", system-ui, sans-serif';
+  const sans = '"Outfit Variable", system-ui, sans-serif';
   write(`${MONTHS[month - 1]} 2027`, 230, `500 40px ${sans}`, '--text-muted');
-  write(flower, 1230, '112px Gloock, Georgia, serif', '--ink');
+  write(flower, 1230, '112px "Libre Bodoni Variable", Georgia, serif', '--ink');
   c.font = `400 44px ${sans}`;
   wrap(c, line, 720).forEach((part, i) => write(part, 1312 + i * 58, `400 44px ${sans}`, '--text-muted'));
 
@@ -45,7 +45,7 @@ export async function drawPostcard(plant: SVGSVGElement, { month, flower, line, 
   c.beginPath(); c.moveTo(170, 1445); c.lineTo(W - 170, 1445); c.stroke();
   stats.forEach(([n, label], i) => {
     const x = W / 2 + (i - (stats.length - 1) / 2) * 270;
-    c.font = '92px Gloock, Georgia, serif'; c.fillStyle = v('--accent'); c.fillText(String(n), x, 1568);
+    c.font = '92px "Libre Bodoni Variable", Georgia, serif'; c.fillStyle = v('--accent'); c.fillText(String(n), x, 1568);
     c.font = `500 34px ${sans}`; c.fillStyle = v('--text-muted'); c.fillText(label, x, 1622);
   });
   footer.split('\n').forEach((part, i, all) => write(part, 1722 - (all.length - 1 - i) * 46, `500 34px ${sans}`, '--text-muted'));

@@ -43,9 +43,9 @@ const html = `<!doctype html><html lang="en" data-look="rose"><head><title>The 2
   @page { size: 148mm 210mm; margin: 0; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   html, body { background: none; margin: 0; }
-  .sheet { --bg: #fbf1ef; --paper: #fffaf9; --soft: #f4d6dc; width: 148mm; height: 210mm; box-sizing: border-box; padding: 15mm 14mm 13mm; position: relative; overflow: hidden; break-after: page; background: var(--bg) radial-gradient(#f6e2e1 0.9px, transparent 1.1px) 0 0 / 13px 13px; color: var(--ink); font: 13.5px/1.5 'Figtree Variable', sans-serif; }
+  .sheet { --bg: #fbf1ef; --paper: #fffaf9; --soft: #f4d6dc; width: 148mm; height: 210mm; box-sizing: border-box; padding: 15mm 14mm 13mm; position: relative; overflow: hidden; break-after: page; background: var(--bg) radial-gradient(#f6e2e1 0.9px, transparent 1.1px) 0 0 / 13px 13px; color: var(--ink); font: 13.5px/1.5 'Outfit Variable', sans-serif; }
   .sheet:last-child { break-after: auto; }
-  h1, h2 { font-family: Gloock, serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+  h1, h2 { font-family: 'Libre Bodoni Variable', serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
   h1 { font-size: 34px; } h2 { font-size: 20px; margin-bottom: 6px; } h3 { font-weight: 700; font-size: 14px; margin: 0 0 2px; } p { margin: 0; text-wrap: pretty; }
   .lead { margin-top: 8px; color: var(--text-muted); font-size: 15px; }
   section { background: var(--paper); border-radius: 14px; padding: 12px 16px; margin-top: 10px; }

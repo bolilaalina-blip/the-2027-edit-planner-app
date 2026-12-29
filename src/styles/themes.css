@@ -1,6 +1,76 @@
 /* The only place colours are defined. Themes change these variables and nothing else. */
-/* Cream Editorial: cream paper, plum ink. The first look of a new planner. */
+/* The side bar, the cover and the chosen item in the menu. A look that says nothing takes them from its own accent. */
 :root,
+[data-look] { --side: var(--accent); --on-side: var(--on-accent); --room: var(--side); --on-room: var(--on-side); --pill: var(--soft); --on-pill: var(--ink); --note: var(--soft); }
+/* The six looks of The Content Room: one strong colour for the side and the buttons, soft tints, near-white paper. */
+:root,
+[data-look='cranberry'] {
+  color-scheme: light;
+  --bg: #fff8f7; --dot: transparent; --paper: #fffcfb; --ink: #4a1a33;
+  --text-muted: #694055; --line: #e7dfe1; --control: #987b89;
+  --accent: #8c1d3b; --soft: #f4dada; --on-accent: #fffcfb; --shadow: rgb(74 26 51 / 0.12);
+  --side: var(--accent); --on-side: #fffcfb; --room: #4a1a33; --on-room: #fffcfb; --note: #f1c6c6;
+  --leaf: #7f9668; --leaf-2: #687f54; --stem: #566d47;
+  --petal: #e8a5ae; --petal-2: #d07e8c; --petal-line: #8c1d3b; --heart: #f0cb78;
+  --pot: #a94a60; --pot-2: #8f384d; --pot-rim: #bd6277; --soil: #44222c;
+  --soon: #8a5708; --urgent: #b5321f;
+}
+[data-look='moss'] {
+  color-scheme: light;
+  --bg: #fffdf8; --dot: transparent; --paper: #fffefb; --ink: #26341d;
+  --text-muted: #4b5642; --line: #e3e3dc; --control: #838a7a;
+  --accent: #567047; --soft: #f7dfe4; --on-accent: #fffdf8; --shadow: rgb(38 52 29 / 0.13);
+  --side: var(--accent); --on-side: #fffdf8; --room: #26341d; --on-room: #fffdf8; --pill: #f2c6cf; --note: #dde8be;
+  --leaf: #a9c46c; --leaf-2: #86a254; --stem: #5f7a4f;
+  --petal: #f2c6cf; --petal-2: #e3a1b0; --petal-line: #a5586b; --heart: #f0cf6b;
+  --pot: #c98661; --pot-2: #b06e4b; --pot-rim: #d79a75; --soil: #4a3a2a;
+  --soon: #8a5708; --urgent: #b5362f;
+}
+[data-look='lagoon'] {
+  color-scheme: light;
+  --bg: #f8f7ef; --dot: transparent; --paper: #fffefa; --ink: #0e302f;
+  --text-muted: #375352; --line: #e0e3e0; --control: #7b8f8c;
+  --accent: #1f6562; --soft: #f1d3d1; --on-accent: #fffefa; --shadow: rgb(14 48 47 / 0.13);
+  --side: #6bb1ad; --on-side: #0f3433; --room: #edecdb; --on-room: #143f3e; --pill: #fffefa; --note: #edecdb;
+  --leaf: #7db0a0; --leaf-2: #5c9385; --stem: #3f7568;
+  --petal: #e6748e; --petal-2: #cd5673; --petal-line: #8f2f48; --heart: #f5d489;
+  --pot: #6bb1ad; --pot-2: #519793; --pot-rim: #86c3bf; --soil: #3b4440;
+  --soon: #8a5708; --urgent: #b5362f;
+}
+[data-look='citrus'] {
+  color-scheme: light;
+  --bg: #fffbee; --dot: transparent; --paper: #fffefa; --ink: #1f4448;
+  --text-muted: #456466; --line: #e2e6e3; --control: #7e9393;
+  --accent: #2c6b70; --soft: #fae0d8; --on-accent: #fffefa; --shadow: rgb(31 68 72 / 0.13);
+  --side: #7fc4c3; --on-side: #12393b; --room: #fff3c7; --on-room: #1f4448; --pill: #fff3c7; --note: #fff3c7;
+  --leaf: #a7c4a0; --leaf-2: #83a87c; --stem: #5d8a63;
+  --petal: #c9b4e6; --petal-2: #ab90d2; --petal-line: #664d9c; --heart: #ffe07a;
+  --pot: #f0b9a6; --pot-2: #dd9d87; --pot-rim: #f8d1c5; --soil: #554539;
+  --soon: #8a5708; --urgent: #b5362f;
+}
+[data-look='espresso'] {
+  color-scheme: light;
+  --bg: #f6f3ed; --dot: transparent; --paper: #fefdfb; --ink: #2a1d17;
+  --text-muted: #4e433e; --line: #e2e0dd; --control: #8b837f;
+  --accent: #43291f; --soft: #d6e2f0; --on-accent: #fefdfb; --shadow: rgb(42 29 23 / 0.14);
+  --side: var(--accent); --on-side: #fefdfb; --room: #1f140f; --on-room: #fefdfb; --pill: #c5d6ea; --note: #e6e4b4;
+  --leaf: #97a17e; --leaf-2: #7b8663; --stem: #636d4d;
+  --petal: #dda792; --petal-2: #c48771; --petal-line: #7d4a37; --heart: #ece29a;
+  --pot: #8a6a5c; --pot-2: #725448; --pot-rim: #a08072; --soil: #2f211a;
+  --soon: #8a5708; --urgent: #b5362f;
+}
+[data-look='sienna'] {
+  color-scheme: light;
+  --bg: #f6fbf8; --dot: transparent; --paper: #fffefb; --ink: #3d1a10;
+  --text-muted: #5e4138; --line: #e6e0dc; --control: #98847d;
+  --accent: #963c20; --soft: #cde8da; --on-accent: #fffefb; --shadow: rgb(61 26 16 / 0.13);
+  --side: var(--accent); --on-side: #fffefb; --room: #36150b; --on-room: #fffefb; --note: #fbe3a2;
+  --leaf: #92bfa5; --leaf-2: #71a287; --stem: #51806a;
+  --petal: #f2a987; --petal-2: #db845f; --petal-line: #963c20; --heart: #fbe3a2;
+  --pot: #a8694f; --pot-2: #8f543c; --pot-rim: #bc8068; --soil: #41261b;
+  --soon: #8a5708; --urgent: #b5321f;
+}
+/* Cream Editorial: cream paper, plum ink. */
 [data-look='cream'] {
   color-scheme: light;
   --bg: #f7f0e4; --dot: #e6d9c4; --paper: #fffcf6; --ink: #2c1a23;
@@ -72,6 +142,7 @@
   --h-rose: #ec8aa7; --h-coral: #f0937a; --h-amber: #e7b04c; --h-green: #8cc48f; --h-teal: #7cc0d0; --h-plum: #b9a5ee;
   --m-fixed: #05abd7; --m-variable: #b85570; --m-subs: #ce8b32; --m-debt: #7d6ac0; --m-save: #1d7d3e;
   color-scheme: dark;
+  --side: var(--paper); --on-side: var(--ink); --room: var(--bg); --on-room: var(--ink);
   --bg: #1b1416; --dot: #30242a; --paper: #261c1f; --ink: #f6e8ea;
   --text-muted: #bfa8ad; --line: #3d2d32; --control: #8d7279;
   --accent: #ec8aa7; --soft: #4a2a35; --on-accent: #2a0f19; --shadow: rgb(0 0 0 / 0.5);

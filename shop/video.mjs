@@ -37,7 +37,7 @@ const flower = (m, x, y, w) => `<div class="flower" style="left:${x}px;top:${y}p
 const [W, H, SCALE, X, Y] = [1200, 750, 1.09, 96, 356]; // the screen inside the laptop
 await page.route('**/scene.html', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><html data-look="rose">${style}<link rel="stylesheet" href="${url}assets/${css}"><style>
   body { height: 1500px; } .lid { box-sizing: content-box; }
-  #caption { left: 60px; top: 92px; width: 1380px; text-align: center; color: #fff6f1; font: 400 104px/1.05 Gloock, serif; letter-spacing: -0.01em; white-space: nowrap; }
+  #caption { left: 60px; top: 92px; width: 1380px; text-align: center; color: #fff6f1; font: 400 104px/1.05 'Libre Bodoni Variable', serif; letter-spacing: -0.01em; white-space: nowrap; }
   iframe { display: block; width: ${W}px; height: ${H}px; border: 0; transform: scale(${SCALE}); transform-origin: 0 0; background: #fbf1ef; }
   #cursor { left: 0; top: 0; width: 46px; filter: drop-shadow(0 3px 4px rgb(40 8 22 / 0.4)); } #ring { left: 0; top: 0; width: 70px; height: 70px; margin: -35px; border-radius: 50%; border: 5px solid #b0426a; opacity: 0; }
 </style><body>${room}<div id="caption" class="at"></div>

@@ -21,7 +21,7 @@ export function Ink({ children }: { children: ReactNode }) {
         {ink === 'swash' && <svg {...pen} viewBox="0 0 200 14" preserveAspectRatio="none" strokeWidth="2.4" className="absolute -bottom-2.5 left-0 h-3 w-full"><path d="M3 8C40 2 86 3 122 6S182 9 197 4M30 12C70 7 120 9 158 11" vectorEffect="non-scaling-stroke" /></svg>}
         {ink === 'doodles' && <svg {...pen} viewBox="0 0 44 40" strokeWidth="2" className="absolute -top-3 -right-11 h-9 w-10"><path d="M12 12l3 6 6 1-5 4 1 6-5-3-6 3 1-6-4-5 6-1zM32 6q1 5 5 5-4 1-5 5-1-4-5-5 4 0 5-5M31 26c-5-5 2-7 3-3 2-4 8-1 3 4l-3 3z" /></svg>}
       </span>
-      {ink === 'margin' && <span aria-hidden="true" className="ml-3 inline-block -rotate-4 font-hand text-[25px] leading-none font-semibold whitespace-nowrap text-accent">{NOTES[day % NOTES.length]}</span>}
+      {ink === 'margin' && <span aria-hidden="true" className="ml-3 inline-block -rotate-4 font-script text-[34px] leading-none whitespace-nowrap text-accent">{NOTES[day % NOTES.length]}</span>}
     </>
   );
 }

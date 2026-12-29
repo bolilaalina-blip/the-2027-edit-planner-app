@@ -7,7 +7,7 @@ declare const axe: typeof axeCore;
 const source = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const audit = (page: Page) => page.evaluate(async () => (await axe.run(document)).violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')}`)));
 
-for (const [theme, width, tint] of [['cream', 390], ['cream', 1280], ['rose', 390], ['sage', 834], ['lavender', 1280], ['midnight', 390], ['cream', 390, '#ffe066'], ['midnight', 834, '#2f4a7d']] as const) {
+for (const [theme, width, tint] of [['cranberry', 390], ['cranberry', 1280], ['moss', 390], ['lagoon', 1280], ['citrus', 390], ['espresso', 834], ['sienna', 1280], ['cream', 1280], ['rose', 390], ['sage', 834], ['lavender', 1280], ['midnight', 390], ['lagoon', 390, '#ffe066'], ['midnight', 834, '#2f4a7d']] as const) {
   test(`no accessibility findings: ${theme}${tint ? ` with ${tint}` : ''}, ${width} px`, async ({ context }) => {
     const page = await open(context, { data: year({ theme, ...(tint && { tint }) }) });
     await page.setViewportSize({ width, height: 900 });

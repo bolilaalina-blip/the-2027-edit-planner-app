@@ -7,6 +7,8 @@ const date = match(DATE, 'a 2027 date');
 const time = match(/^([01]\d|2[0-3]):[0-5]\d$/, 'a time');
 const level = oneOf(1, 2, 3, 4, 5);
 
+export const ROOM_STYLES = ['paris', 'academia', 'cozy', 'japanese', 'boho'] as const;
+export type RoomStyle = (typeof ROOM_STYLES)[number];
 export const SECTION_IDS = ['week', 'month', 'year', 'habits', 'money', 'goals', 'wellbeing', 'care', 'home', 'library'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 export const HABIT_ICONS = ['drop', 'walk', 'book', 'sun', 'leaf', 'wellbeing', 'notes', 'moon'] as const;
@@ -14,7 +16,7 @@ export const HABIT_COLORS = ['rose', 'coral', 'amber', 'green', 'teal', 'plum'] 
 
 const settings = obj({
   name: def(str, () => ''),
-  theme: def(oneOf('cream', 'rose', 'sage', 'lavender', 'midnight', 'seaglass', 'apricot', 'dusk'), () => 'cream' as const),
+  theme: def(oneOf('cranberry', 'moss', 'lagoon', 'citrus', 'espresso', 'sienna', 'cream', 'rose', 'sage', 'lavender', 'midnight', 'seaglass', 'apricot', 'dusk'), () => 'cranberry' as const),
   /** The reader's own colour. Without it the theme keeps its own. */
   tint: opt(match(/^#[0-9a-f]{6}$/, 'a colour')),
   weekStart: def(oneOf('mon', 'sun'), () => 'mon' as const),
@@ -25,6 +27,7 @@ const settings = obj({
   bloom: def(bool, () => true),
   /** The room on Today. */
   room: def(bool, () => true),
+  roomStyle: def(oneOf(...ROOM_STYLES), () => 'paris' as const),
   /** Levels, quests, seals and the rest of the garden games. */
   gamification: def(bool, () => true),
   sounds: def(bool, () => false),

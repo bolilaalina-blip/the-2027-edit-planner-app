@@ -14,9 +14,10 @@
     "buyer-pdf": "node shop/buyer-pdf.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/libre-bodoni": "^6.0.1",
+    "@fontsource-variable/outfit": "^6.0.0",
     "@fontsource/caveat": "^5.3.1",
-    "@fontsource/gloock": "^5.3.1",
+    "@fontsource/pinyon-script": "^6.0.1",
     "idb-keyval": "^6.3.0",
     "immer": "^11.2.26",
     "react": "^19.3.1",

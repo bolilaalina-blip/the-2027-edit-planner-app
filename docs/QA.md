@@ -1,5 +1,19 @@
 # QA checklist
 
+## Edition 1.1, step 3: the room, five bedrooms, the look of The Content Room
+
+Checked on 29 December 2026 in Chromium. `npm test`: 83 of 83. `npm run e2e`: 46 of 46.
+
+| Check | Result |
+|---|---|
+| Edition 1.0 with a full demo year, then this build at the same address | All 13 kinds of entries identical, the theme stays |
+| A backup from 1.0 restored | Identical |
+| Accessibility on all 28 pages | No findings in the six new looks, Cream, Rose, Sage, Lavender, Midnight, and with a bright and a dark colour picked |
+| Every thing in the room by dot, keyboard and without 3D | Opens its part of the planner |
+| Bedroom style | Changes at once, stays after a reload |
+
+Not checked: speed on a real phone.
+
 ## Edition 1.1, step 1: Self care, Home, Cream, colours
 
 Checked on 29 December 2026 in Chromium. `npm test`: 83 of 83. `npm run e2e`: 33 of 33.

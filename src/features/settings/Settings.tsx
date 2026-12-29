@@ -2,6 +2,7 @@ import { PageTitle } from '@/components/PageTitle';
 import { Card, Field, Segmented, Toggle } from '@/components/ui';
 import { levelName } from '@/lib/play';
 import { play } from '@/lib/sound';
+import { RoomStyles } from '@/features/room/RoomStyles';
 import { update, useData } from '@/state/store';
 import { HomeScreenPanel } from './HomeScreen';
 import { BackupPanel } from './Backup';
@@ -22,7 +23,7 @@ export default function Settings() {
           <p className="mb-1 text-muted">Hide what you do not need. Nothing you wrote is deleted.</p>
           <SectionOptions />
         </Card>
-        <Card title="Flower room"><Toggle label="Show my room on Today" checked={room} onChange={(v) => update((d) => { d.settings.room = v; })} /><p className="mt-1 text-sm text-muted">Tap a thing in the room to open its part of the planner. Drag sideways to look around.</p></Card>
+        <Card title="Flower room"><Toggle label="Show my room on Today" checked={room} onChange={(v) => update((d) => { d.settings.room = v; })} /><p className="mt-1 text-sm text-muted">Tap a thing in the room to open its part of the planner. Drag sideways to look around.</p>{room && <div className="mt-4"><RoomStyles /></div>}</Card>
         <Card title="Bloom"><Toggle label="Show my flowers" checked={bloom} onChange={(v) => update((d) => { d.settings.bloom = v; })} />
           {bloom && <><Toggle label="Levels, quests and seals" checked={gamification} onChange={(v) => update((d) => { d.settings.gamification = v; })} /><Toggle label="Soft sounds" checked={sounds} onChange={(v) => { update((d) => { d.settings.sounds = v; }); if (v) play('chime'); }} /></>}
           <p className="mt-1 text-sm text-muted">Turn off whatever you do not need. Everything you earned stays safe.</p></Card>

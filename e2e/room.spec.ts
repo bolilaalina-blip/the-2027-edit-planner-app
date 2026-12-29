@@ -68,5 +68,36 @@ test('the room needs no other server and waits in the offline cache', async ({ c
   await expect(dot(page, 'Flower box: Habits')).toBeVisible();
   const worker = await (await request.get('sw.js')).text();
   expect(worker).toMatch(/assets\/scene-[\w-]+\.js/);
-  expect(worker).toMatch(/assets\/room-[\w-]+\.webp/);
+  expect(worker).toMatch(/assets\/japanese-[\w-]+\.webp/);
+});
+
+test('the bedroom style can be changed, and stays', async ({ context }) => {
+  const page = await open(context);
+  await room(page).getByRole('button', { name: 'Style: Paris' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Bedroom style' });
+  for (const name of ['Dark academia', 'Cozy', 'Japanese', 'Boho chic', 'Paris', 'Japanese']) {
+    await sheet.getByRole('radio', { name }).check();
+    await expect(sheet.getByRole('radio', { name })).toBeChecked();
+  }
+  await sheet.getByRole('button', { name: 'Done' }).click();
+  await expect(room(page).getByRole('button', { name: 'Style: Japanese' })).toBeFocused();
+  // The things still open the same parts of the planner
+  await dot(page, 'Desk: Today’s tasks').click();
+  await expect(room(page).getByRole('heading', { name: 'Today’s tasks' })).toBeVisible();
+  await saved(page);
+  await page.reload();
+  await expect(room(page).getByRole('button', { name: 'Style: Japanese' })).toBeVisible();
+  await page.goto('./#/settings');
+  await expect(page.getByRole('radio', { name: 'Japanese' })).toBeChecked();
+});
+
+test('without 3D the picture follows the style', async ({ context }) => {
+  await context.addInitScript(no3D);
+  const page = await open(context, { data: { settings: { onboarded: true, roomStyle: 'boho' } } });
+  await expect(room(page).locator('img')).toHaveAttribute('src', /boho/);
+  await room(page).getByRole('button', { name: 'Style: Boho chic' }).click();
+  await page.getByRole('radio', { name: 'Cozy' }).check();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0); // closed, and its small pictures gone
+  await expect(room(page).locator('img')).toHaveAttribute('src', /cozy/);
 });

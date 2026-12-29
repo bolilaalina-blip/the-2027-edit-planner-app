@@ -71,6 +71,7 @@ The shape that counts is `src/lib/model.ts`. Version 2 (edition 1.1) adds two pa
 - `care`: `rituals` (name, note, icon) and `days` (what got time set aside, what was enjoyed).
 - `home`: `tasks` with an `area` (living, kitchen, bedroom, bathroom, other) and `doneOn`.
 - `settings.tint`: the reader's own colour, if one was picked.
+- `settings.room` and `settings.roomStyle`: whether Today shows the room, and which bedroom it is.
 
 Entries from version 1 pass through `MIGRATIONS[1]`: they stay as they are, and a reader without a saved theme keeps Rose.
 A version 1 planner refuses a version 2 backup, so nothing gets lost on the way. The first draft of the schema follows.
@@ -204,22 +205,31 @@ kept as one undo copy.
 
 `<Bloom flower stage progress variant? grafts? resting? size />` takes props only and knows nothing about the store.
 
-## 6. Design: Cream Editorial and Rose
+## 6. Design: the look of The Content Room
 
-Since edition 1.1 a new planner opens in **Cream**: cream paper, plum ink and buttons, the same type as before. A picked
-colour goes through `lib/tint.ts`, which darkens or lightens it until text is at least 4.5:1. Dark banners with drawings
-were tried at the top of every section and taken out again: the plain titles stay.
+Since edition 1.1 the planner shares the look of The Content Room: six palettes, Libre Bodoni for headings, Outfit for
+everything else, a solid coloured side bar (bottom bar on a phone) with a pill for the open section, pill buttons and
+near-white cards with a thin line. New planners open in **Cranberry & Plum**. The earlier looks (Cream, Rose, Sage, Lavender,
+Midnight and the earned ones) stay in Settings, and nobody's saved theme changes. A picked colour goes through `lib/tint.ts`,
+which darkens or lightens it until text is at least 4.5:1. Three tints are a little lighter or darker than on the content
+site, because small text sits on them here. Dark banners with drawings were tried at the top of every section and taken out
+again: the plain titles stay.
+
+**The room** (`src/features/room`) is a 3D bedroom on Today, built from simple shapes and loaded on its own after the page.
+Five styles: Paris, Dark academia, Cozy, Japanese, Boho chic. `looks.ts` holds the colours, light and kinds of furniture,
+`furniture.ts` and `extras.ts` build them, `scene.ts` draws. Things keep their places in every style, so the dots and the
+camera stay the same. Without 3D the same buttons sit on a picture from `stills/`; after a change to a room, make its picture again.
 
 The notes below describe Rose, the first look.
 
 A sister to the student planner: dotted background, soft rounded cards, a pink accent and a flower in a terracotta pot.
 It replaces the Cream Editorial direction of the original brief (cover frame, ribbon, side tabs, paper grain, Bodoni).
 
-- **Colours** live in `src/styles/themes.css`. Themes: Cream (default), Rose, Sage, Lavender, Midnight. Every text pair is at
+- **Colours** live in `src/styles/themes.css`. Themes: Cranberry & Plum (default), Moss & Blush, Lagoon & Melon, Citrus Garden, Espresso & Sky, Sienna & Mint, Cream, Rose, Sage, Lavender, Midnight. Every text pair is at
   least 4.5:1 and every control border at least 3:1 in all of them.
-- **Type:** Gloock for headings and numbers, Figtree for everything else, 16 px in inputs. Neither font covers Ukrainian
+- **Type:** Libre Bodoni for headings and numbers, Outfit for everything else, Pinyon Script for a rare flourish, 16 px in inputs. Neither font covers Ukrainian
   letters, so Cyrillic text uses the device's own font.
-- **Shape:** cards 18 px, controls 12 px, buttons fully round, tap targets at least 44 px.
+- **Shape:** cards 14 px, controls 12 px, buttons fully round, tap targets at least 44 px.
 - **Layout:** left sidebar from 1000 px, bottom bar below that.
 - **Motion:** 200 ms page, 220 ms tick, 700 ms unfurl, slow sway; none under `prefers-reduced-motion`.
 - **Kept from the brief:** Bloom, Greenhouse (pots on a shelf), Year in Stamps, original monthly lines, no emoji, no stock art.

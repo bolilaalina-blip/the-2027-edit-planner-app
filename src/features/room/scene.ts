@@ -1,5 +1,7 @@
-import { AmbientLight, CylinderGeometry, DirectionalLight, Group, HemisphereLight, LatheGeometry, Mesh, MeshBasicMaterial, MeshLambertMaterial, PCFShadowMap, PerspectiveCamera, Raycaster, Scene, Spherical, Vector2, Vector3, WebGLRenderer, type Object3D } from 'three';
+import { AmbientLight, CylinderGeometry, DirectionalLight, Group, HemisphereLight, LatheGeometry, Mesh, MeshBasicMaterial, MeshLambertMaterial, PCFShadowMap, PerspectiveCamera, PointLight, Raycaster, Scene, Spherical, Vector2, Vector3, WebGLRenderer } from 'three';
+import type { RoomStyle } from '@/lib/model';
 import { furniture, type Piece } from './furniture';
+import { LOOKS } from './looks';
 import type { SpotId } from './spots';
 
 /** Where the camera stands: what it looks at, how far away, turned sideways and up (radians). */
@@ -14,7 +16,8 @@ const VIEWS: Record<SpotId, View> = {
   jar: { at: [2.35, 0.95, 1.85], far: 5.2, side: 0.72, up: 0.36 },
 };
 /** The little mark that sits on each thing. */
-const MARKS: Record<SpotId, [number, number, number]> = { planter: [-2.45, 1.45, 1.15], board: [0.72, 2.42, -2.85], desk: [0.5, 1.22, -2.2], shelf: [2.32, 1.6, -2.35], armchair: [2.05, 1.0, 0.4], jar: [2.35, 1.1, 1.95] };
+const PLACES: Record<SpotId, [number, number, number]> = { planter: [-2.45, 1.45, 1.15], board: [0.72, 2.42, -2.85], desk: [0.5, 1.22, -2.2], shelf: [2.32, 1.6, -2.35], armchair: [2.05, 1.0, 0.4], jar: [2.35, 1.1, 1.95] };
+const LOW_DESK: [number, number, number] = [0.5, 0.72, -2.2];
 const FOV = 20;
 const TURN = 0.42; // how far a drag can turn the room
 
@@ -27,7 +30,7 @@ export interface RoomEvents {
   onLost: () => void;
 }
 
-export function createRoom(canvas: HTMLCanvasElement, open: SpotId[], still: boolean, on: RoomEvents) {
+export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: SpotId[], still: boolean, on: RoomEvents) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   let sharp = Math.min(devicePixelRatio, 2);
   renderer.setPixelRatio(sharp);
@@ -37,8 +40,12 @@ export function createRoom(canvas: HTMLCanvasElement, open: SpotId[], still: boo
   renderer.shadowMap.needsUpdate = true;
 
   const scene = new Scene();
-  scene.add(new HemisphereLight('#fffaf3', '#c9ab98', 1.7), new AmbientLight('#fff3e8', 0.45));
-  const sun = new DirectionalLight('#fff2df', 1.9);
+  const day = new HemisphereLight();
+  const warm = new AmbientLight('#fff3e8');
+  const lamp = new PointLight('#ffb866', 0, 5.5, 1.6);
+  lamp.position.set(-0.45, 1.35, -2.35);
+  scene.add(day, warm, lamp);
+  const sun = new DirectionalLight();
   sun.position.set(-4.2, 9, 5.2);
   sun.target.position.set(-0.4, 0, -0.4);
   sun.castShadow = true;
@@ -49,13 +56,13 @@ export function createRoom(canvas: HTMLCanvasElement, open: SpotId[], still: boo
   sun.shadow.radius = 5;
   scene.add(sun, sun.target);
 
-  const { solid, light } = furniture();
   const matte = new MeshLambertMaterial({ vertexColors: true });
   const bright = new MeshBasicMaterial({ vertexColors: true });
-  const targets: Object3D[] = [];
+  const targets: Mesh[] = [];
   const pieces = {} as Record<Piece, Group>;
-  for (const [name, shape] of Object.entries(solid) as [Piece, (typeof solid)[Piece]][]) {
-    const mesh = new Mesh(shape, matte);
+  const first = furniture(style);
+  for (const name of Object.keys(first.solid) as Piece[]) {
+    const mesh = new Mesh(first.solid[name], matte);
     mesh.receiveShadow = true;
     mesh.castShadow = name !== 'shell';
     mesh.name = name;
@@ -64,10 +71,25 @@ export function createRoom(canvas: HTMLCanvasElement, open: SpotId[], still: boo
     scene.add(pieces[name]);
     targets.push(mesh);
   }
+  const glowing = Object.entries(first.light).map(([name, shape]) => { const mesh = new Mesh(shape, bright); mesh.name = name; scene.add(mesh); return mesh; });
+  /** Swaps the furniture and the light. The things stay in their places. */
+  const dress = (next: RoomStyle) => {
+    const { solid, light } = furniture(next);
+    for (const m of [...targets, ...glowing]) m.geometry.dispose(); // frees the graphics memory, the shapes are kept
+    for (const m of targets) m.geometry = solid[m.name as Piece];
+    for (const m of glowing) m.geometry = light[m.name as keyof typeof light];
+    const l = LOOKS[next].light;
+    sun.color.set(l.sun); sun.intensity = l.power;
+    day.color.set(l.sky); day.groundColor.set(l.ground); day.intensity = l.fill;
+    warm.intensity = l.warm;
+    lamp.intensity = l.glow;
+    style = next;
+    renderer.shadowMap.needsUpdate = true;
+  };
+  dress(style);
   pieces.armchair.position.set(2.12, 0, 0.3);
   pieces.armchair.rotation.y = -0.62;
   pieces.jar.position.set(2.35, 0, 1.85);
-  for (const g of Object.values(light)) scene.add(new Mesh(g, bright));
   const glass = new Mesh(new LatheGeometry([[0.001, 0], [0.24, 0], [0.27, 0.03], [0.27, 0.46], [0.24, 0.54], [0.17, 0.59], [0.17, 0.62]].map(([x, y]) => new Vector2(x, y)), 40), new MeshLambertMaterial({ color: '#e4f0ef', transparent: true, opacity: 0.36, depthWrite: false }));
   glass.position.y = 0.712;
   pieces.jar.add(glass);
@@ -95,7 +117,7 @@ export function createRoom(canvas: HTMLCanvasElement, open: SpotId[], still: boo
   const marks = () => {
     place();
     const v = new Vector3();
-    on.onMarks(Object.fromEntries(open.map((id) => { v.set(...MARKS[id]).project(camera); return [id, [(v.x + 1) * 50, (1 - v.y) * 50]]; })) as Record<SpotId, [number, number]>);
+    on.onMarks(Object.fromEntries(open.map((id) => { v.set(...(id === 'desk' && style === 'japanese' ? LOW_DESK : PLACES[id])).project(camera); return [id, [(v.x + 1) * 50, (1 - v.y) * 50]]; })) as Record<SpotId, [number, number]>);
   };
 
   let run = 0;
@@ -178,6 +200,7 @@ export function createRoom(canvas: HTMLCanvasElement, open: SpotId[], still: boo
 
   return {
     go,
+    setStyle: (next: RoomStyle) => { if (next === style) return; dress(next); marks(); ask(); },
     setOpen: (next: SpotId[]) => { open = next; marks(); },
     dispose() {
       cancelAnimationFrame(run);

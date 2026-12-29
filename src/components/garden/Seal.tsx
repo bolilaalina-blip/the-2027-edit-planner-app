@@ -33,7 +33,7 @@ export function Seal({ badge, locked, size = 88, animate }: { badge: Pick<Badge,
       <path d={out} fill={locked ? 'var(--paper)' : color} stroke={locked ? 'var(--control)' : 'none'} strokeWidth="1.500" strokeDasharray={locked ? '4 3' : undefined} />
       {!locked && <path d={line} {...lines} opacity="0.8" />}
       {number
-        ? <text x="48" y={y + big * 0.34} textAnchor="middle" fontFamily="Gloock, Georgia, serif" fontSize={big} fill={ink}>{badge.mark}</text>
+        ? <text x="48" y={y + big * 0.34} textAnchor="middle" fontFamily="'Libre Bodoni Variable', Georgia, serif" fontSize={big} fill={ink}>{badge.mark}</text>
         : <g transform={`translate(${48 - 18} ${y - 18}) scale(1.500)`} style={{ color: ink }}><Icon name={badge.mark as IconName} size={24} /></g>}
       {!locked && number && badge.shape !== 'ribbon' && <path d={`M34 ${y + 19}h28M42 ${y - 21}h12`} {...lines} strokeLinecap="round" />}
     </svg>
@@ -51,7 +51,7 @@ export function LevelBadge({ level, size = 88, animate }: { level: number; size?
         const a = (158 - i * 20.500) * side;
         return <g key={`${i}${side}`} transform={`rotate(${a} 48 48) translate(48 8) rotate(${side > 0 ? -58 : 58})`}><path d="M0 0C-6-4-6-11 0-16C6-11 6-4 0 0Z" fill={i < level ? 'var(--leaf-2)' : 'var(--line)'} /></g>;
       }))}
-      <text x="48" y="60" textAnchor="middle" fontFamily="Gloock, Georgia, serif" fontSize="34" fill="var(--on-accent)">{level}</text>
+      <text x="48" y="60" textAnchor="middle" fontFamily="'Libre Bodoni Variable', Georgia, serif" fontSize="34" fill="var(--on-accent)">{level}</text>
     </svg>
   );
 }

@@ -27,7 +27,7 @@ export function Plate({ slices }: { slices: Slice[] }) {
         <circle cx="110" cy="110" r="106" fill="var(--bg)" stroke="var(--line)" strokeWidth="1.500" />
         <circle cx="110" cy="110" r="92" fill="var(--paper)" stroke="var(--line)" />
         {parts.map(({ s, d }) => <path key={s.id} d={d} fillRule="evenodd" fill={`var(--m-${s.group})`} opacity={!on || on === s.id ? 1 : 0.35} onPointerEnter={() => setOn(s.id)} onPointerDown={() => setOn(s.id)} />)}
-        <text x="110" y="106" textAnchor="middle" fontFamily="Gloock, Georgia, serif" fontSize={formatMoney((chosen ?? { cents: all }).cents, cur).length > 8 ? 17 : 22} fill="var(--ink)">{formatMoney(chosen?.cents ?? all, cur)}</text>
+        <text x="110" y="106" textAnchor="middle" fontFamily="'Libre Bodoni Variable', Georgia, serif" fontSize={formatMoney((chosen ?? { cents: all }).cents, cur).length > 8 ? 17 : 22} fill="var(--ink)">{formatMoney(chosen?.cents ?? all, cur)}</text>
         <text x="110" y="124" textAnchor="middle" fontSize="12" fill="var(--text-muted)">{chosen ? (chosen.name.length > 14 ? `${chosen.name.slice(0, 13)}…` : chosen.name) : slices.some((s) => s.group === 'save') ? 'out and saved' : 'went out'}</text>
       </svg>
       <div className="space-y-3">

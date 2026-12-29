@@ -37,19 +37,20 @@ export function AppShell() {
     main.current?.focus({ preventScroll: true });
   }, [pathname, label]);
 
-  const bottomItem = 'flex h-16 w-full flex-col items-center justify-center gap-0.5 text-[13px]';
+  const bottomItem = 'mx-auto my-1 flex h-15 w-full max-w-[84px] flex-col items-center justify-center gap-0.5 rounded-[16px] text-[13px]';
+  const chosen = 'bg-pill font-medium text-on-pill [--ink:var(--on-pill)] [--tone:var(--accent)]';
   return (
     <>
       <div inert={blocked} className="dotted min-h-dvh lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
         <a href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }} className="sr-only z-40 rounded-full bg-accent px-5 py-3 text-on-accent focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to the page</a>
 
-        <nav aria-label="Sections" className="hidden border-r border-line bg-paper/70 lg:block">
+        <nav aria-label="Sections" className="hidden bg-side text-on-side [--ink:var(--on-side)] [--tone:var(--on-side)] lg:block">
           <div className="sticky top-0 flex h-dvh flex-col overflow-y-auto px-3.5 py-5">
-            <button type="button" onClick={() => setCover(true)} aria-label="The 2027 Edit, back to the cover" className="mb-3 min-h-11 px-3 text-left font-display text-2xl">The 2027 Edit</button>
-            <ul className="flex flex-1 flex-col gap-0.5">
+            <button type="button" onClick={() => setCover(true)} aria-label="The 2027 Edit, back to the cover" className="mb-3 min-h-11 px-4 text-left font-display text-2xl font-medium">The 2027 Edit</button>
+            <ul className="flex flex-1 flex-col gap-1">
               {visible.map((s) => (
                 <li key={s.id} className="last:mt-auto">
-                  <NavLink to={s.path} className={({ isActive }) => `flex min-h-11 items-center gap-3 rounded-control px-3 transition-colors duration-150 ${isActive ? 'bg-soft font-semibold' : 'text-muted hover:bg-line hover:text-ink'}`}>
+                  <NavLink to={s.path} className={({ isActive }) => `flex min-h-11 items-center gap-3 rounded-full px-4 transition-colors duration-150 ${isActive ? 'bg-pill font-medium text-on-pill [--ink:var(--on-pill)] [--tone:var(--accent)]' : 'hover:bg-on-side/12'}`}>
                     <Picture name={s.icon} size={26} />{s.label}
                   </NavLink>
                 </li>
@@ -65,12 +66,12 @@ export function AppShell() {
         </main>
       </div>
 
-      <nav aria-label="Main" inert={blocked} className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden">
-        <ul className="mx-auto flex max-w-[640px]">
+      <nav aria-label="Main" inert={blocked} className="fixed inset-x-0 bottom-0 z-20 bg-side pb-[env(safe-area-inset-bottom)] text-on-side [--ink:var(--on-side)] [--tone:var(--on-side)] lg:hidden">
+        <ul className="mx-auto flex max-w-[640px] px-1">
           {bottom.map((s) => (
-            <li key={s.id} className="flex-1"><NavLink to={s.path} className={({ isActive }) => `${bottomItem} ${isActive ? 'font-bold text-accent' : ''}`}><Picture name={s.icon} size={27} />{s.label}</NavLink></li>
+            <li key={s.id} className="flex-1"><NavLink to={s.path} className={({ isActive }) => `${bottomItem} ${isActive ? chosen : ''}`}><Picture name={s.icon} size={27} />{s.label}</NavLink></li>
           ))}
-          <li className="flex-1"><button type="button" aria-haspopup="dialog" onClick={() => setMore(true)} className={`${bottomItem} ${inMore ? 'font-bold text-accent' : ''}`}><Picture name="more" size={27} />More</button></li>
+          <li className="flex-1"><button type="button" aria-haspopup="dialog" onClick={() => setMore(true)} className={`${bottomItem} ${inMore ? chosen : ''}`}><Picture name="more" size={27} />More</button></li>
         </ul>
       </nav>
 

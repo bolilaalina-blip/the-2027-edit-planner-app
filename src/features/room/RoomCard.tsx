@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { Picture, type PictureName } from '@/components/Picture';
 import { Sheet } from '@/components/Sheet';
@@ -38,12 +38,16 @@ export function RoomCard({ date }: { date: ISODate }) {
   styleNow.current = style;
 
   const go = (id: SpotId | null) => {
-    const from = place.current;
     setAt(id);
     room.current?.go(id);
-    // The pressed button goes away, so the focus moves on to its counterpart.
-    requestAnimationFrame(() => (id ? back.current : from && buttons.current[from])?.focus({ preventScroll: true }));
   };
+  // The pressed button goes away, so the focus moves on to its counterpart at once: Escape works from the first moment.
+  const was = useRef<SpotId | null>(null);
+  useLayoutEffect(() => {
+    if (at === was.current) return;
+    (at ? back.current : was.current && buttons.current[was.current])?.focus({ preventScroll: true });
+    was.current = at;
+  }, [at]);
   const goRef = useRef(go);
   goRef.current = go;
 

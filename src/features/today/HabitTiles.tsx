@@ -10,6 +10,7 @@ import { award } from '@/lib/growth';
 import type { Habit } from '@/lib/model';
 import { dueWeight, habitsOn } from '@/lib/tasks';
 import { dayIn, update, useData } from '@/state/store';
+import { perform } from '@/state/ui';
 
 const NONE: string[] = [];
 
@@ -24,6 +25,7 @@ export function toggleHabit(id: string, date: ISODate, done: boolean) {
     day.habits.push(id);
     award(d, { source: 'habit', id, date, due: dueWeight(habitsOn(d.habits, date)) }, deviceToday());
   });
+  if (done) perform('water');
 }
 
 export function HabitTiles({ date }: { date: ISODate }) {

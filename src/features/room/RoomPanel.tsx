@@ -15,6 +15,8 @@ import type { Jar } from '@/lib/model';
 import { formatMoney, savedIn } from '@/lib/money';
 import { habitsOn, tasksOn } from '@/lib/tasks';
 import { update, useData } from '@/state/store';
+import { perform } from '@/state/ui';
+import { Mirror } from './Mirror';
 import type { SPOTS, SpotId } from './spots';
 
 const Empty = ({ children }: { children: ReactNode }) => <p className="text-muted">{children}</p>;
@@ -83,18 +85,18 @@ function Care() {
   const today = deviceToday();
   const day = careOn(care, today);
   if (!care.rituals.length) return <Empty>Your tray is empty. Add something you love.</Empty>;
-  return <ul className={LIST}>{care.rituals.slice(0, 6).map((r) => <CheckLine key={r.id} text={r.name} done={momentOf(day, r.id) === 'done'} onToggle={(v) => update((d) => setMoment(d, r.id, today, v ? 'done' : 'idle'))} />)}</ul>;
+  return <ul className={LIST}>{care.rituals.slice(0, 6).map((r) => <CheckLine key={r.id} text={r.name} done={momentOf(day, r.id) === 'done'} onToggle={(v) => { update((d) => setMoment(d, r.id, today, v ? 'done' : 'idle')); if (v) perform('cup'); }} />)}</ul>;
 }
 
-const INSIDE: Record<SpotId, (p: { date: ISODate }) => ReactNode> = { planter: Habits, desk: Tasks, shelf: Books, jar: Savings, board: Vision, armchair: Care };
+const INSIDE: Record<SpotId, (p: { date: ISODate; onFace: (close: boolean) => void }) => ReactNode> = { mirror: Mirror, planter: Habits, desk: Tasks, shelf: Books, jar: Savings, board: Vision, armchair: Care };
 
-export function RoomPanel({ spot, date }: { spot: (typeof SPOTS)[number]; date: ISODate }) {
+export function RoomPanel({ spot, date, onFace }: { spot: (typeof SPOTS)[number]; date: ISODate; onFace: (close: boolean) => void }) {
   const Inside = INSIDE[spot.id];
   return (
     <div key={spot.id} className="anim-page">
       <h2 className="mb-1 font-display text-[23px]">{spot.name}</h2>
-      <Inside date={date} />
-      <Link to={spot.path} className="mt-2 -ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-full px-1 font-semibold text-accent hover:underline">{spot.id === 'desk' ? 'See the whole week' : `Open ${spot.name.toLowerCase()}`}<Icon name="right" size={18} /></Link>
+      <Inside date={date} onFace={onFace} />
+      {spot.path && <Link to={spot.path} className="mt-2 -ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-full px-1 font-semibold text-accent hover:underline">{spot.id === 'desk' ? 'See the whole week' : `Open ${spot.name.toLowerCase()}`}<Icon name="right" size={18} /></Link>}
     </div>
   );
 }

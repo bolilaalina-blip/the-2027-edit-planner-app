@@ -73,6 +73,7 @@ The shape that counts is `src/lib/model.ts`. Version 2 (edition 1.1) adds two pa
 - `settings.tint`: the reader's own colour, if one was picked.
 - `money.jars[].dream`: what a savings jar looks like in the room once it is full. A jar without one brings a gift box.
 - `settings.room` and `settings.roomStyle`: whether Today shows the room, and which bedroom it is.
+- `settings.me`: the figure in the room (shape, skin tone, hairstyle and colour, eyes, outfit, glasses). Its name is `settings.name`. Planners without it get a neutral one.
 
 Entries from version 1 pass through `MIGRATIONS[1]`: they stay as they are, and a reader without a saved theme keeps Rose.
 A version 1 planner refuses a version 2 backup, so nothing gets lost on the way. The first draft of the schema follows.

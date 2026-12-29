@@ -6,6 +6,7 @@ import { award } from '@/lib/growth';
 import { newId, type Task } from '@/lib/model';
 import { isDone } from '@/lib/tasks';
 import { update, useData } from '@/state/store';
+import { perform } from '@/state/ui';
 import { TaskSheet } from './TaskSheet';
 
 export function addTask(text: string, date: ISODate | null) {
@@ -21,6 +22,7 @@ export function toggleTask(id: string, date: ISODate, done: boolean) {
     t.doneOn.push(date);
     award(d, { source: 'task', id, date, text: t.text, createdAt: t.createdAt }, deviceToday());
   });
+  if (done) perform('desk');
 }
 
 const PRIORITY = ['', 'Important', 'Must do'];

@@ -1,5 +1,23 @@
 # QA checklist
 
+## Edition 1.1, step 4: the figure at the mirror, and its first three scenes
+
+Checked on 29 December 2026 in Chromium. `npm test`: 108 of 108. `npm run e2e`: 56 of 56.
+
+| Check | Result |
+|---|---|
+| Edition 1.0 with a full demo year, then this build at the same address | All entries identical; the settings gain a neutral figure |
+| A backup file from edition 1.0 restored here | Same as above |
+| Shape, skin, hair, eyes, outfit, glasses, name | Shown at once, still there after a reload, part of the backup |
+| Every hairstyle, outfit, shape and pair of glasses | Whole, under 40,000 triangles |
+| A task, a habit, a ritual ticked | Works at the desk, waters the flowers, sits down with a cup. Unticking plays nothing |
+| Ticked on another page | Played when Today is opened |
+| Less motion asked for | The figure is simply there for a moment, without walking |
+| No 3D | The still picture, without the mirror |
+| The mirror at 360 and 1280 px, light and dark | No accessibility findings, all targets 44 px or more |
+
+- [ ] The speed of the room with the figure, on a real phone.
+
 ## Edition 1.1, step 2: savings jars with coins
 
 Checked on 29 December 2026 in Chromium. `npm test`: 87 of 87. `npm run e2e`: 49 of 49.

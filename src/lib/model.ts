@@ -17,6 +17,25 @@ export type SectionId = (typeof SECTION_IDS)[number];
 export const HABIT_ICONS = ['drop', 'walk', 'book', 'sun', 'leaf', 'wellbeing', 'notes', 'moon'] as const;
 export const HABIT_COLORS = ['rose', 'coral', 'amber', 'green', 'teal', 'plum'] as const;
 
+export const SHAPES = ['neutral', 'girl', 'boy'] as const;
+export const HAIRS = ['bob', 'long', 'waves', 'pony', 'bun', 'braids', 'curls', 'afro', 'pixie', 'crop', 'buzz', 'scarf'] as const;
+export const HAIR_COLORS = ['brown', 'black', 'chestnut', 'auburn', 'copper', 'blonde', 'platinum', 'silver', 'plum', 'rose'] as const;
+export const EYE_COLORS = ['brown', 'dark', 'hazel', 'green', 'blue', 'grey'] as const;
+export const OUTFITS = ['shirt', 'knit', 'dress', 'suit', 'skirt', 'active', 'pyjamas', 'linen'] as const;
+export const GLASSES = ['none', 'round', 'square', 'cat'] as const;
+/** The figure in the room. Everything goes with everything. */
+const me = obj({
+  shape: def(oneOf(...SHAPES), () => 'neutral' as const),
+  /** Lightest to deepest. */
+  skin: def(oneOf(1, 2, 3, 4, 5, 6, 7, 8), () => 3 as const),
+  hair: def(oneOf(...HAIRS), () => 'bob' as const),
+  hairColor: def(oneOf(...HAIR_COLORS), () => 'brown' as const),
+  eyes: def(oneOf(...EYE_COLORS), () => 'brown' as const),
+  outfit: def(oneOf(...OUTFITS), () => 'shirt' as const),
+  glasses: def(oneOf(...GLASSES), () => 'none' as const),
+});
+export type Me = Infer<typeof me>;
+
 const settings = obj({
   name: def(str, () => ''),
   theme: def(oneOf('cranberry', 'moss', 'lagoon', 'citrus', 'espresso', 'sienna', 'cream', 'rose', 'sage', 'lavender', 'midnight', 'seaglass', 'apricot', 'dusk'), () => 'cranberry' as const),
@@ -31,6 +50,7 @@ const settings = obj({
   /** The room on Today. */
   room: def(bool, () => true),
   roomStyle: def(oneOf(...ROOM_STYLES), () => 'paris' as const),
+  me: def(me, () => me({}, '')),
   /** Levels, quests, seals and the rest of the garden games. */
   gamification: def(bool, () => true),
   sounds: def(bool, () => false),

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { Picture, type PictureName } from '@/components/Picture';
 import { Sheet } from '@/components/Sheet';
@@ -8,13 +8,17 @@ import { allJars, dreamsIn } from '@/lib/money';
 import { dreamOf } from '@/data/dreams';
 import type { DreamId } from '@/lib/model';
 import { useData } from '@/state/store';
+import { perform, useUi } from '@/state/ui';
 import { marksOn } from './marks';
 import { RoomPanel } from './RoomPanel';
 import { roomOf, RoomStyles } from './RoomStyles';
 import { SPOTS, type SpotId } from './spots';
 import type { Room3D } from './scene';
 
-const PLACE: Record<SpotId, PictureName> = { planter: 'habits', board: 'goals', desk: 'notes', shelf: 'library', armchair: 'candle', jar: 'money' };
+/** One wave per visit is enough. */
+let greeted = false;
+
+const PLACE: Record<SpotId, PictureName> = { planter: 'habits', board: 'goals', desk: 'notes', shelf: 'library', armchair: 'candle', mirror: 'mirror', jar: 'money' };
 const listOf = (dreams: string) => dreams.split(',').filter(Boolean) as DreamId[];
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -25,12 +29,12 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export function RoomCard({ date }: { date: ISODate }) {
   const hidden = useData((d) => d.settings.hidden);
   const style = useData((d) => d.settings.roomStyle);
-  const spots = SPOTS.filter((s) => !s.section || !hidden.includes(s.section));
+  const [flat, setFlat] = useState(false); // no 3D on this device, so nobody stands in front of the mirror
+  const spots = SPOTS.filter((s) => (s.id !== 'mirror' || !flat) && (!s.section || !hidden.includes(s.section)));
   const ids = spots.map((s) => s.id);
   const key = ids.join();
   const [at, setAt] = useState<SpotId | null>(null);
   const [live, setLive] = useState(false);
-  const [flat, setFlat] = useState(false); // no 3D on this device
   const [marks, setMarks] = useState<Partial<Record<SpotId, [number, number]>>>(() => marksOn(style));
   const [choosing, setChoosing] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -40,9 +44,12 @@ export function RoomCard({ date }: { date: ISODate }) {
   const place = useRef(at);
   place.current = at;
   const level = useData((d) => allJars(d.money));
+  const me = useData((d) => d.settings.me);
+  const act = useUi((s) => s.act);
+  const [seen, setSeen] = useState(false);
   const dreams = useData((d) => dreamsIn(d.money).map((j) => j.dream ?? 'gift').join());
-  const saved = useRef({ level, dreams });
-  saved.current = { level, dreams };
+  const saved = useRef({ level, dreams, me });
+  saved.current = { level, dreams, me };
   const styleNow = useRef(style);
   styleNow.current = style;
 
@@ -65,11 +72,11 @@ export function RoomCard({ date }: { date: ISODate }) {
     void import('./scene').then(({ createRoom }) => {
       if (gone || !canvas.current) return;
       const el = canvas.current;
-      room.current = createRoom(el, styleNow.current, ids, calm(), {
+      room.current = createRoom(el, styleNow.current, saved.current.me, ids, calm(), {
         onTap: (id) => goRef.current(id),
         onMarks: setMarks,
         onSpeed: (ms) => { el.dataset.speed = ms.toFixed(1); },
-        onLost: () => { room.current?.dispose(); room.current = null; setLive(false); setFlat(true); setMarks(marksOn(styleNow.current)); },
+        onLost: () => { room.current?.dispose(); room.current = null; setLive(false); setFlat(true); setAt((x) => (x === 'mirror' ? null : x)); setMarks(marksOn(styleNow.current)); },
       });
       room.current.setLevel(saved.current.level, false);
       room.current.setDreams(listOf(saved.current.dreams));
@@ -84,6 +91,18 @@ export function RoomCard({ date }: { date: ISODate }) {
   useEffect(() => { if (room.current) room.current.setStyle(style); else setMarks(marksOn(style)); }, [style]);
 
   useEffect(() => room.current?.setLevel(level, true), [level]);
+  useEffect(() => room.current?.setMe(me), [me]);
+  // The figure moves only while someone can see it. What was ticked elsewhere is played on the way back.
+  useEffect(() => { const w = new IntersectionObserver(([e]) => setSeen(e!.isIntersecting), { threshold: 0.4 }); w.observe(canvas.current!); return () => w.disconnect(); }, []);
+  useEffect(() => { if (act && live && seen) { room.current?.act(act); canvas.current!.dataset.act = act; perform(null); } }, [act, live, seen]);
+  useEffect(() => {
+    if (!live || !seen) return;
+    let n = 0;
+    const hello = greeted ? undefined : setTimeout(() => { greeted = true; room.current?.greet(); }, 700);
+    const t = setInterval(() => { if (!document.hidden) room.current?.idle(n++); }, 11_000);
+    return () => { clearTimeout(hello); clearInterval(t); };
+  }, [live, seen]);
+  const onFace = useCallback((close: boolean) => room.current?.go('mirror', close), []);
   useEffect(() => room.current?.setDreams(listOf(dreams)), [dreams]);
 
   const spot = spots.find((s) => s.id === at);
@@ -104,7 +123,7 @@ export function RoomCard({ date }: { date: ISODate }) {
         {at && <Button ref={back} variant="quiet" className="absolute! top-2.5 left-2.5 bg-paper! px-4! shadow-card" onClick={() => go(null)}><Icon name="left" size={18} />Back to the room</Button>}
       </div>
       <div className="p-4 lg:max-h-[470px] lg:overflow-y-auto lg:border-l lg:border-line lg:p-5" aria-live="polite">
-        {spot ? <RoomPanel spot={spot} date={date} /> : (
+        {spot ? <RoomPanel spot={spot} date={date} onFace={onFace} /> : (
           <>
             <h2 className="font-display text-[21px]">My flower room</h2>
             <p className="text-muted">Tap a dot to come closer.{!flat && ' Drag sideways to look around.'}</p>

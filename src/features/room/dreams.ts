@@ -81,5 +81,5 @@ const BUILD: Record<DreamId, (c: Clay) => void> = {
 const made: Partial<Record<DreamId, BufferGeometry>> = {};
 export const dreamShape = (id: DreamId) => (made[id] ??= (() => { const c = new Clay(); BUILD[id](c); return c.fire(); })());
 
-/** Free places on the floor, the best seen first and none in front of the jar: x, z and how far the thing turns towards the reader. */
-export const PLACES_FREE: [number, number, number][] = [[-1.62, 0.62, 0.7], [0.3, 0.55, 0.72], [-1.72, 1.62, 0.9], [2.5, -0.95, 0.4], [-1.9, 2.45, 1.0]];
+/** Free places on the floor, the best seen first, none in front of the jar, and the way to the desk, the flowers and the mirror stays open: x, z and how far the thing turns towards the reader. */
+export const PLACES_FREE: [number, number, number][] = [[-0.6, 0.36, 0.7], [2.5, -0.95, 0.4], [0.62, -0.42, 0.72], [1.62, -1.32, 0.5], [-1.45, 1.35, 0.8]];

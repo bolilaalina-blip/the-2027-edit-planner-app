@@ -1,8 +1,9 @@
 import { AmbientLight, CylinderGeometry, DirectionalLight, Group, HemisphereLight, LatheGeometry, Mesh, MeshBasicMaterial, MeshLambertMaterial, PCFShadowMap, PerspectiveCamera, PointLight, Raycaster, Scene, Spherical, Vector2, Vector3, WebGLRenderer } from 'three';
-import type { DreamId, RoomStyle } from '@/lib/model';
+import type { DreamId, Me, RoomStyle } from '@/lib/model';
 import { dreamShape, PLACES_FREE } from './dreams';
 import { COINS, coins, furniture, oneCoin, type Piece } from './furniture';
 import { LOOKS } from './looks';
+import { createPerson, type Act } from './moves';
 import type { SpotId } from './spots';
 
 /** Where the camera stands: what it looks at, how far away, turned sideways and up (radians). */
@@ -15,9 +16,11 @@ const VIEWS: Record<SpotId, View> = {
   shelf: { at: [1.85, 1.65, -2.7], far: 9.8, side: 0.1, up: 0.36 },
   armchair: { at: [2.05, 0.85, 0.35], far: 7.8, side: -0.3, up: 0.42 },
   jar: { at: [2.35, 0.95, 1.85], far: 5.2, side: 0.72, up: 0.36 },
+  mirror: { at: [-1.72, 1.5, 2.62], far: 10.2, side: 0.98, up: 0.1 },
 };
+const FACE: View = { at: [-1.72, 2.36, 2.62], far: 3.1, side: 0.94, up: 0.04 };
 /** The little mark that sits on each thing. */
-const PLACES: Record<SpotId, [number, number, number]> = { planter: [-2.45, 1.45, 1.15], board: [0.72, 2.42, -2.85], desk: [0.5, 1.22, -2.2], shelf: [2.32, 1.6, -2.35], armchair: [2.05, 1.0, 0.4], jar: [2.35, 1.1, 1.95] };
+const PLACES: Record<SpotId, [number, number, number]> = { planter: [-2.45, 1.45, 1.15], board: [0.72, 2.42, -2.85], desk: [0.5, 1.22, -2.2], shelf: [2.32, 1.6, -2.35], armchair: [2.05, 1.0, 0.4], mirror: [-2.8, 1.5, 2.42], jar: [2.35, 1.1, 1.95] };
 const LOW_DESK: [number, number, number] = [0.5, 0.72, -2.2];
 const FOV = 20;
 const TURN = 0.42; // how far a drag can turn the room
@@ -31,7 +34,7 @@ export interface RoomEvents {
   onLost: () => void;
 }
 
-export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: SpotId[], still: boolean, on: RoomEvents) {
+export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, me: Me, open: SpotId[], still: boolean, on: RoomEvents) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   let sharp = Math.min(devicePixelRatio, 2);
   renderer.setPixelRatio(sharp);
@@ -105,6 +108,11 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
   shine.position.y = 0.96;
   pieces.jar.add(shine);
 
+  const person = createPerson(me, style, matte, still);
+  person.root.traverse((x) => { x.receiveShadow = x.name !== 'mirror'; });
+  scene.add(person.root);
+  const touch = [...targets, person.body, ...glowing.filter((m) => m.name === 'mirror')];
+
   const camera = new PerspectiveCamera(FOV, 1, 1, 60);
   const look = new Vector3(...HOME.at);
   const spot = { far: HOME.far, side: HOME.side, up: HOME.up };
@@ -120,21 +128,29 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
     camera.lookAt(look);
     camera.updateMatrixWorld();
   };
-  const draw = () => { frame = 0; place(); renderer.render(scene, camera); };
-  const ask = () => { frame ||= requestAnimationFrame(draw); };
+  /** Everything that moves right now: the camera, the coins, the figure. All of it shares one picture. */
+  const moving = new Map<string, (now: number) => boolean>();
+  const draw = () => { place(); renderer.render(scene, camera); };
+  const loop = (now: number) => {
+    frame = 0;
+    for (const [name, move] of moving) if (!move(now)) moving.delete(name);
+    draw();
+    if (moving.size) ask();
+  };
+  const ask = () => { frame ||= requestAnimationFrame(loop); };
+  const live = () => { moving.set('person', person.tick); ask(); };
   const marks = () => {
     place();
     const v = new Vector3();
     on.onMarks(Object.fromEntries(open.map((id) => { v.set(...(id === 'desk' && style === 'japanese' ? LOW_DESK : PLACES[id])).project(camera); return [id, [(v.x + 1) * 50, (1 - v.y) * 50]]; })) as Record<SpotId, [number, number]>);
   };
 
-  let run = 0;
-  const go = (id: SpotId | null) => {
+  const go = (id: SpotId | null, face = false) => {
+    if (id !== current) { person.stand(id === 'mirror' ? 'mirror' : 'home'); live(); }
     current = id;
-    const to = id ? VIEWS[id] : HOME;
+    const to = id ? (face ? FACE : VIEWS[id]) : HOME;
     const end = new Vector3(...to.at);
     const from = { look: look.clone(), ...spot, turned };
-    cancelAnimationFrame(run);
     const put = (k: number) => {
       look.lerpVectors(from.look, end, k);
       spot.far = from.far + (to.far - from.far) * k;
@@ -146,37 +162,36 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
     const began = performance.now();
     let last = began;
     const gaps: number[] = [];
-    const step = (now: number) => {
+    moving.set('camera', (now) => {
       if (now > last) gaps.push(now - last);
       last = now;
       const t = Math.min(1, Math.max(0, now - began) / 850);
       put(t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
-      draw();
-      if (t < 1) { run = requestAnimationFrame(step); return; }
+      if (t < 1) return true;
       marks();
       const ms = gaps.slice(1).reduce((a, b) => a + b, 0) / Math.max(1, gaps.length - 1);
       // A slow phone gets a slightly softer picture and a smooth camera.
       if (ms > 28 && sharp > 1) { sharp = Math.max(1, sharp - 0.5); renderer.setPixelRatio(sharp); renderer.setSize(size.w, size.h, false); ask(); }
       on.onSpeed(ms);
-    };
-    run = requestAnimationFrame(step);
+      return false;
+    });
+    ask();
   };
 
   // The level of the jar, and what full jars brought.
   const perCoin = pile.geometry.getAttribute('position').count / COINS;
   let level = 0;
-  let pour = 0;
   const heap = (n: number) => pile.geometry.setDrawRange(0, Math.round(n) * perCoin);
   const setLevel = (share: number, move: boolean) => {
     const from = level;
     level = Math.max(5, Math.round(Math.min(1, Math.max(0, share)) * COINS));
-    cancelAnimationFrame(pour);
+    moving.delete('coins');
     const rest = () => { heap(level); pieces.lid.position.set(2.35, 0, 1.85); pieces.lid.rotation.set(0, 0, 0); for (const m of loose) m.visible = false; };
     if (!move || still || level === from) { rest(); ask(); return; }
     const began = performance.now();
     const up = level > from;
     const floor = 0.74 + (level / COINS) * 0.4;
-    const step = (now: number) => {
+    moving.set('coins', (now) => {
       const t = Math.min(1, Math.max(0, now - began) / 1500);
       // The lid goes up and aside, the coins fall, the lid comes back
       const open = Math.min(1, t / 0.18, (1 - t) / 0.18);
@@ -184,15 +199,17 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
       pieces.lid.rotation.z = open * -0.5;
       heap(from + (level - from) * Math.min(1, Math.max(0, (t - 0.25) / 0.55)));
       if (up) loose.forEach((m, i) => { const f = (t - 0.18 - i * 0.075) / 0.2; m.visible = f > 0 && f < 1; m.position.set(Math.sin(i * 2) * 0.07, 1.95 - (1.95 - floor) * f * f, Math.cos(i * 3) * 0.07); m.rotation.set(f * 5 + i, i, f * 3); });
-      if (t < 1) { ask(); pour = requestAnimationFrame(step); return; }
+      if (t < 1) return true;
       rest();
-      ask();
-    };
-    pour = requestAnimationFrame(step);
+      return false;
+    });
+    ask();
   };
   const setDreams = (list: DreamId[]) => {
     things.clear(); // the shapes are kept
-    list.slice(-PLACES_FREE.length).forEach((id, i) => {
+    const shown = list.slice(-PLACES_FREE.length);
+    person.setThings(shown.map((_, i) => [PLACES_FREE[i]![0], PLACES_FREE[i]![1]]));
+    shown.forEach((id, i) => {
       const [x, z, turn] = PLACES_FREE[i]!;
       const mesh = new Mesh(dreamShape(id), matte);
       mesh.name = 'jar';
@@ -214,7 +231,6 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
     marks();
-    cancelAnimationFrame(frame);
     draw(); // at once: an empty canvas would flash
   });
   watch.observe(canvas);
@@ -224,7 +240,7 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
   const under = (e: PointerEvent): SpotId | null => {
     const b = canvas.getBoundingClientRect();
     ray.setFromCamera(new Vector2(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2), camera);
-    const name = ray.intersectObjects([...targets, ...things.children], false)[0]?.object.name.replace('lid', 'jar') as SpotId | undefined;
+    const name = ray.intersectObjects([...touch, ...things.children], false)[0]?.object.name.replace('lid', 'jar') as SpotId | undefined;
     return name && open.includes(name) ? name : null;
   };
   let drag: { x: number; y: number; from: number; moved: boolean } | null = null;
@@ -235,6 +251,7 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
     if (!drag.moved && Math.hypot(dx, e.clientY - drag.y) < 7) return;
     drag.moved = true;
     canvas.setPointerCapture(e.pointerId);
+    if (current === 'mirror') { person.spin((e.clientX - drag.x) * 0.012); drag.x = e.clientX; ask(); return; }
     const most = current ? TURN / 2 : TURN;
     turned = Math.max(-most, Math.min(most, drag.from - dx * 0.005));
     marks();
@@ -253,11 +270,18 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
     go,
     setLevel,
     setDreams,
-    setStyle: (next: RoomStyle) => { if (next === style) return; dress(next); marks(); ask(); },
+    setStyle: (next: RoomStyle) => { if (next === style) return; dress(next); person.setStyle(next); marks(); ask(); },
+    setMe: (next: Me) => { person.wear(next); ask(); },
+    act: (what: Act) => { person.act(what, ask); live(); },
+    greet: () => { person.greet(); live(); },
+    idle: (n: number) => { person.idle(n); live(); },
+    /** Only for still pictures and checks. */
+    person,
+    redraw: ask,
     setOpen: (next: SpotId[]) => { open = next; marks(); },
     dispose() {
-      cancelAnimationFrame(run);
-      cancelAnimationFrame(pour);
+      moving.clear();
+      person.dispose();
       cancelAnimationFrame(frame);
       watch.disconnect();
       canvas.removeEventListener('pointerdown', down);

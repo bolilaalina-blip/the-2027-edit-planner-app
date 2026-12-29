@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { create } from 'zustand';
+import type { Act } from '@/features/room/moves';
 import { deviceToday } from '@/lib/dates';
 
 export type Moment = { kind: 'badge' | 'challenge'; id: string; gift?: string } | { kind: 'badges'; ids: string[] } | { kind: 'level'; level: number } | { kind: 'golden'; month: string };
@@ -10,10 +11,13 @@ interface Ui {
   postcard: string | null;
   /** Seals, levels and other good news, shown one at a time. */
   moments: Moment[];
+  /** What the figure in the room plays next. It waits until the room is on screen. */
+  act: Act | null;
   toast: { text: string; undo?: () => void; label?: string; id: number } | null;
 }
-export const useUi = create<Ui>()(() => ({ coverOpen: false, postcard: null, moments: [], toast: null }));
+export const useUi = create<Ui>()(() => ({ coverOpen: false, postcard: null, moments: [], act: null, toast: null }));
 export const tellMoments = (list: Moment[]) => useUi.setState((s) => ({ moments: [...s.moments, ...list] }));
+export const perform = (act: Act | null) => useUi.setState({ act });
 export const nextMoment = () => useUi.setState((s) => ({ moments: s.moments.slice(1) }));
 export const setCover = (coverOpen: boolean) => useUi.setState({ coverOpen });
 export const showPostcard = (postcard: string | null) => useUi.setState({ postcard });

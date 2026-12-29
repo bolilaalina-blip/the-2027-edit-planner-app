@@ -71,6 +71,7 @@ The shape that counts is `src/lib/model.ts`. Version 2 (edition 1.1) adds two pa
 - `care`: `rituals` (name, note, icon) and `days` (what got time set aside, what was enjoyed).
 - `home`: `tasks` with an `area` (living, kitchen, bedroom, bathroom, other) and `doneOn`.
 - `settings.tint`: the reader's own colour, if one was picked.
+- `money.jars[].dream`: what a savings jar looks like in the room once it is full. A jar without one brings a gift box.
 - `settings.room` and `settings.roomStyle`: whether Today shows the room, and which bedroom it is.
 
 Entries from version 1 pass through `MIGRATIONS[1]`: they stay as they are, and a reader without a saved theme keeps Rose.

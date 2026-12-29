@@ -2,7 +2,7 @@ import { produce } from 'immer';
 import { describe, expect, it } from 'vitest';
 import { progress, stepsIn, tickGoal, tickMilestone, tickStep } from './goals';
 import { emptyData, type AppData, type Sub } from './model';
-import { addToJar, changeSub, chargesOf, formatMoney, leftOf, monthMoney, monthlyFor, nextCharge, parseMoney, perMonth, planFor, regulars, savedIn } from './money';
+import { addToJar, changeSub, chargesOf, formatMoney, leftOf, monthMoney, monthlyFor, nextCharge, parseMoney, perMonth, planFor, regulars, savedIn, allJars, dreamsIn, fillOf, markPassed, settleJar } from './money';
 import { graftsOf, xpOf } from './play';
 import { migrate } from './storage/migrate';
 
@@ -74,6 +74,37 @@ describe('months, jars and debts', () => {
     expect(addToJar(d, 'j', 50000, '2027-02-01', 'x')).toBe(true);
     expect(addToJar(d, 'j', 100, '2027-02-02', 'y')).toBe(false);
     expect(d.vision.wins).toHaveLength(1);
+  });
+  it('passes a mark on the way up only, and names the highest', () => {
+    expect(markPassed(0.1, 0.25)).toBe(0.25);
+    expect(markPassed(0.1, 0.8)).toBe(0.75);
+    expect(markPassed(0.25, 0.4)).toBeNull();
+    expect(markPassed(0.8, 0.2)).toBeNull();
+    expect(markPassed(0.9, 1.3)).toBe(1);
+  });
+  it('a dream item comes with a full jar and stays when money is taken out', () => {
+    const d = make();
+    const j = d.money.jars[0]!;
+    expect(dreamsIn(d.money)).toHaveLength(0);
+    addToJar(d, 'j', 50000, '2027-02-01', 'x');
+    addToJar(d, 'j', -30000, '2027-02-03', 'y');
+    expect(dreamsIn(d.money)).toEqual([j]);
+    expect(fillOf(j)).toBe(0.5);
+  });
+  it('a goal that is already covered fills the jar', () => {
+    const d = make();
+    const j = d.money.jars[0]!;
+    j.target = 9000;
+    expect(settleJar(d, j, '2027-02-01')).toBe(true);
+    expect(settleJar(d, j, '2027-02-02')).toBe(false);
+    expect(d.vision.wins).toHaveLength(1);
+  });
+  it('the jar in the room adds up all goals; one jar cannot fill for another', () => {
+    const d = make();
+    d.money.jars.push({ id: 'k', name: 'Coat', target: 20000, start: 50000, adds: [] }, { id: 'l', name: 'Rainy days', start: 90000, adds: [] });
+    expect(allJars(d.money)).toBeCloseTo(30000 / 80000);
+    expect(allJars({ ...d.money, jars: [] })).toBe(0);
+    expect(fillOf(d.money.jars[2]!)).toBeLessThanOrEqual(0.9);
   });
   it('brings regular entries over once and keeps the plan', () => {
     const d = make();

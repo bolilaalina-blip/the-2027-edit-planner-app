@@ -4,6 +4,9 @@ import { Picture, type PictureName } from '@/components/Picture';
 import { Sheet } from '@/components/Sheet';
 import { Button } from '@/components/ui';
 import type { ISODate } from '@/lib/dates';
+import { allJars, dreamsIn } from '@/lib/money';
+import { dreamOf } from '@/data/dreams';
+import type { DreamId } from '@/lib/model';
 import { useData } from '@/state/store';
 import { marksOn } from './marks';
 import { RoomPanel } from './RoomPanel';
@@ -12,6 +15,7 @@ import { SPOTS, type SpotId } from './spots';
 import type { Room3D } from './scene';
 
 const PLACE: Record<SpotId, PictureName> = { planter: 'habits', board: 'goals', desk: 'notes', shelf: 'library', armchair: 'candle', jar: 'money' };
+const listOf = (dreams: string) => dreams.split(',').filter(Boolean) as DreamId[];
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
@@ -26,6 +30,7 @@ export function RoomCard({ date }: { date: ISODate }) {
   const key = ids.join();
   const [at, setAt] = useState<SpotId | null>(null);
   const [live, setLive] = useState(false);
+  const [flat, setFlat] = useState(false); // no 3D on this device
   const [marks, setMarks] = useState<Partial<Record<SpotId, [number, number]>>>(() => marksOn(style));
   const [choosing, setChoosing] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -34,6 +39,10 @@ export function RoomCard({ date }: { date: ISODate }) {
   const buttons = useRef<Partial<Record<SpotId, HTMLButtonElement | null>>>({});
   const place = useRef(at);
   place.current = at;
+  const level = useData((d) => allJars(d.money));
+  const dreams = useData((d) => dreamsIn(d.money).map((j) => j.dream ?? 'gift').join());
+  const saved = useRef({ level, dreams });
+  saved.current = { level, dreams };
   const styleNow = useRef(style);
   styleNow.current = style;
 
@@ -60,17 +69,22 @@ export function RoomCard({ date }: { date: ISODate }) {
         onTap: (id) => goRef.current(id),
         onMarks: setMarks,
         onSpeed: (ms) => { el.dataset.speed = ms.toFixed(1); },
-        onLost: () => { room.current?.dispose(); room.current = null; setLive(false); setMarks(marksOn(styleNow.current)); },
+        onLost: () => { room.current?.dispose(); room.current = null; setLive(false); setFlat(true); setMarks(marksOn(styleNow.current)); },
       });
+      room.current.setLevel(saved.current.level, false);
+      room.current.setDreams(listOf(saved.current.dreams));
       if (place.current) room.current.go(place.current);
       setLive(true);
-    }).catch(() => { /* no 3D here: the picture and its buttons stay */ });
+    }).catch(() => { if (!gone) setFlat(true); /* the picture and its buttons stay */ });
     return () => { gone = true; room.current?.dispose(); room.current = null; };
     // The room is built once. Hidden sections reach it below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => room.current?.setOpen(key.split(',') as SpotId[]), [key]);
   useEffect(() => { if (room.current) room.current.setStyle(style); else setMarks(marksOn(style)); }, [style]);
+
+  useEffect(() => room.current?.setLevel(level, true), [level]);
+  useEffect(() => room.current?.setDreams(listOf(dreams)), [dreams]);
 
   const spot = spots.find((s) => s.id === at);
   return (
@@ -86,13 +100,14 @@ export function RoomCard({ date }: { date: ISODate }) {
           </button>
         ))}
         </div>
+        {flat && dreams && <div aria-hidden="true" className="absolute right-2.5 bottom-2.5 flex gap-1 rounded-full bg-paper px-3 py-1.5 shadow-card">{listOf(dreams).slice(-5).map((d, i) => <Picture key={i} name={dreamOf(d).picture} size={30} />)}</div>}
         {at && <Button ref={back} variant="quiet" className="absolute! top-2.5 left-2.5 bg-paper! px-4! shadow-card" onClick={() => go(null)}><Icon name="left" size={18} />Back to the room</Button>}
       </div>
       <div className="p-4 lg:max-h-[470px] lg:overflow-y-auto lg:border-l lg:border-line lg:p-5" aria-live="polite">
         {spot ? <RoomPanel spot={spot} date={date} /> : (
           <>
             <h2 className="font-display text-[21px]">My flower room</h2>
-            <p className="text-muted">Tap a dot to come closer. Drag sideways to look around.</p>
+            <p className="text-muted">Tap a dot to come closer.{!flat && ' Drag sideways to look around.'}</p>
             <Button variant="outline" className="mt-3" onClick={() => setChoosing(true)}><Picture name="bed" size={24} />Style: {roomOf(style).label}</Button>
             <ul className="mt-3 hidden lg:block">
               {spots.map((s) => <li key={s.id} className="border-t border-line"><button type="button" onClick={() => go(s.id)} className="flex min-h-14 w-full items-center gap-3.5 text-left hover:text-accent"><Picture name={PLACE[s.id]} size={30} /><span className="flex-1">{s.name}</span><span className="text-sm text-muted">{s.thing}</span></button></li>)}

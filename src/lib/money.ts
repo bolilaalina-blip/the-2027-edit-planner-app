@@ -63,6 +63,19 @@ export function changeSub(m: Money, id: string, next: Omit<Sub, 'id' | 'stoppedO
 
 const total = (list: { cents: number }[]) => list.reduce((n, x) => n + x.cents, 0);
 export const savedIn = (j: Jar) => j.start + total(j.adds);
+/** How full a jar is, 0 to 1 and beyond. A jar without a goal grows ever more slowly, so there is always room. */
+export const fillOf = (j: Jar) => { const s = savedIn(j); return j.target ? s / j.target : Math.min(0.9, Math.log10(1 + Math.max(0, s) / 100) / 5); };
+export const MARKS = [0.25, 0.5, 0.75, 1] as const;
+/** The highest mark that was passed on the way up, if any. */
+export const markPassed = (before: number, after: number): (typeof MARKS)[number] | null => MARKS.filter((m) => before < m && after >= m).at(-1) ?? null;
+/** The jar in the room holds all goals together. Only jars with a goal count towards the level. */
+export function allJars(m: Money) {
+  const goals = m.jars.filter((j) => j.target);
+  if (!goals.length) return m.jars.length ? Math.max(...m.jars.map(fillOf)) : 0;
+  return goals.reduce((n, j) => n + Math.max(0, Math.min(j.target!, savedIn(j))), 0) / goals.reduce((n, j) => n + j.target!, 0);
+}
+/** Things that full jars brought into the room, the newest last. Taking money out later does not take them away. */
+export const dreamsIn = (m: Money) => m.jars.filter((j) => j.doneOn).sort((a, b) => a.doneOn!.localeCompare(b.doneOn!));
 export const leftOf = (d: Debt) => d.start - total(d.pays);
 
 export const GROUPS = [
@@ -134,6 +147,10 @@ export function addToJar(d: AppData, id: string, cents: number, date: ISODate, a
   const j = d.money.jars.find((x) => x.id === id);
   if (!j) return false;
   j.adds.push({ id: addId, cents, date });
+  return settleJar(d, j, date);
+}
+/** Marks a jar as full once its goal is reached. True when that happened just now. */
+export function settleJar(d: AppData, j: Jar, date: ISODate) {
   if (j.doneOn || !j.target || savedIn(j) < j.target) return false;
   j.doneOn = date;
   d.vision.wins.push({ id: j.id, title: j.name, date, from: 'jar' });

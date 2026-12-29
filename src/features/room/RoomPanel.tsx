@@ -1,13 +1,17 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { CheckLine } from '@/components/Check';
 import { Progress } from '@/components/garden/Progress';
 import { Icon } from '@/components/Icon';
-import { QuickAdd } from '@/components/ui';
+import { Picture } from '@/components/Picture';
+import { Button, QuickAdd } from '@/components/ui';
+import { dreamOf } from '@/data/dreams';
+import { JarMoney } from '@/features/money/MoneyMoves';
 import { TaskList, addTask } from '@/features/tasks/TaskList';
 import { toggleHabit } from '@/features/today/HabitTiles';
 import { careOn, momentOf, setMoment } from '@/lib/care';
 import { deviceToday, type ISODate } from '@/lib/dates';
+import type { Jar } from '@/lib/model';
 import { formatMoney, savedIn } from '@/lib/money';
 import { habitsOn, tasksOn } from '@/lib/tasks';
 import { update, useData } from '@/state/store';
@@ -41,21 +45,29 @@ function Books() {
 }
 
 function Savings() {
-  const jars = useData((d) => d.money.jars);
+  const { jars } = useData((d) => d.money);
   const cur = useData((d) => d.settings.currency);
+  const [adding, setAdding] = useState<Jar | null>(null);
   if (!jars.length) return <Empty>What would you love to save for? Start a jar.</Empty>;
   return (
-    <ul className={LIST}>
-      {jars.slice(0, 5).map((j) => {
-        const saved = savedIn(j);
-        return (
-          <li key={j.id} className="py-2.5">
-            <p className="flex items-baseline justify-between gap-3"><span className="min-w-0 break-words">{j.name}</span><span className="shrink-0 text-sm text-muted">{formatMoney(saved, cur)}{j.target ? ` of ${formatMoney(j.target, cur)}` : ''}</span></p>
-            {!!j.target && <div className="mt-1.5"><Progress label={j.name} value={Math.min(saved, j.target)} max={j.target} /></div>}
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <ul className={LIST}>
+        {jars.slice(0, 5).map((j) => {
+          const saved = savedIn(j);
+          return (
+            <li key={j.id} className="py-2.5">
+              <p className="flex items-baseline justify-between gap-3"><span className="min-w-0 break-words">{j.name}</span><span className="shrink-0 text-sm text-muted">{formatMoney(saved, cur)}{j.target ? ` of ${formatMoney(j.target, cur)}` : ''}</span></p>
+              {!!j.target && <div className="mt-1.5"><Progress label={j.name} value={Math.min(saved, j.target)} max={j.target} /></div>}
+              <div className="mt-1 -mb-1 flex flex-wrap items-center justify-between gap-x-3">
+                <Button variant="quiet" className="-ml-3 px-3 text-[15px]" onClick={() => setAdding(j)}><Icon name="plus" size={17} />Add money<span className="sr-only"> to {j.name}</span></Button>
+                {j.doneOn && <span className="inline-flex items-center gap-1.5 text-sm text-muted"><Picture name={dreamOf(j.dream).picture} size={24} />In your room</span>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {adding && <JarMoney jar={adding} onClose={() => setAdding(null)} />}
+    </>
   );
 }
 

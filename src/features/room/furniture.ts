@@ -261,15 +261,23 @@ function armchair({ P }: Kit) {
 }
 
 /** The jar on its marble table. The glass itself is a separate piece. */
+const GOLD = ['#cfa45c', '#c2954c', '#d9b16c'];
 function jar({ P }: Kit) {
   const c = new Clay();
   c.tube(0.42, 0.42, 0.035, P.stone, [0, 0.69, 0], { sides: 36 }).tube(0.425, 0.425, 0.014, P.metal, [0, 0.67, 0], { sides: 36 }).tube(0.022, 0.022, 0.66, P.metal, [0, 0.34, 0]).tube(0.25, 0.26, 0.025, P.metal2, [0, 0.013, 0], { sides: 32 });
-  const gold = ['#cfa45c', '#c2954c', '#d9b16c'];
-  for (let i = 0; i < 84; i++) { const a = i * 2.4; const r = 0.03 + ((i * 7) % 6) * 0.036; c.tube(0.055, 0.055, 0.014, gold[i % 3]!, [Math.cos(a) * r, 0.728 + Math.floor(i / 12) * 0.03, Math.sin(a) * r], { turn: [Math.sin(i) * 0.22, 0, Math.cos(i * 2) * 0.22], sides: 14 }); }
-  c.tube(0.17, 0.17, 0.045, P.metal, [0, 1.335, 0], { sides: 30 }).tube(0.15, 0.17, 0.02, P.metal2, [0, 1.366, 0], { sides: 30 }).ball(0.03, P.metal, [0, 1.395, 0]);
-  for (const [a, b, y] of [[0.3, 0.16, 0], [0.31, 0.15, 0.015], [0.29, 0.165, 0.03]] as const) c.tube(0.055, 0.055, 0.014, gold[0]!, [a, 0.716 + y, b], { sides: 16 });
+  for (const [a, b, y] of [[0.3, 0.16, 0], [0.31, 0.15, 0.015], [0.29, 0.165, 0.03]] as const) c.tube(0.055, 0.055, 0.014, GOLD[0]!, [a, 0.716 + y, b], { sides: 16 });
   return c;
 }
+/** The lid is a piece of its own: it opens when money goes in. */
+function lid({ P }: Kit) {
+  return new Clay().tube(0.17, 0.17, 0.045, P.metal, [0, 1.335, 0], { sides: 30 }).tube(0.15, 0.17, 0.02, P.metal2, [0, 1.366, 0], { sides: 30 }).ball(0.03, P.metal, [0, 1.395, 0]);
+}
+/** The coins lie in the order in which they fell, so a part of the list is a lower level. */
+export const COINS = 168;
+const coin = (c: Clay, at: Vec, turn: Vec, i: number) => c.tube(0.055, 0.055, 0.014, GOLD[i % 3]!, at, { turn, sides: 14 });
+export const coins = () => { const c = new Clay(); for (let i = 0; i < COINS; i++) { const a = i * 2.4; const r = 0.03 + ((i * 7) % 6) * 0.036; coin(c, [Math.cos(a) * r, 0.728 + Math.floor(i / 12) * 0.03, Math.sin(a) * r], [Math.sin(i) * 0.22, 0, Math.cos(i * 2) * 0.22], i); } return c.fire(); };
+export const oneCoin = () => coin(new Clay(), [0, 0, 0], [0.5, 0, 0.3], 2).fire();
+
 
 function planter({ P }: Kit) {
   const c = new Clay();
@@ -367,7 +375,7 @@ function rest({ P, light }: Kit) {
   return c;
 }
 
-const PIECES = { shell, window: window_, bed, desk, board, shelf, armchair, jar, planter, rest };
+const PIECES = { shell, window: window_, bed, desk, board, shelf, armchair, jar, lid, planter, rest };
 export type Piece = keyof typeof PIECES;
 
 const make = (style: RoomStyle) => {

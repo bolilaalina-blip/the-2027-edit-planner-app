@@ -1,6 +1,7 @@
 import { AmbientLight, CylinderGeometry, DirectionalLight, Group, HemisphereLight, LatheGeometry, Mesh, MeshBasicMaterial, MeshLambertMaterial, PCFShadowMap, PerspectiveCamera, PointLight, Raycaster, Scene, Spherical, Vector2, Vector3, WebGLRenderer } from 'three';
-import type { RoomStyle } from '@/lib/model';
-import { furniture, type Piece } from './furniture';
+import type { DreamId, RoomStyle } from '@/lib/model';
+import { dreamShape, PLACES_FREE } from './dreams';
+import { COINS, coins, furniture, oneCoin, type Piece } from './furniture';
 import { LOOKS } from './looks';
 import type { SpotId } from './spots';
 
@@ -36,7 +37,7 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
   renderer.setPixelRatio(sharp);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
-  renderer.shadowMap.autoUpdate = false; // nothing moves in the room yet, so the shadows are drawn once
+  renderer.shadowMap.autoUpdate = false; // the furniture stands still, so the shadows are drawn once
   renderer.shadowMap.needsUpdate = true;
 
   const scene = new Scene();
@@ -90,6 +91,13 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
   pieces.armchair.position.set(2.12, 0, 0.3);
   pieces.armchair.rotation.y = -0.62;
   pieces.jar.position.set(2.35, 0, 1.85);
+  pieces.lid.position.copy(pieces.jar.position);
+  const pile = new Mesh(coins(), matte);
+  pile.receiveShadow = true;
+  pieces.jar.add(pile);
+  const loose = Array.from({ length: 7 }, () => { const m = new Mesh(oneCoin(), matte); m.visible = false; pieces.jar.add(m); return m; });
+  const things = new Group();
+  scene.add(things);
   const glass = new Mesh(new LatheGeometry([[0.001, 0], [0.24, 0], [0.27, 0.03], [0.27, 0.46], [0.24, 0.54], [0.17, 0.59], [0.17, 0.62]].map(([x, y]) => new Vector2(x, y)), 40), new MeshLambertMaterial({ color: '#e4f0ef', transparent: true, opacity: 0.36, depthWrite: false }));
   glass.position.y = 0.712;
   pieces.jar.add(glass);
@@ -154,6 +162,49 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
     run = requestAnimationFrame(step);
   };
 
+  // The level of the jar, and what full jars brought.
+  const perCoin = pile.geometry.getAttribute('position').count / COINS;
+  let level = 0;
+  let pour = 0;
+  const heap = (n: number) => pile.geometry.setDrawRange(0, Math.round(n) * perCoin);
+  const setLevel = (share: number, move: boolean) => {
+    const from = level;
+    level = Math.max(5, Math.round(Math.min(1, Math.max(0, share)) * COINS));
+    cancelAnimationFrame(pour);
+    const rest = () => { heap(level); pieces.lid.position.set(2.35, 0, 1.85); pieces.lid.rotation.set(0, 0, 0); for (const m of loose) m.visible = false; };
+    if (!move || still || level === from) { rest(); ask(); return; }
+    const began = performance.now();
+    const up = level > from;
+    const floor = 0.74 + (level / COINS) * 0.4;
+    const step = (now: number) => {
+      const t = Math.min(1, Math.max(0, now - began) / 1500);
+      // The lid goes up and aside, the coins fall, the lid comes back
+      const open = Math.min(1, t / 0.18, (1 - t) / 0.18);
+      pieces.lid.position.set(2.35 + open * 0.34, open * 0.26, 1.85);
+      pieces.lid.rotation.z = open * -0.5;
+      heap(from + (level - from) * Math.min(1, Math.max(0, (t - 0.25) / 0.55)));
+      if (up) loose.forEach((m, i) => { const f = (t - 0.18 - i * 0.075) / 0.2; m.visible = f > 0 && f < 1; m.position.set(Math.sin(i * 2) * 0.07, 1.95 - (1.95 - floor) * f * f, Math.cos(i * 3) * 0.07); m.rotation.set(f * 5 + i, i, f * 3); });
+      if (t < 1) { ask(); pour = requestAnimationFrame(step); return; }
+      rest();
+      ask();
+    };
+    pour = requestAnimationFrame(step);
+  };
+  const setDreams = (list: DreamId[]) => {
+    things.clear(); // the shapes are kept
+    list.slice(-PLACES_FREE.length).forEach((id, i) => {
+      const [x, z, turn] = PLACES_FREE[i]!;
+      const mesh = new Mesh(dreamShape(id), matte);
+      mesh.name = 'jar';
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.position.set(x, 0, z);
+      mesh.rotation.y = turn;
+      things.add(mesh);
+    });
+    renderer.shadowMap.needsUpdate = true;
+    ask();
+  };
+
   const watch = new ResizeObserver(() => {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
@@ -173,7 +224,7 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
   const under = (e: PointerEvent): SpotId | null => {
     const b = canvas.getBoundingClientRect();
     ray.setFromCamera(new Vector2(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2), camera);
-    const name = ray.intersectObjects(targets, false)[0]?.object.name as SpotId | undefined;
+    const name = ray.intersectObjects([...targets, ...things.children], false)[0]?.object.name.replace('lid', 'jar') as SpotId | undefined;
     return name && open.includes(name) ? name : null;
   };
   let drag: { x: number; y: number; from: number; moved: boolean } | null = null;
@@ -200,10 +251,13 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
 
   return {
     go,
+    setLevel,
+    setDreams,
     setStyle: (next: RoomStyle) => { if (next === style) return; dress(next); marks(); ask(); },
     setOpen: (next: SpotId[]) => { open = next; marks(); },
     dispose() {
       cancelAnimationFrame(run);
+      cancelAnimationFrame(pour);
       cancelAnimationFrame(frame);
       watch.disconnect();
       canvas.removeEventListener('pointerdown', down);
@@ -212,6 +266,7 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, open: Sp
       canvas.removeEventListener('pointercancel', cancel);
       canvas.removeEventListener('webglcontextlost', lost);
       for (const m of [glass, shine]) { m.geometry.dispose(); m.material.dispose(); }
+      for (const m of [pile, ...loose]) m.geometry.dispose();
       matte.dispose();
       bright.dispose();
       sun.shadow.map?.dispose();

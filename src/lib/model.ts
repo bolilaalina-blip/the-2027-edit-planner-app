@@ -8,6 +8,9 @@ const time = match(/^([01]\d|2[0-3]):[0-5]\d$/, 'a time');
 const level = oneOf(1, 2, 3, 4, 5);
 
 export const ROOM_STYLES = ['paris', 'academia', 'cozy', 'japanese', 'boho'] as const;
+/** What a full jar brings into the room. */
+export const DREAM_IDS = ['gift', 'suitcase', 'camera', 'laptop', 'bag', 'bicycle', 'house', 'guitar'] as const;
+export type DreamId = (typeof DREAM_IDS)[number];
 export type RoomStyle = (typeof ROOM_STYLES)[number];
 export const SECTION_IDS = ['week', 'month', 'year', 'habits', 'money', 'goals', 'wellbeing', 'care', 'home', 'library'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
@@ -115,7 +118,7 @@ const money = obj({
   plans: def(rec(/^2027-\d\d$/, num), () => ({})),
   /** `first` is a charge date; the others follow from it. A changed subscription is closed and opened anew, so past months stay true. */
   subs: def(arr(obj({ id: str, name: str, cents: num, every: oneOf('week', 'month', 'quarter', 'year'), first: date, stoppedOn: opt(date) })), () => []),
-  jars: def(arr(obj({ id: str, name: str, target: opt(num), start: def(num, () => 0), deadline: opt(date), adds: def(arr(pay), () => []), doneOn: opt(date) })), () => []),
+  jars: def(arr(obj({ id: str, name: str, target: opt(num), start: def(num, () => 0), deadline: opt(date), adds: def(arr(pay), () => []), doneOn: opt(date), dream: opt(oneOf(...DREAM_IDS)) })), () => []),
   debts: def(arr(obj({ id: str, name: str, start: num, payment: opt(num), pays: def(arr(pay), () => []) })), () => []),
 });
 const starter = (kind: 'income' | 'fixed' | 'variable', names: string[]) => names.map((name) => ({ id: name.toLowerCase().replace(/\W+/g, ''), name, kind }));

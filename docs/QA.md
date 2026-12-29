@@ -1,5 +1,20 @@
 # QA checklist
 
+## Edition 1.1, step 2: savings jars with coins
+
+Checked on 29 December 2026 in Chromium. `npm test`: 87 of 87. `npm run e2e`: 49 of 49.
+
+| Check | Result |
+|---|---|
+| Edition 1.0 with a full demo year, then this build at the same address | All entries identical, jars included |
+| A backup from 1.0 restored | Identical |
+| Money in, past a quarter, half and the goal | Coins rise, the mark is named once, a full jar brings its dream item into the room |
+| Money out | The level drops, the message is "Taken out", the dream item stays |
+| Undo of the amount that filled the jar | The win and the dream item go with it |
+| Reduced motion, no 3D | Levels change at once; dream items show as small pictures |
+
+Not checked: speed on a real phone.
+
 ## Edition 1.1, step 3: the room, five bedrooms, the look of The Content Room
 
 Checked on 29 December 2026 in Chromium. `npm test`: 83 of 83. `npm run e2e`: 46 of 46.

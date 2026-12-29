@@ -10,7 +10,7 @@ const cell = 'relative flex flex-col items-center gap-1 rounded-control py-1.5 t
 const dot = 'block h-9 w-9 rounded-full border-2 border-paper outline outline-control';
 const hit = 'absolute inset-0 h-full w-full cursor-pointer appearance-none outline-none';
 
-/** One colour for buttons, marks and banners. The paper stays that of the theme. */
+/** One colour for buttons and marks. The paper stays that of the theme. */
 export function ColourPicker() {
   const tint = useData((d) => d.settings.tint);
   const theme = useData((d) => d.settings.theme);
@@ -19,11 +19,11 @@ export function ColourPicker() {
   return (
     <fieldset>
       <legend className="text-[15px] font-medium">Colour</legend>
-      <p className="mb-2 text-sm text-muted">Tints the banners, buttons and marks. Words stay easy to read in every shade.</p>
+      <p className="mb-2 text-sm text-muted">Tints the buttons and marks. Words stay easy to read in every shade.</p>
       <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6">
         <label className={cell}>
           <input type="radio" name={name} checked={!tint} onChange={() => set()} className={hit} />
-          <span aria-hidden="true" data-look={theme} className={dot} style={{ background: 'linear-gradient(135deg, var(--accent) 50%, #3f1b30 50%)' }} />Theme’s own
+          <span aria-hidden="true" data-look={theme} className={dot} style={{ background: 'var(--accent)' }} />Theme’s own
         </label>
         {COLOURS.map(([n, c]) => (
           <label key={c} className={cell}>

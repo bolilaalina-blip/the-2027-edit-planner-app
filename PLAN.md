@@ -196,7 +196,7 @@ kept as one undo copy.
 
 ## 5. Components
 
-- **Layout:** AppShell (sidebar and bottom bar), Cover, Banner, SectionTitle, Sheet, Dialog
+- **Layout:** AppShell (sidebar and bottom bar), Cover, PageTitle, SectionTitle, Sheet, Dialog
 - **Basics:** Button, IconButton, Card, RuledArea, Field, TextArea, Select, Toggle, Segmented, Chip, Toast, EmptyState, Icon
 - **Planner:** CheckRow, Ring, QuickAdd, TimeBlocks, DayStrip, MonthGrid, MiniMonth, HabitGrid, YearStamps
 - **Charts (SVG):** PlateChart, LineDots, YearBars, WheelOfLife, JarProgress, BookShelf
@@ -206,11 +206,9 @@ kept as one undo copy.
 
 ## 6. Design: Cream Editorial and Rose
 
-Since edition 1.1 a new planner opens in **Cream**: cream paper, plum ink and buttons, the same type as before. Every
-section opens with a dark banner (`components/Banner.tsx`): a headline, one line of help, one number, one main button and an
-original drawing (`components/art/Scenes.tsx`). Inside `.banner` the colour names mean their light-on-dark versions, so any
-button or link works there. A picked colour goes through `lib/tint.ts`, which darkens or lightens it until text is at least
-4.5:1.
+Since edition 1.1 a new planner opens in **Cream**: cream paper, plum ink and buttons, the same type as before. A picked
+colour goes through `lib/tint.ts`, which darkens or lightens it until text is at least 4.5:1. Dark banners with drawings
+were tried at the top of every section and taken out again: the plain titles stay.
 
 The notes below describe Rose, the first look.
 

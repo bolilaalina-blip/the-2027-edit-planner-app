@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { open, saved, visit } from './helpers';
+import { open, saved } from './helpers';
 
 test('a ritual gets time, gets done, and stays', async ({ context }) => {
   const page = await open(context, { path: 'self-care' });
@@ -62,16 +62,4 @@ test('a picked colour is there before the page is, and leaves again', async ({ c
   expect(await accent()).toBe(teal);
   await page.getByRole('radio', { name: 'Theme’s own' }).check();
   expect(await accent()).toBe(own);
-});
-
-test('the button in the banner leads to the field it promises', async ({ context }) => {
-  const page = await open(context, { path: 'goals/wheel' });
-  await page.locator('main header').getByRole('button', { name: 'Add a goal' }).click();
-  await expect(page.getByRole('textbox', { name: 'Add a goal' })).toBeFocused();
-  await visit(page, 'library/watchlist');
-  await page.getByRole('button', { name: 'Add a title' }).click();
-  await expect(page.getByRole('textbox', { name: 'Add a film or series' })).toBeFocused();
-  await visit(page, 'money/year');
-  await page.getByRole('button', { name: 'Add an entry' }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
 });

@@ -87,12 +87,3 @@
   --petal: #f0b48a; --petal-2: #d98f62; --petal-line: #ffdcc2; --heart: #fbe7b0;
   --pot: #6c7d96; --pot-2: #55657c; --pot-rim: #8393aa; --soil: #2a2f38;
 }
-
-/* The banner that opens every section: always dark, whatever the theme. Everything on it uses the same names as on paper. */
-:root { --banner: #3f1b30; --banner-2: #5d2d49; }
-.banner {
-  --ink: #fff8ee; --text-muted: #ead7d9; --line: rgb(255 248 238 / 0.24); --control: rgb(255 248 238 / 0.6);
-  --accent: #fbeede; --on-accent: var(--banner); --paper: var(--banner-2); --soft: rgb(255 248 238 / 0.2); --bg: var(--banner-2);
-  --dot: var(--banner-2); --shadow: transparent;
-  color: var(--ink); background: var(--banner);
-}

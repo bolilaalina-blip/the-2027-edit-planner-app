@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Greenhouse } from '@/features/garden/Greenhouse';
 import { YearStamps } from '@/features/garden/YearStamps';
-import { Banner } from '@/components/Banner';
 import { Icon } from '@/components/Icon';
-import { Button, Card, Segmented, Select, linkButton } from '@/components/ui';
+import { PageTitle } from '@/components/PageTitle';
+import { Button, Card, Segmented, Select } from '@/components/ui';
 import { COUNTRIES, holidayOn } from '@/data/holidays';
 import { EventSheet, KINDS, kindOf } from '@/features/events/EventSheet';
-import { DAYS_IN_YEAR, FIRST_DAY, MONTHS, clampToYear, dayOfYear, daysInMonth, formatShort, leadingBlanks, parts, toISO, weekday, type WeekStart } from '@/lib/dates';
+import { FIRST_DAY, MONTHS, clampToYear, daysInMonth, formatShort, leadingBlanks, toISO, weekday, type WeekStart } from '@/lib/dates';
 import type { CalendarEvent } from '@/lib/model';
 import { eventsOn } from '@/lib/tasks';
 import { update, useData } from '@/state/store';
@@ -20,14 +20,11 @@ export default function Year() {
   const { view: param } = useParams();
   const navigate = useNavigate();
   const bloom = useData((d) => d.settings.bloom);
-  const device = useDeviceToday();
-  const today = clampToYear(device);
-  const { m } = parts(today);
   const options = [...(bloom ? [{ id: 'greenhouse' as const, label: 'Greenhouse' }] : []), { id: 'stamps' as const, label: 'Stamps' }, { id: 'calendar' as const, label: 'Calendar' }];
   const view = options.find((o) => o.id === param)?.id ?? options[0]!.id;
   return (
     <>
-      <Banner over="Year" line={LINES[view]} stat={{ value: device < FIRST_DAY ? 0 : dayOfYear(today), label: `of ${DAYS_IN_YEAR} days` }} art="flower" action={<Link to={`/month/${String(m).padStart(2, '0')}`} className={linkButton}>Open {MONTHS[m - 1]}</Link>}>Your 2027, growing</Banner>
+      <PageTitle line={LINES[view]}>Your 2027</PageTitle>
       <div className="mb-5 max-w-[480px] [&_legend]:sr-only"><Segmented label="View" value={view} onChange={(v) => navigate(`/year/${v}`, { replace: true })} options={options} /></div>
       {view === 'greenhouse' ? <Greenhouse /> : view === 'stamps' ? <YearStamps /> : <Calendar />}
     </>

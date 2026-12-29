@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Banner } from '@/components/Banner';
 import { CheckLine } from '@/components/Check';
 import { Progress } from '@/components/garden/Progress';
 import { Icon } from '@/components/Icon';
+import { PageTitle } from '@/components/PageTitle';
 import { Sheet } from '@/components/Sheet';
 import { Button, Field, QuickAdd, Select } from '@/components/ui';
 import { ROOMS } from '@/data/rooms';
@@ -17,10 +17,12 @@ const add = (text: string, area: RoomId) => update((d) => { d.home.tasks.push({ 
 export default function Home() {
   const tasks = useData((d) => d.home.tasks);
   const [open, setOpen] = useState<HomeTask | 'new' | null>(null);
-  const total = countOf(tasks);
   return (
     <>
-      <Banner over="Home" line="Small jobs, room by room. Do one, then sit down." stat={total.all ? { value: `${total.done} of ${total.all}`, label: 'done' } : { value: 0, label: 'tasks so far' }} art="house" action={<Button onClick={() => setOpen('new')}><Icon name="plus" size={18} />Add a task</Button>}>One corner at a time</Banner>
+      <div className="flex items-start justify-between gap-3">
+        <PageTitle line="One corner at a time.">Home</PageTitle>
+        <Button className="shrink-0" onClick={() => setOpen('new')}><Icon name="plus" size={18} />Add a task</Button>
+      </div>
       <div className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {ROOMS.map((r) => <Room key={r.id} room={r} tasks={tasks.filter((t) => t.area === r.id)} onOpen={setOpen} />)}
       </div>

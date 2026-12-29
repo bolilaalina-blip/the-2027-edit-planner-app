@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Banner, goToField } from '@/components/Banner';
-import { Button, Card, IconButton, Lines, Segmented } from '@/components/ui';
+import { PageTitle } from '@/components/PageTitle';
+import { Card, IconButton, Lines, Segmented } from '@/components/ui';
 import { LaterCard } from '@/features/tasks/LaterCard';
 import { CheckInCard, ENERGY, MOODS } from '@/features/today/CheckInCard';
 import { FIRST_DAY, LAST_DAY, MONTHS, WEEKDAYS, addDays, clampToYear, deviceToday, formatShort, parts, weekday } from '@/lib/dates';
@@ -34,12 +34,11 @@ export default function Wellbeing() {
     while (x.gratitude.length && !x.gratitude.at(-1)) x.gratitude.pop();
     award(d, { source: 'checkin', id: 'thanks', date, text }, deviceToday());
   });
-  const checked = lastDays(today, 7).filter((d) => days[d]?.checkIn.mood || days[d]?.checkIn.energy).length;
   const averages = [['Sleep', mean('sleep'), 'hours'], ['Water', mean('water'), 'glasses'], ['Movement', mean('movement'), 'minutes']] as const;
 
   return (
     <>
-      <Banner over="Wellbeing" line="A minute to notice. Nothing here needs fixing." stat={{ value: checked, label: checked === 1 ? 'check-in this week' : 'check-ins this week' }} art="candle" action={<Button onClick={() => { setDate(today); goToField('[role="group"][aria-label="Mood"] button'); }}>Check in</Button>}>How are you, really?</Banner>
+      <PageTitle line="How are you, really?">Wellbeing</PageTitle>
       <div className="mb-4 flex items-center gap-1">
         <IconButton label="Previous day" icon="left" className="-ml-3" disabled={date === FIRST_DAY} onClick={() => setDate(addDays(date, -1))} />
         <h2 aria-live="polite" className="min-w-40 text-center font-display text-[21px]">{date === today ? 'Today' : `${WEEKDAYS[weekday(date)]!} ${parts(date).d} ${MONTHS[parts(date).m - 1]!.slice(0, 3)}`}</h2>

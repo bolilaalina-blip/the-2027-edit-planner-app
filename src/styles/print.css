@@ -14,8 +14,6 @@
   }
   *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
   .dotted { background: none; }
-  .banner { --ink: #2a1c21; --text-muted: #5f5058; --line: #ddd2d4; background: none; padding: 0 !important; }
-  .banner-art, .banner-action { display: none; }
   .no-print, nav[aria-label="Sections"], nav[aria-label="Main"] { display: none !important; }
   main { padding: 0 !important; max-width: none !important; }
   main li { break-inside: avoid; }

@@ -1,8 +1,8 @@
 # QA checklist
 
-## Edition 1.1, step 1: banners, Self care, Home, Cream
+## Edition 1.1, step 1: Self care, Home, Cream, colours
 
-Checked on 29 December 2026 in Chromium. `npm test`: 83 of 83. `npm run e2e`: 34 of 34.
+Checked on 29 December 2026 in Chromium. `npm test`: 83 of 83. `npm run e2e`: 33 of 33.
 
 | Check | Result |
 |---|---|

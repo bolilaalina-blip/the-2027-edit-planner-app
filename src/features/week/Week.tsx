@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
-import { Banner, goToField } from '@/components/Banner';
 import { CheckLine } from '@/components/Check';
 import { Icon } from '@/components/Icon';
+import { PageTitle } from '@/components/PageTitle';
 import { Button, Card, Field, Lines, QuickAdd } from '@/components/ui';
 import { holidayOn } from '@/data/holidays';
 import { kindOf } from '@/features/events/EventSheet';
@@ -46,7 +46,6 @@ export default function Week() {
     }
   });
   const open = dates.filter(inYear).reduce((n, x) => n + tasksOn(data.tasks, x).filter((t) => !t.repeat && !isDone(t, x)).length + (data.days[x]?.top3.filter((p) => !p.done && p.text.trim()).length ?? 0), 0);
-  const inWeek = dates.filter(inYear).flatMap((x) => [...tasksOn(data.tasks, x).map((t) => isDone(t, x)), ...(data.days[x]?.top3.filter((p) => p.text.trim()).map((p) => p.done) ?? [])]);
   const move = () => {
     const { tasks, days } = data;
     let n = 0;
@@ -61,20 +60,14 @@ export default function Week() {
 
   return (
     <>
-      <Banner
-        over={over}
-        line="Seven days, side by side. Leave some of them open."
-        stat={inWeek.length ? { value: `${inWeek.filter(Boolean).length} of ${inWeek.length}`, label: 'done' } : { value: 0, label: 'plans so far' }}
-        art="diary"
-        action={<Button onClick={() => goToField(`ol[aria-label="Days"] ${dates.includes(today) ? '[data-today] ' : ''}input[aria-label="Add a task"]`)}><Icon name="plus" size={18} />Add a task</Button>}
-        nav={<nav aria-label="Change week" className="flex shrink-0 gap-2">
+      <div className="flex items-start justify-between gap-3">
+        <PageTitle over={over}>{range}</PageTitle>
+        <nav aria-label="Change week" className="flex shrink-0 gap-2">
           {dates[0]! > FIRST_DAY && <Link to={`/week/${clampToYear(addDays(dates[0]!, -7))}`} aria-label="Previous week" className={arrow}><Icon name="left" size={20} /></Link>}
           {dates[6]! < LAST_DAY && <Link to={`/week/${dates[6]! < LAST_DAY ? addDays(dates[6]!, 1) : LAST_DAY}`} aria-label="Next week" className={arrow}><Icon name="right" size={20} /></Link>}
-        </nav>}
-      >
-        {range}
-      </Banner>
-      {!dates.includes(today) && <Link to="/week" className="-mt-2 mb-2 inline-flex min-h-11 items-center font-semibold text-accent hover:underline">Back to this week</Link>}
+        </nav>
+      </div>
+      {!dates.includes(today) && <Link to="/week" className="-mt-3 mb-2 inline-flex min-h-11 items-center font-semibold text-accent hover:underline">Back to this week</Link>}
 
       <div className="mb-5 max-w-[640px]"><Field label="Weekly focus" placeholder="If only one thing goes well, let it be…" maxLength={140} value={week.focus} onChange={(e) => write({ focus: e.target.value })} /></div>
 

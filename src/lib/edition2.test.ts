@@ -77,7 +77,6 @@ describe('a colour of your own', () => {
       expect(contrast(t.accent, look.bg), picked).toBeGreaterThanOrEqual(4.5);
       expect(contrast(t.onAccent, t.accent), picked).toBeGreaterThanOrEqual(4.5);
       expect(contrast(look.ink, t.soft), picked).toBeGreaterThanOrEqual(7);
-      expect(contrast('#ead7d9', t.banner), picked).toBeGreaterThanOrEqual(7);
     }
   });
 });

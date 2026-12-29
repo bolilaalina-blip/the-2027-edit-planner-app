@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
-import { Banner } from '@/components/Banner';
 import { Check, CheckLine } from '@/components/Check';
 import { Icon } from '@/components/Icon';
 import { MonthBloom } from '@/components/garden/MonthBloom';
@@ -67,15 +66,14 @@ export default function Month() {
 
   return (
     <div key={m} className="anim-page">
-      <Banner
-        over={`Month ${m} of 12`}
-        line={EPIGRAPHS[m - 1]!}
-        stat={{ value: listed.length, label: listed.length === 1 ? 'date to remember' : 'dates to remember' }}
-        action={<Button onClick={() => setSheet({})}><Icon name="plus" size={18} />Add a date</Button>}
-        art={settings.bloom ? { node: <div className="text-center [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-[86px] md:[&_svg]:w-[130px]"><MonthBloom key={key} month={key} stage={stageOf(garden, key)} />{stageOf(garden, key) === 5 && <button type="button" onClick={() => showPostcard(key)} className="min-h-11 rounded-full px-2 text-[15px] font-semibold text-accent underline underline-offset-4 hover:bg-soft">Postcard</button>}</div> } : 'diary'}
-      >
-        {MONTHS[m - 1]}
-      </Banner>
+      <header className="mb-5 flex items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[15px] text-muted">Month {m} of 12</p>
+          <h1 className="font-display text-[40px] leading-[1.1] md:text-[56px]">{MONTHS[m - 1]}</h1>
+          <p className="mt-1.5 max-w-[34ch] text-[17px] text-muted">{EPIGRAPHS[m - 1]}</p>
+        </div>
+        {settings.bloom && <div className="w-28 shrink-0 md:w-36 [&_svg]:h-auto [&_svg]:w-full text-center"><MonthBloom key={key} month={key} stage={stageOf(garden, key)} />{stageOf(garden, key) === 5 && <button type="button" onClick={() => showPostcard(key)} className="min-h-11 rounded-full px-2 text-[15px] font-semibold text-accent hover:bg-soft hover:text-ink">Postcard</button>}</div>}
+      </header>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-6">
         <div>
@@ -139,7 +137,7 @@ export default function Month() {
             </ul>
             {month.results.length < 3 && <QuickAdd label="Add a key result" onAdd={(text) => write({ results: [...month.results, { id: newId(), text, done: false }] })} />}
           </Card>
-          <Card title="Dates">
+          <Card title="Dates" aside={<Button variant="quiet" className="-mr-3 px-3 text-[15px]" onClick={() => setSheet({})}>Add a date</Button>}>
             {listed.length ? (
               <ul className="divide-y divide-dashed divide-line">
                 {listed.map((e) => <li key={e.id}><button type="button" onClick={() => setSheet({ event: e })} className="flex min-h-12 w-full items-center gap-3 rounded-control text-left"><span style={{ color: kindOf(e.kind).dot }}><Icon name={kindOf(e.kind).icon} size={20} /></span><span className="min-w-0 flex-1 break-words">{e.title}</span><span className="shrink-0 text-sm text-muted">{formatShort(e.date).slice(4)}</span></button></li>)}

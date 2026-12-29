@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { Banner } from '@/components/Banner';
 import { Icon } from '@/components/Icon';
+import { PageTitle, SectionTitle } from '@/components/PageTitle';
 import { Button, IconButton } from '@/components/ui';
 import { careOn, chooseRitual, momentOf, momentsInWeek, setMoment, type Moment } from '@/lib/care';
 import type { ISODate } from '@/lib/dates';
@@ -40,9 +40,12 @@ export default function SelfCare() {
 
   return (
     <>
-      <Banner over="Self care" line="Small things that hold you. Pick one, or none today." stat={{ value: week, label: week === 1 ? 'moment this week' : 'moments this week' }} art="candle" action={<Button onClick={start}>Choose for me</Button>}>Room for yourself</Banner>
-      <section aria-labelledby="tray">
-        <h2 id="tray" className="mb-3 font-display text-[24px]">My ritual tray</h2>
+      <div className="flex items-start justify-between gap-3">
+        <PageTitle line="Small things that hold you.">Self care</PageTitle>
+        <Button className="shrink-0" onClick={start}>Choose for me</Button>
+      </div>
+      <section aria-label="My ritual tray">
+        <SectionTitle aside={week > 0 && `${week} ${week === 1 ? 'moment' : 'moments'} this week`}>My ritual tray</SectionTitle>
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
           {care.rituals.map((r) => <Card key={r.id} r={r} moment={momentOf(day, r.id)} today={today} glow={glow?.id === r.id ? glow.n : 0} onEdit={() => setEditing(r)} />)}
           <li>

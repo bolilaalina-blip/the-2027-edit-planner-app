@@ -7,6 +7,7 @@ import { DECOR } from '@/data/decor';
 import { FLOWERS } from '@/data/flowers';
 import { CheckLine } from '@/components/Check';
 import { PageTitle } from '@/components/PageTitle';
+import { PICTURE_NAMES, Picture } from '@/components/Picture';
 import { Sheet } from '@/components/Sheet';
 import { Button, Card, Field, Lines, Segmented, Select, Toggle } from '@/components/ui';
 import { ThemePicker } from '@/features/settings/ThemePicker';
@@ -43,6 +44,7 @@ export default function Kit() {
           <ul className="space-y-6">{FLOWERS.map((f) => <li key={f.id} data-sheet><p className="font-display text-lg">{f.name}</p><div className="grid grid-cols-6 [&_svg]:h-auto [&_svg]:w-full">{STAGE_NAMES.map((n, i) => <Bloom key={n} flower={f.id} stage={i as Stage} still />)}</div></li>)}</ul>
         </Card>
         <Card title="Rare flowers and pots" className="md:col-span-2"><ul className="grid grid-cols-4 gap-2 sm:grid-cols-7 [&_svg]:h-auto [&_svg]:w-full">{DECOR.map((x) => x.kind === 'flower' ? <li key={x.id}><Bloom flower={x.plant} variety={x.plant === 'orchid' ? undefined : x.id} stage={5} still label={x.name} /></li> : x.kind === 'pot' ? <li key={x.id}><Bloom pot={x.id as PotKind} golden stage={5} still label={x.name} /></li> : null)}</ul></Card>
+        <Card title="Pictures" className="md:col-span-2"><ul className="grid grid-cols-5 gap-3 sm:grid-cols-9">{PICTURE_NAMES.map((n) => <li key={n} className="text-center text-[13px] text-muted [&_svg]:mx-auto"><Picture name={n} size={52} />{n}</li>)}</ul></Card>
         <Card title="Seals" className="md:col-span-2"><div className="flex flex-wrap gap-3">{BADGES.map((b) => <Seal key={b.id} badge={b} size={72} />)}{[1, 2, 3, 4, 5, 6, 7].map((n) => <LevelBadge key={n} level={n} size={72} />)}</div></Card>
         <div className="md:col-span-2"><ThemePicker /></div>
         <Card title="Colour"><ul className="grid grid-cols-4 gap-3">{SWATCHES.map((s) => <li key={s} className="text-center text-[13px] text-muted"><span className="mx-auto mb-1 block h-12 w-12 rounded-full border border-line" style={{ background: `var(--${s})` }} />{s}</li>)}</ul></Card>

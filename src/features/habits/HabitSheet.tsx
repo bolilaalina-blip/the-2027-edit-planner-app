@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Icon } from '@/components/Icon';
+import { Picture } from '@/components/Picture';
 import { Sheet } from '@/components/Sheet';
 import { Button, Field, IconButton, Segmented } from '@/components/ui';
 import { DayPicker } from '@/features/tasks/TaskSheet';
@@ -49,7 +49,7 @@ export function HabitSheet({ habit, date, onClose }: { habit?: Habit; date: ISOD
           </div>
         )}
         <div role="group" aria-label="Icon" className="grid grid-cols-4 gap-1.5 md:grid-cols-8">
-          {HABIT_ICONS.map((i) => <button key={i} type="button" aria-label={ICON_NAMES[i]} aria-pressed={icon === i} onClick={() => setIcon(i)} className="grid h-11 place-items-center rounded-control border border-transparent aria-pressed:border-control aria-pressed:bg-soft"><Icon name={i} /></button>)}
+          {HABIT_ICONS.map((i) => <button key={i} type="button" aria-label={ICON_NAMES[i]} aria-pressed={icon === i} onClick={() => setIcon(i)} className="grid h-12 place-items-center rounded-control border border-transparent aria-pressed:border-control aria-pressed:bg-soft"><Picture name={i} size={30} /></button>)}
         </div>
         <div role="group" aria-label="Colour" className="flex justify-between">
           {HABIT_COLORS.map((c) => <button key={c} type="button" aria-label={c} aria-pressed={color === c} onClick={() => setColor(c)} className="grid h-11 w-11 place-items-center rounded-full border-2 border-transparent aria-pressed:border-ink"><span className="h-8 w-8 rounded-full" style={{ background: `var(--h-${c})` }} /></button>)}

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
+import { Picture } from '@/components/Picture';
 import { PageTitle, SectionTitle } from '@/components/PageTitle';
 import { Button, IconButton } from '@/components/ui';
 import { careOn, chooseRitual, momentOf, momentsInWeek, setMoment, type Moment } from '@/lib/care';
@@ -70,7 +71,7 @@ function Card({ r, moment, today, glow, onEdit }: { r: Ritual; moment: Moment; t
     <li id={`ritual-${r.id}`} className={`relative flex flex-col rounded-card bg-paper p-3 pt-4 text-center shadow-card ${moment === 'chosen' ? 'outline-2 outline-accent' : ''}`}>
       {glow > 0 && <span key={glow} aria-hidden="true" className="anim-glow pointer-events-none absolute inset-0 rounded-card" />}
       <IconButton label={`Edit ${r.name}`} icon="edit" onClick={onEdit} className="absolute! top-0.5 right-0.5 text-muted" />
-      <span className={`mx-auto grid h-16 w-16 place-items-center rounded-full ${moment === 'done' ? 'bg-accent text-on-accent' : 'bg-soft'}`}><Icon name={r.icon} size={30} /></span>
+      <span className={`relative mx-auto grid h-18 w-18 place-items-center rounded-full bg-soft`}><Picture name={r.icon} size={48} />{moment === 'done' && <span className="absolute -right-1 -bottom-1 grid h-7 w-7 place-items-center rounded-full border-2 border-paper bg-accent text-on-accent"><Icon name="tick" size={15} /></span>}</span>
       <h3 className="mt-2.5 font-display text-[19px] leading-tight break-words">{r.name}</h3>
       {r.note && <p className="mt-0.5 text-sm leading-snug break-words text-muted">{r.note}</p>}
       <div className="mt-auto pt-3">

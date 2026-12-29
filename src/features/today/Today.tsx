@@ -17,6 +17,7 @@ import { toast, useDeviceToday } from '@/state/ui';
 import { QuestCard } from '@/features/garden/QuestCard';
 import { SundayReport } from '@/features/garden/Report';
 import { playOn } from '@/lib/play';
+import { RoomCard } from '@/features/room/RoomCard';
 import { CheckInCard } from './CheckInCard';
 import { LaterCard } from '@/features/tasks/LaterCard';
 import { HabitTiles } from './HabitTiles';
@@ -73,6 +74,7 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
       {isToday && deviceDate < FIRST_DAY && <p className="mb-5 rounded-control bg-soft px-4 py-3">Your year opens in {diffDays(deviceDate, FIRST_DAY)} {diffDays(deviceDate, FIRST_DAY) === 1 ? 'day' : 'days'}. Until then, plan ahead and take your time.</p>}
       {isToday && deviceDate > LAST_DAY && <p className="mb-5 rounded-control bg-soft px-4 py-3">Your 2027 is complete. Look back whenever you like.</p>}
 
+      {isToday && settings.room && <RoomCard date={date} />}
       <div className="grid items-start gap-5 md:grid-cols-2 lg:gap-6">
         <div className="grid gap-5 lg:gap-6">
           {settings.bloom && <FlowerCard date={date} />}

@@ -1,0 +1,88 @@
+import type { ReactNode } from 'react';
+import { Link } from 'react-router';
+import { CheckLine } from '@/components/Check';
+import { Progress } from '@/components/garden/Progress';
+import { Icon } from '@/components/Icon';
+import { QuickAdd } from '@/components/ui';
+import { TaskList, addTask } from '@/features/tasks/TaskList';
+import { toggleHabit } from '@/features/today/HabitTiles';
+import { careOn, momentOf, setMoment } from '@/lib/care';
+import { deviceToday, type ISODate } from '@/lib/dates';
+import { formatMoney, savedIn } from '@/lib/money';
+import { habitsOn, tasksOn } from '@/lib/tasks';
+import { update, useData } from '@/state/store';
+import type { SPOTS, SpotId } from './spots';
+
+const Empty = ({ children }: { children: ReactNode }) => <p className="text-muted">{children}</p>;
+const LIST = 'divide-y divide-dashed divide-line';
+
+function Habits({ date }: { date: ISODate }) {
+  const habits = habitsOn(useData((d) => d.habits), date);
+  const done = useData((d) => d.days[date]?.habits);
+  if (!habits.length) return <Empty>Plant the first one. Something small is perfect.</Empty>;
+  return <ul className={LIST}>{habits.map((h) => <CheckLine key={h.id} text={h.name} done={!!done?.includes(h.id)} onToggle={(v) => toggleHabit(h.id, date, v)} />)}</ul>;
+}
+
+function Tasks({ date }: { date: ISODate }) {
+  const tasks = useData((d) => d.tasks);
+  return <><TaskList tasks={tasksOn(tasks, date)} date={date} /><QuickAdd label="Add a task from the desk" hint="Add a task" onAdd={(t) => addTask(t, date)} /></>;
+}
+
+function Books() {
+  const books = useData((d) => d.library.books);
+  const reading = books.filter((b) => b.status === 'reading');
+  const read = books.filter((b) => b.status === 'finished').length;
+  return (
+    <>
+      {reading.length ? <ul className={LIST}>{reading.slice(0, 4).map((b) => <li key={b.id} className="py-2.5"><p className="break-words">{b.title}</p><p className="mb-1.5 text-sm text-muted">{b.author ? `${b.author}, ` : ''}{b.percent}%</p><Progress label={b.title} value={b.percent} max={100} /></li>)}</ul> : <Empty>No book open right now.</Empty>}
+      {read > 0 && <p className="mt-2 text-[15px] text-muted">{read} {read === 1 ? 'book' : 'books'} finished this year.</p>}
+    </>
+  );
+}
+
+function Savings() {
+  const jars = useData((d) => d.money.jars);
+  const cur = useData((d) => d.settings.currency);
+  if (!jars.length) return <Empty>What would you love to save for? Start a jar.</Empty>;
+  return (
+    <ul className={LIST}>
+      {jars.slice(0, 5).map((j) => {
+        const saved = savedIn(j);
+        return (
+          <li key={j.id} className="py-2.5">
+            <p className="flex items-baseline justify-between gap-3"><span className="min-w-0 break-words">{j.name}</span><span className="shrink-0 text-sm text-muted">{formatMoney(saved, cur)}{j.target ? ` of ${formatMoney(j.target, cur)}` : ''}</span></p>
+            {!!j.target && <div className="mt-1.5"><Progress label={j.name} value={Math.min(saved, j.target)} max={j.target} /></div>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Vision() {
+  const { words, intention } = useData((d) => d.vision);
+  const own = words.filter((w) => w.trim());
+  if (!own.length && !intention.trim()) return <Empty>Three words for 2027 and what you are making room for.</Empty>;
+  return <>{own.length > 0 && <p className="font-display text-[25px] leading-tight break-words text-accent">{own.join(', ')}</p>}{intention.trim() && <p className="mt-1.5 line-clamp-5 break-words">{intention}</p>}</>;
+}
+
+function Care() {
+  const care = useData((d) => d.care);
+  const today = deviceToday();
+  const day = careOn(care, today);
+  if (!care.rituals.length) return <Empty>Your tray is empty. Add something you love.</Empty>;
+  return <ul className={LIST}>{care.rituals.slice(0, 6).map((r) => <CheckLine key={r.id} text={r.name} done={momentOf(day, r.id) === 'done'} onToggle={(v) => update((d) => setMoment(d, r.id, today, v ? 'done' : 'idle'))} />)}</ul>;
+}
+
+const INSIDE: Record<SpotId, (p: { date: ISODate }) => ReactNode> = { planter: Habits, desk: Tasks, shelf: Books, jar: Savings, board: Vision, armchair: Care };
+
+export function RoomPanel({ spot, date }: { spot: (typeof SPOTS)[number]; date: ISODate }) {
+  const Inside = INSIDE[spot.id];
+  return (
+    <div key={spot.id} className="anim-page">
+      <h2 className="mb-1 font-display text-[23px]">{spot.name}</h2>
+      <Inside date={date} />
+      <Link to={spot.path} className="mt-2 -ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-full px-1 font-semibold text-accent hover:underline">{spot.id === 'desk' ? 'See the whole week' : `Open ${spot.name.toLowerCase()}`}<Icon name="right" size={18} /></Link>
+    </div>
+  );
+}

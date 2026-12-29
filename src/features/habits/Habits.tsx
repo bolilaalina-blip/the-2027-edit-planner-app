@@ -3,7 +3,7 @@ import { Icon } from '@/components/Icon';
 import { PageTitle } from '@/components/PageTitle';
 import { Button, Card, IconButton, Segmented } from '@/components/ui';
 import { HABIT_TEMPLATES } from '@/data/habitTemplates';
-import { toggleHabit } from '@/features/today/HabitTiles';
+import { HabitPicture, toggleHabit } from '@/features/today/HabitTiles';
 import { FIRST_DAY, LAST_DAY, MONTHS, WEEKDAYS, addDays, clampToYear, formatShort, inYear, leadingBlanks, monthKey, parts, toISO, weekDates, type ISODate } from '@/lib/dates';
 import { newId, type Habit } from '@/lib/model';
 import { completion, gentleUsed, monthRange, streaks } from '@/lib/stats';
@@ -60,7 +60,7 @@ export default function Habits() {
             {unused.map((t) => (
               <li key={t.name}>
                 <button type="button" onClick={() => { const id = newId(); update((d) => { d.habits.push({ id, startedOn: today, ...t, days: [...t.days] }); }); toast(`${t.name}: added`, () => update((d) => { d.habits = d.habits.filter((h) => h.id !== id); })); }} className="flex min-h-14 w-full items-center gap-3 rounded-control border-b border-dashed border-line text-left hover:bg-bg">
-                  <span style={{ color: `var(--h-${t.color})` }}><Icon name={t.icon} /></span>
+                  <HabitPicture habit={t} size={40} />
                   <span className="min-w-0 flex-1 leading-tight"><span className="block">{t.name}</span><span className="text-sm text-muted">{often(t as Habit)}</span></span>
                   <span className="text-accent"><Icon name="plus" size={20} /></span>
                 </button>
@@ -118,7 +118,7 @@ function HabitCard({ h, dates, view, today, device, onEdit }: { h: Habit; dates:
   return (
     <article className="rounded-card bg-paper p-2.5 shadow-card md:p-4" style={{ '--h': `var(--h-${h.color})` } as React.CSSProperties}>
       <div className="flex items-start gap-3 px-1">
-        <span className="mt-1 text-(--h)"><Icon name={h.icon} size={24} /></span>
+        <HabitPicture habit={h} />
         <div className="min-w-0 flex-1"><h3 className="font-display text-[19px] leading-snug break-words">{h.name}</h3><p className="text-sm text-muted">{often(h)}{h.reminder && ` · ${h.reminder}`}</p></div>
         <Button variant="quiet" className="-mt-1 -mr-1 px-3 text-[15px]" aria-label={`Edit ${h.name}`} onClick={onEdit}>Edit</Button>
       </div>

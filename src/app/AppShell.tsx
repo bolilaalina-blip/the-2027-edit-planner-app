@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
-import { Icon } from '@/components/Icon';
+import { Picture } from '@/components/Picture';
 import { Sheet } from '@/components/Sheet';
 import { BOTTOM_IDS, SECTIONS, sectionById, sectionForPath } from '@/data/sections';
 import { Cover } from '@/features/cover/Cover';
@@ -50,7 +50,7 @@ export function AppShell() {
               {visible.map((s) => (
                 <li key={s.id} className="last:mt-auto">
                   <NavLink to={s.path} className={({ isActive }) => `flex min-h-11 items-center gap-3 rounded-control px-3 transition-colors duration-150 ${isActive ? 'bg-soft font-semibold' : 'text-muted hover:bg-line hover:text-ink'}`}>
-                    <Icon name={s.icon} />{s.label}
+                    <Picture name={s.icon} size={26} />{s.label}
                   </NavLink>
                 </li>
               ))}
@@ -68,9 +68,9 @@ export function AppShell() {
       <nav aria-label="Main" inert={blocked} className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden">
         <ul className="mx-auto flex max-w-[640px]">
           {bottom.map((s) => (
-            <li key={s.id} className="flex-1"><NavLink to={s.path} className={({ isActive }) => `${bottomItem} ${isActive ? 'font-bold text-accent' : ''}`}><Icon name={s.icon} />{s.label}</NavLink></li>
+            <li key={s.id} className="flex-1"><NavLink to={s.path} className={({ isActive }) => `${bottomItem} ${isActive ? 'font-bold text-accent' : ''}`}><Picture name={s.icon} size={27} />{s.label}</NavLink></li>
           ))}
-          <li className="flex-1"><button type="button" aria-haspopup="dialog" onClick={() => setMore(true)} className={`${bottomItem} ${inMore ? 'font-bold text-accent' : ''}`}><Icon name="more" />More</button></li>
+          <li className="flex-1"><button type="button" aria-haspopup="dialog" onClick={() => setMore(true)} className={`${bottomItem} ${inMore ? 'font-bold text-accent' : ''}`}><Picture name="more" size={27} />More</button></li>
         </ul>
       </nav>
 
@@ -78,7 +78,7 @@ export function AppShell() {
         <ul className="grid grid-cols-2 gap-2.5">
           {extra.map((s) => (
             <li key={s.id} className="last:odd:col-span-2">
-              <NavLink to={s.path} end onClick={() => setMore(false)} className="flex min-h-14 items-center gap-3 rounded-control bg-bg px-4 aria-[current=page]:bg-soft aria-[current=page]:font-semibold"><Icon name={s.icon} />{s.label}</NavLink>
+              <NavLink to={s.path} end onClick={() => setMore(false)} className="flex min-h-14 items-center gap-3 rounded-control bg-bg px-4 aria-[current=page]:bg-soft aria-[current=page]:font-semibold"><Picture name={s.icon} size={30} />{s.label}</NavLink>
             </li>
           ))}
         </ul>

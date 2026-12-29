@@ -1,10 +1,10 @@
-import type { IconName } from '@/components/Icon';
+import type { PictureName } from '@/components/Picture';
 
 export interface Section {
   id: string;
   path: string;
   label: string;
-  icon: IconName;
+  icon: PictureName;
   line: string;
 }
 

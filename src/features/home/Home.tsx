@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CheckLine } from '@/components/Check';
 import { Progress } from '@/components/garden/Progress';
 import { Icon } from '@/components/Icon';
+import { Picture } from '@/components/Picture';
 import { PageTitle } from '@/components/PageTitle';
 import { Sheet } from '@/components/Sheet';
 import { Button, Field, QuickAdd, Select } from '@/components/ui';
@@ -40,7 +41,7 @@ function Room({ room, tasks, onOpen }: { room: (typeof ROOMS)[number]; tasks: Ho
   return (
     <section aria-labelledby={`room-${room.id}`} className="rounded-card bg-paper p-4 shadow-card md:p-5">
       <div className="mb-2.5 flex min-h-11 items-center gap-3">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-soft"><Icon name={room.icon} /></span>
+        <Picture name={room.icon} size={42} />
         <h2 id={`room-${room.id}`} className="min-w-0 flex-1 font-display text-[21px] leading-tight">{room.name}</h2>
         {all > 0 && <p className="shrink-0"><span className="font-display text-xl">{done}</span><span className="text-muted">/{all}<span className="sr-only"> done</span></span></p>}
       </div>

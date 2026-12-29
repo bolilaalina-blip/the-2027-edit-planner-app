@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react';
 import { useState } from 'react';
 import { Icon } from '@/components/Icon';
+import { Picture } from '@/components/Picture';
 import { SectionTitle } from '@/components/PageTitle';
 import { Button } from '@/components/ui';
 import { HabitSheet } from '@/features/habits/HabitSheet';
@@ -10,6 +12,9 @@ import { dueWeight, habitsOn } from '@/lib/tasks';
 import { dayIn, update, useData } from '@/state/store';
 
 const NONE: string[] = [];
+
+/** The habit's drawing on a disc of its own colour. */
+export const HabitPicture = ({ habit, size = 44 }: { habit: Pick<Habit, 'icon' | 'color'>; size?: number }) => <span className="grid shrink-0 place-items-center rounded-full" style={{ width: size, height: size, background: `color-mix(in srgb, var(--h-${habit.color}) 14%, var(--paper))`, '--tone': `var(--h-${habit.color})` } as CSSProperties}><Picture name={habit.icon} size={size * 0.68} /></span>;
 
 export function toggleHabit(id: string, date: ISODate, done: boolean) {
   update((d) => {
@@ -32,7 +37,7 @@ export function HabitTiles({ date }: { date: ISODate }) {
       <div className="grid grid-cols-3 gap-2.5">
         {habits.map((h) => (
           <button key={h.id} type="button" {...(managing ? { 'aria-label': `Edit ${h.name}` } : { role: 'checkbox', 'aria-checked': done.includes(h.id) })} onClick={() => (managing ? setEditing(h) : toggleHabit(h.id, date, !done.includes(h.id)))} className={`grid min-h-22 content-center justify-items-center gap-1.5 rounded-card bg-paper px-2 py-3 text-center shadow-card transition-colors duration-150 aria-checked:bg-soft aria-checked:font-semibold ${managing ? 'outline-2 outline-dashed outline-control' : ''}`}>
-            <span style={{ color: `var(--h-${h.color})` }}><Icon name={h.icon} size={26} /></span><span className="w-full leading-tight break-words">{h.name}</span>{h.reminder && <span className="w-full text-[13px] leading-tight font-normal break-words">{h.reminder}</span>}
+            <HabitPicture habit={h} /><span className="w-full leading-tight break-words">{h.name}</span>{h.reminder && <span className="w-full text-[13px] leading-tight font-normal break-words">{h.reminder}</span>}
           </button>
         ))}
         <button type="button" onClick={() => setEditing('new')} className="grid min-h-22 content-center justify-items-center gap-1.5 rounded-card border-2 border-dashed border-control px-2 text-center text-muted hover:bg-paper"><Icon name="plus" /><span className="leading-tight">{habits.length ? 'Add' : 'Add a habit'}</span></button>

@@ -23,6 +23,8 @@ const settings = obj({
   holidays: def(nullable(str), () => null),
   hidden: def(arr(oneOf(...SECTION_IDS)), () => []),
   bloom: def(bool, () => true),
+  /** The room on Today. */
+  room: def(bool, () => true),
   /** Levels, quests, seals and the rest of the garden games. */
   gamification: def(bool, () => true),
   sounds: def(bool, () => false),

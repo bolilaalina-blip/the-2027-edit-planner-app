@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Icon } from '@/components/Icon';
+import { Picture } from '@/components/Picture';
 import { Sheet } from '@/components/Sheet';
 import { Button, Field } from '@/components/ui';
 import { CARE_ICONS, newId, type Ritual } from '@/lib/model';
@@ -34,7 +34,7 @@ export function RitualSheet({ ritual, onClose }: { ritual?: Ritual; onClose: () 
         <Field label="What is it?" placeholder="A long bath" value={name} maxLength={40} required onChange={(e) => setName(e.target.value)} />
         <Field label="A small note (optional)" placeholder="With the good salts" value={note} maxLength={60} onChange={(e) => setNote(e.target.value)} />
         <div role="group" aria-label="Icon" className="grid grid-cols-6 gap-1.5">
-          {CARE_ICONS.map((i) => <button key={i} type="button" aria-label={NAMES[i]} aria-pressed={icon === i} onClick={() => setIcon(i)} className="grid h-12 place-items-center rounded-control border border-transparent aria-pressed:border-control aria-pressed:bg-soft"><Icon name={i} size={24} /></button>)}
+          {CARE_ICONS.map((i) => <button key={i} type="button" aria-label={NAMES[i]} aria-pressed={icon === i} onClick={() => setIcon(i)} className="grid h-13 place-items-center rounded-control border border-transparent aria-pressed:border-control aria-pressed:bg-soft"><Picture name={i} size={32} /></button>)}
         </div>
         <div className="flex justify-between gap-2.5 pt-1">
           {ritual ? <Button variant="danger" onClick={remove}>Remove</Button> : <span />}

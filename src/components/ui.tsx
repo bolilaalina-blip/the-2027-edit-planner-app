@@ -1,4 +1,4 @@
-import { useId, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { useId, useState, type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { Icon, type IconName } from './Icon';
 
 const VARIANTS = {
@@ -8,7 +8,7 @@ const VARIANTS = {
   danger: 'bg-paper border border-control text-(--urgent) hover:bg-soft',
 };
 
-export function Button({ variant = 'primary', className = '', ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof VARIANTS }) {
+export function Button({ variant = 'primary', className = '', ...p }: ComponentProps<'button'> & { variant?: keyof typeof VARIANTS }) {
   return <button type="button" {...p} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 font-semibold transition-colors duration-150 disabled:opacity-45 ${VARIANTS[variant]} ${className}`} />;
 }
 

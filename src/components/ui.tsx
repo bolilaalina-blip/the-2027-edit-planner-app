@@ -8,8 +8,12 @@ const VARIANTS = {
   danger: 'bg-paper border border-control text-(--urgent) hover:bg-soft',
 };
 
+const SHAPE = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 font-semibold transition-colors duration-150 disabled:opacity-45';
+/** For links that look like the main button. */
+export const linkButton = `${SHAPE} ${VARIANTS.primary}`;
+
 export function Button({ variant = 'primary', className = '', ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof VARIANTS }) {
-  return <button type="button" {...p} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 font-semibold transition-colors duration-150 disabled:opacity-45 ${VARIANTS[variant]} ${className}`} />;
+  return <button type="button" {...p} className={`${SHAPE} ${VARIANTS[variant]} ${className}`} />;
 }
 
 export function Card({ title, aside, children, className = '' }: { title?: string; aside?: ReactNode; children: ReactNode; className?: string }) {

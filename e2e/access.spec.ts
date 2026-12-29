@@ -7,9 +7,9 @@ declare const axe: typeof axeCore;
 const source = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const audit = (page: Page) => page.evaluate(async () => (await axe.run(document)).violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')}`)));
 
-for (const [theme, width] of [['rose', 390], ['sage', 834], ['lavender', 1280], ['midnight', 390]] as const) {
-  test(`no accessibility findings: ${theme}, ${width} px`, async ({ context }) => {
-    const page = await open(context, { data: year({ theme }) });
+for (const [theme, width, tint] of [['cream', 390], ['cream', 1280], ['rose', 390], ['sage', 834], ['lavender', 1280], ['midnight', 390], ['cream', 390, '#ffe066'], ['midnight', 834, '#2f4a7d']] as const) {
+  test(`no accessibility findings: ${theme}${tint ? ` with ${tint}` : ''}, ${width} px`, async ({ context }) => {
+    const page = await open(context, { data: year({ theme, ...(tint && { tint }) }) });
     await page.setViewportSize({ width, height: 900 });
     await page.addScriptTag({ path: source });
     for (const p of PAGES) { await visit(page, p); expect(await audit(page), p).toEqual([]); }
@@ -60,7 +60,7 @@ test.describe('motion', () => {
   test('is short', async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: 'no-preference' });
     const page = await open(context);
-    for (const p of ['today', 'garden', 'money', 'month', 'year']) {
+    for (const p of ['today', 'self-care', 'home', 'garden', 'money', 'month', 'year']) {
       await page.evaluate((x) => { location.hash = `#/${x}`; }, p);
       for (let i = 0; i < 5; i++) { expect(await longest(page), p).toBeLessThanOrEqual(900); await page.waitForTimeout(60); }
     }
@@ -68,6 +68,6 @@ test.describe('motion', () => {
   });
   test('stops completely when the device asks for less of it', async ({ context }) => {
     const page = await open(context);
-    for (const p of ['today', 'garden', 'year']) { await visit(page, p); expect(await page.evaluate(() => document.getAnimations().length), p).toBe(0); }
+    for (const p of ['today', 'self-care', 'garden', 'year']) { await visit(page, p); expect(await page.evaluate(() => document.getAnimations().length), p).toBe(0); }
   });
 });

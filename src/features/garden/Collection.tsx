@@ -41,7 +41,7 @@ function Item({ x, owned }: { x: Decor; owned: boolean }) {
   const theme = useData((d) => d.settings.theme);
   const on = x.kind === 'theme' ? theme === x.id : x.kind === 'frame' ? wear.frame === x.id : wear.ink === x.id;
   const use = () => update((d) => {
-    if (x.kind === 'theme') d.settings.theme = on ? 'rose' : (x.id as Settings['theme']);
+    if (x.kind === 'theme') d.settings.theme = on ? 'cream' : (x.id as Settings['theme']);
     else if (x.kind === 'frame' || x.kind === 'ink') { if (on) delete d.play.wear[x.kind]; else d.play.wear[x.kind] = x.id; }
   });
   return (

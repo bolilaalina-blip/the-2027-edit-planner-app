@@ -18,6 +18,8 @@ export const SECTIONS: Section[] = [
   { id: 'goals', path: '/goals', label: 'Goals', icon: 'goals', line: 'Big things, cut into small ones.' },
   { id: 'garden', path: '/garden', label: 'Garden', icon: 'garden', line: 'What your small steps have grown.' },
   { id: 'wellbeing', path: '/wellbeing', label: 'Wellbeing', icon: 'wellbeing', line: 'How are you, really?' },
+  { id: 'care', path: '/self-care', label: 'Self care', icon: 'candle', line: 'Small things that hold you.' },
+  { id: 'home', path: '/home', label: 'Home', icon: 'home', line: 'One corner at a time.' },
   { id: 'library', path: '/library', label: 'Library', icon: 'library', line: 'Read, watched, written down.' },
   { id: 'settings', path: '/settings', label: 'Settings', icon: 'settings', line: 'Make it yours.' },
 ];

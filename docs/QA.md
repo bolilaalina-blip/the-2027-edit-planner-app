@@ -1,4 +1,19 @@
-# QA checklist, version 1.0.0
+# QA checklist
+
+## Edition 1.1, step 1: banners, Self care, Home, Cream
+
+Checked on 29 December 2026 in Chromium. `npm test`: 83 of 83. `npm run e2e`: 34 of 34.
+
+| Check | Result |
+|---|---|
+| Edition 1.0 with a full demo year, then 1.1 at the same address | All 13 kinds of entries identical, the theme stays |
+| A backup from 1.0 restored in 1.1 | Identical |
+| Accessibility on all 28 pages | No findings in Cream, Rose, Sage, Lavender, Midnight, and with a bright and a dark colour picked |
+| Any picked colour | Text at least 4.5:1 on light and dark paper (586 colours tried) |
+
+Not checked: a real phone.
+
+## Edition 1.0.0
 
 Checked on 25 December 2026 against the acceptance criteria of the brief, on the finished build in Chromium.
 `npm test`: 76 of 76. `npm run e2e`: 25 of 25.

@@ -17,7 +17,6 @@ export function Notes() {
     <>
       <div className="mb-4 flex gap-3">
         <div className="relative min-w-0 flex-1 md:max-w-[400px]"><span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted"><Icon name="search" size={20} /></span><input type="search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search notes" placeholder="Search" className="min-h-12 w-full rounded-full border border-control bg-paper pr-4 pl-11 text-base placeholder:text-muted" /></div>
-        <Link to="/library/notes/new" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-on-accent hover:brightness-110"><Icon name="plus" size={18} />New<span className="sr-only"> note</span></Link>
       </div>
       {tags.length > 0 && <div role="group" aria-label="Tags" className="mb-5 flex flex-wrap gap-2">{tags.map((t) => <button key={t} type="button" aria-pressed={chosen === t} onClick={() => setTag(chosen === t ? null : t)} className="min-h-11 rounded-full border border-control bg-paper px-4 text-[15px] aria-pressed:border-accent aria-pressed:bg-soft aria-pressed:font-semibold">{t}</button>)}</div>}
       {shown.length ? (

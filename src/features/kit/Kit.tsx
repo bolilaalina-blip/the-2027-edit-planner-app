@@ -6,7 +6,8 @@ import { BADGES } from '@/data/badges';
 import { DECOR } from '@/data/decor';
 import { FLOWERS } from '@/data/flowers';
 import { CheckLine } from '@/components/Check';
-import { PageTitle } from '@/components/PageTitle';
+import { Banner } from '@/components/Banner';
+import { SCENES } from '@/components/art/Scenes';
 import { Sheet } from '@/components/Sheet';
 import { Button, Card, Field, Lines, Segmented, Select, Toggle } from '@/components/ui';
 import { ThemePicker } from '@/features/settings/ThemePicker';
@@ -23,7 +24,8 @@ export default function Kit() {
 
   return (
     <>
-      <PageTitle line="Every part of the planner, on one page.">UI kit</PageTitle>
+      <Banner over="UI kit" line="Every part of the planner, on one page." stat={{ value: FLOWERS.length, label: 'flowers' }} art="flower" action={<Button onClick={() => setSheet(true)}>Main button</Button>}>All the parts</Banner>
+      <div className="banner mb-5 grid grid-cols-4 gap-4 rounded-[24px] p-5">{Object.entries(SCENES).map(([k, Scene]) => <Scene key={k} />)}</div>
       <div className="grid gap-5 md:grid-cols-2">
         <Card title="Bloom" className="md:col-span-2">
           <div className="grid items-center gap-5 md:grid-cols-2">

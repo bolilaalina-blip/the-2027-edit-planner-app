@@ -62,9 +62,18 @@ Rules:
 
 ## 3. Routes
 
-`#/cover` `#/welcome` `#/today` `#/day/:date` `#/week/:date` `#/month/:mm` `#/year` (Greenhouse / Stamps / Calendar) `#/habits` `#/money` `#/goals` `#/wellbeing` `#/library/:tab` `#/garden` `#/settings`
+`#/cover` `#/welcome` `#/today` `#/day/:date` `#/week/:date` `#/month/:mm` `#/year` (Greenhouse / Stamps / Calendar) `#/habits` `#/money` `#/goals` `#/wellbeing` `#/self-care` `#/home` `#/library/:tab` `#/garden` `#/settings`
 
-## 4. Data schema (version 1)
+## 4. Data schema (version 2)
+
+The shape that counts is `src/lib/model.ts`. Version 2 (edition 1.1) adds two parts and changes nothing in the others:
+
+- `care`: `rituals` (name, note, icon) and `days` (what got time set aside, what was enjoyed).
+- `home`: `tasks` with an `area` (living, kitchen, bedroom, bathroom, other) and `doneOn`.
+- `settings.tint`: the reader's own colour, if one was picked.
+
+Entries from version 1 pass through `MIGRATIONS[1]`: they stay as they are, and a reader without a saved theme keeps Rose.
+A version 1 planner refuses a version 2 backup, so nothing gets lost on the way. The first draft of the schema follows.
 
 Dates are `YYYY-MM-DD` strings. Money is stored in integer minor units (cents), which avoids rounding errors.
 
@@ -187,7 +196,7 @@ kept as one undo copy.
 
 ## 5. Components
 
-- **Layout:** AppShell (sidebar and bottom bar), Cover, PageTitle, SectionTitle, Sheet, Dialog
+- **Layout:** AppShell (sidebar and bottom bar), Cover, Banner, SectionTitle, Sheet, Dialog
 - **Basics:** Button, IconButton, Card, RuledArea, Field, TextArea, Select, Toggle, Segmented, Chip, Toast, EmptyState, Icon
 - **Planner:** CheckRow, Ring, QuickAdd, TimeBlocks, DayStrip, MonthGrid, MiniMonth, HabitGrid, YearStamps
 - **Charts (SVG):** PlateChart, LineDots, YearBars, WheelOfLife, JarProgress, BookShelf
@@ -195,13 +204,21 @@ kept as one undo copy.
 
 `<Bloom flower stage progress variant? grafts? resting? size />` takes props only and knows nothing about the store.
 
-## 6. Design: Rose
+## 6. Design: Cream Editorial and Rose
+
+Since edition 1.1 a new planner opens in **Cream**: cream paper, plum ink and buttons, the same type as before. Every
+section opens with a dark banner (`components/Banner.tsx`): a headline, one line of help, one number, one main button and an
+original drawing (`components/art/Scenes.tsx`). Inside `.banner` the colour names mean their light-on-dark versions, so any
+button or link works there. A picked colour goes through `lib/tint.ts`, which darkens or lightens it until text is at least
+4.5:1.
+
+The notes below describe Rose, the first look.
 
 A sister to the student planner: dotted background, soft rounded cards, a pink accent and a flower in a terracotta pot.
 It replaces the Cream Editorial direction of the original brief (cover frame, ribbon, side tabs, paper grain, Bodoni).
 
-- **Colours** live in `src/styles/themes.css`. Themes: Rose (default), Sage, Lavender, Midnight. Every text pair is at
-  least 4.5:1 and every control border at least 3:1 in all four.
+- **Colours** live in `src/styles/themes.css`. Themes: Cream (default), Rose, Sage, Lavender, Midnight. Every text pair is at
+  least 4.5:1 and every control border at least 3:1 in all of them.
 - **Type:** Gloock for headings and numbers, Figtree for everything else, 16 px in inputs. Neither font covers Ukrainian
   letters, so Cyrillic text uses the device's own font.
 - **Shape:** cards 18 px, controls 12 px, buttons fully round, tap targets at least 44 px.

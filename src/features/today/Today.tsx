@@ -1,17 +1,18 @@
 import { BackupReminder } from '@/features/settings/Backup';
 import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
+import { Banner, goToField } from '@/components/Banner';
 import { FlowerCard } from '@/components/FlowerCard';
 import { Icon } from '@/components/Icon';
-import { PageTitle, SectionTitle } from '@/components/PageTitle';
+import { SectionTitle } from '@/components/SectionTitle';
 import { Ring, toneFor } from '@/components/Ring';
 import { Button, Card, Lines, QuickAdd } from '@/components/ui';
 import { holidayOn } from '@/data/holidays';
 import { EventSheet, kindOf } from '@/features/events/EventSheet';
 import { TaskList, addTask } from '@/features/tasks/TaskList';
-import { FIRST_DAY, LAST_DAY, MONTHS, WEEKDAYS, addDays, clampToYear, dayOfYear, diffDays, formatShort, formatTime, isRealDate, isoWeek, parts, weekday, type ISODate } from '@/lib/dates';
+import { FIRST_DAY, LAST_DAY, MONTHS, WEEKDAYS, addDays, clampToYear, diffDays, formatShort, formatTime, isRealDate, isoWeek, parts, weekday, type ISODate } from '@/lib/dates';
 import type { CalendarEvent } from '@/lib/model';
-import { eventsOn, openBefore, tasksOn } from '@/lib/tasks';
+import { eventsOn, isDone, openBefore, tasksOn } from '@/lib/tasks';
 import { dayIn, update, useData } from '@/state/store';
 import { toast, useDeviceToday } from '@/state/ui';
 import { QuestCard } from '@/features/garden/QuestCard';
@@ -38,6 +39,7 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
   const tasks = useData((d) => d.tasks);
   const events = useData((d) => d.events);
   const line = useData((d) => d.days[date]?.line) ?? '';
+  const top = useData((d) => d.days[date]?.top3)?.filter((p) => p.text.trim()) ?? [];
   const [sheet, setSheet] = useState<{ event?: CalendarEvent } | null>(null);
   const { d, m } = parts(date);
   const isToday = date === today;
@@ -45,6 +47,9 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
 
   const here = eventsOn(events, date);
   const holiday = holidayOn(settings.holidays, date);
+  const plans = tasksOn(tasks, date);
+  const all = top.length + plans.length;
+  const ready = top.filter((p) => p.done).length + plans.filter((t) => isDone(t, date)).length;
   const early = isToday ? openBefore(tasks, date) : [];
   const coming = [1, 2, 3, 4, 5, 6, 7]
     .map((n) => addDays(date, n))
@@ -60,16 +65,22 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
 
   return (
     <>
-      <div className="flex items-start justify-between gap-3">
-        <PageTitle over={isToday ? `${WEEKDAYS[weekday(date)]} ${d} ${MONTHS[m - 1]}` : MONTHS[m - 1]} line={`${wk.year < 2027 ? '' : `Week ${wk.week} · `}Day ${dayOfYear(date)} of 365`}>
-          {isToday ? `${greeting(new Date().getHours())}${settings.name.trim() ? `, ${settings.name.trim()}` : ''}` : `${WEEKDAYS[weekday(date)]} ${d}`}
-        </PageTitle>
-        <nav aria-label="Change day" className="flex shrink-0 gap-2">
-          {date > FIRST_DAY && <Link to={`/day/${addDays(date, -1)}`} aria-label="Previous day" className={arrow}><Icon name="left" size={20} /></Link>}
-          {date < LAST_DAY && <Link to={`/day/${addDays(date, 1)}`} aria-label="Next day" className={arrow}><Icon name="right" size={20} /></Link>}
-        </nav>
-      </div>
-      {!isToday && <Link to="/today" className="-mt-3 mb-3 inline-flex min-h-11 items-center font-semibold text-accent hover:underline">Back to today</Link>}
+      <Banner
+        over={`${isToday ? `${WEEKDAYS[weekday(date)]} ${d} ${MONTHS[m - 1]}` : MONTHS[m - 1]}${wk.year < 2027 ? '' : `, week ${wk.week}`}`}
+        line={isToday ? 'Pick what matters. The rest can wait.' : 'One page, one day.'}
+        stat={all ? { value: `${ready} of ${all}`, label: 'done' } : { value: 0, label: 'plans so far' }}
+        art="morning"
+        action={<Button onClick={() => goToField('input[aria-label="Add a task"]')}><Icon name="plus" size={18} />Add a task</Button>}
+        nav={(
+          <nav aria-label="Change day" className="flex shrink-0 gap-2">
+            {date > FIRST_DAY && <Link to={`/day/${addDays(date, -1)}`} aria-label="Previous day" className={arrow}><Icon name="left" size={20} /></Link>}
+            {date < LAST_DAY && <Link to={`/day/${addDays(date, 1)}`} aria-label="Next day" className={arrow}><Icon name="right" size={20} /></Link>}
+          </nav>
+        )}
+      >
+        {isToday ? `${greeting(new Date().getHours())}${settings.name.trim() ? `, ${settings.name.trim()}` : ''}` : `${WEEKDAYS[weekday(date)]} ${d}`}
+      </Banner>
+      {!isToday && <Link to="/today" className="-mt-2 mb-3 inline-flex min-h-11 items-center font-semibold text-accent hover:underline">Back to today</Link>}
       {isToday && deviceDate < FIRST_DAY && <p className="mb-5 rounded-control bg-soft px-4 py-3">Your year opens in {diffDays(deviceDate, FIRST_DAY)} {diffDays(deviceDate, FIRST_DAY) === 1 ? 'day' : 'days'}. Until then, plan ahead and take your time.</p>}
       {isToday && deviceDate > LAST_DAY && <p className="mb-5 rounded-control bg-soft px-4 py-3">Your 2027 is complete. Look back whenever you like.</p>}
 
@@ -84,7 +95,7 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
           )}
           <TopThree date={date} title={date === deviceDate ? 'Top 3 today' : 'Top 3'} />
           <Card title="Tasks">
-            <TaskList tasks={tasksOn(tasks, date)} date={date} />
+            <TaskList tasks={plans} date={date} />
             <QuickAdd label="Add a task" onAdd={(t) => addTask(t, date)} />
             {early.length > 0 && (
               <div className="mt-2 rounded-control bg-bg px-3 py-2">

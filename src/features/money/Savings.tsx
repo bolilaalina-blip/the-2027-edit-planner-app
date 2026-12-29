@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Progress } from '@/components/garden/Progress';
-import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Button, Card, Field } from '@/components/ui';
 import { FIRST_DAY, LAST_DAY, MONTHS, clampToYear, formatShort, isRealDate, parts, type ISODate } from '@/lib/dates';
@@ -10,9 +9,10 @@ import { update, useData } from '@/state/store';
 import { toast } from '@/state/ui';
 import { Amount } from './Amount';
 
-type Open = { kind: 'jar'; jar?: Jar } | { kind: 'add'; jar: Jar } | { kind: 'debt'; debt?: Debt } | { kind: 'pay'; debt: Debt };
+type Open = { kind: 'jar'; jar: Jar } | { kind: 'add'; jar: Jar } | { kind: 'debt'; debt?: Debt } | { kind: 'pay'; debt: Debt };
 
-export function Savings({ today }: { today: ISODate }) {
+/** `adding` opens an empty jar from the banner. */
+export function Savings({ today, adding, onAdded }: { today: ISODate; adding: boolean; onAdded: () => void }) {
   const { jars, debts } = useData((d) => d.money);
   const cur = useData((d) => d.settings.currency);
   const [open, setOpen] = useState<Open | null>(null);
@@ -21,7 +21,7 @@ export function Savings({ today }: { today: ISODate }) {
   return (
     <div className="space-y-7">
       <section aria-labelledby="jars">
-        <div className="mb-3 flex items-center justify-between gap-3"><h2 id="jars" className="font-display text-[24px]">Savings jars</h2><Button onClick={() => setOpen({ kind: 'jar' })}><Icon name="plus" size={18} />New jar</Button></div>
+        <h2 id="jars" className="mb-3 font-display text-[24px]">Savings jars</h2>
         {jars.length ? (
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {jars.map((j) => {
@@ -59,7 +59,7 @@ export function Savings({ today }: { today: ISODate }) {
           </ul>
         ) : <p className="text-muted">Optional. Write down a balance and watch it shrink.</p>}
       </Card>
-      {open?.kind === 'jar' && <JarSheet jar={open.jar} onClose={close} />}
+      {open?.kind === 'jar' ? <JarSheet jar={open.jar} onClose={close} /> : adding && <JarSheet onClose={onAdded} />}
       {open?.kind === 'debt' && <DebtSheet debt={open.debt} onClose={close} />}
       {open?.kind === 'add' && <MoveSheet title={open.jar.name} start={day} out onClose={close} onSave={(cents, date) => {
         const id = newId();

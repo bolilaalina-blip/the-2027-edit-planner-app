@@ -1,6 +1,6 @@
 import { useState } from 'react';
+import { Banner } from '@/components/Banner';
 import { Icon } from '@/components/Icon';
-import { PageTitle } from '@/components/PageTitle';
 import { Button, Card, IconButton, Segmented } from '@/components/ui';
 import { HABIT_TEMPLATES } from '@/data/habitTemplates';
 import { toggleHabit } from '@/features/today/HabitTiles';
@@ -24,6 +24,8 @@ export default function Habits() {
   const [editing, setEditing] = useState<Habit | 'new' | null>(null);
   const active = all.filter((h) => !h.archivedOn);
   const stopped = all.filter((h) => h.archivedOn);
+  const due = habitsOn(active, today);
+  const done = useData((d) => d.days[today]?.habits)?.filter((id) => due.some((h) => h.id === id)).length ?? 0;
   const unused = HABIT_TEMPLATES.filter((t) => !active.some((h) => h.name === t.name));
 
   const { m } = parts(at);
@@ -34,7 +36,7 @@ export default function Habits() {
 
   return (
     <>
-      <PageTitle line="Small steps count.">Habits</PageTitle>
+      <Banner over="Habits" line="Tap a day to mark it. Any pace is a good pace." stat={{ value: `${done} of ${due.length}`, label: 'today' }} art="flower" action={<Button onClick={() => setEditing('new')}><Icon name="plus" size={18} />New habit</Button>}>Small steps count</Banner>
       {active.length > 0 && (
         <>
           <GentleDay today={today} started={device >= FIRST_DAY} />
@@ -51,7 +53,6 @@ export default function Habits() {
           </ul>
         </>
       )}
-      <div className="mt-5"><Button variant={active.length ? 'outline' : 'primary'} onClick={() => setEditing('new')}><Icon name="plus" size={20} />New habit</Button></div>
 
       {unused.length > 0 && (
         <Card title={active.length ? 'Ideas' : 'Ten to start from'} className="mt-6">

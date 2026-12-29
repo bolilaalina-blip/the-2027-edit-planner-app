@@ -1,19 +1,20 @@
-import { PageTitle } from '@/components/PageTitle';
-import { Card, Field, Segmented, Toggle } from '@/components/ui';
+import { Banner } from '@/components/Banner';
+import { Button, Card, Field, Segmented, Toggle } from '@/components/ui';
 import { levelName } from '@/lib/play';
 import { play } from '@/lib/sound';
 import { update, useData } from '@/state/store';
 import { HomeScreenPanel } from './HomeScreen';
-import { BackupPanel } from './Backup';
+import { BackupPanel, exportBackup } from './Backup';
 import { RegionOptions, SectionOptions } from './Options';
 import { ThemePicker } from './ThemePicker';
 
 export default function Settings() {
   const { name, bloom, gentleDays, gamification, sounds } = useData((d) => d.settings);
+  const written = useData((d) => Object.keys(d.days).length);
   const level = useData((d) => d.play.level);
   return (
     <>
-      <PageTitle line="Make it yours.">Settings</PageTitle>
+      <Banner over="Settings" line="Colours, sections and a safe copy of everything." stat={{ value: written, label: written === 1 ? 'day written' : 'days written' }} art="house" action={<Button onClick={() => void exportBackup()}>Back up now</Button>}>Make it yours</Banner>
       <div className="space-y-5">
         <ThemePicker />
         <Card title="You"><div className="max-w-[420px]"><Field label="Name" value={name} maxLength={40} autoComplete="given-name" onChange={(e) => update((d) => { d.settings.name = e.target.value; })} /></div>{bloom && gamification && <p className="mt-3 text-muted">Gardener level {level}: {levelName(level)}</p>}</Card>

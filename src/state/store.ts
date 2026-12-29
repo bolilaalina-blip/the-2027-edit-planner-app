@@ -4,6 +4,7 @@ import { SLICE_NAMES, emptyData, emptyDay, emptyMonth, emptyWeek, type AppData, 
 import { deviceToday } from '@/lib/dates';
 import { settle } from '@/lib/play';
 import { play as playSound } from '@/lib/sound';
+import { tintCss } from '@/lib/tint';
 import { tellMoments, type Moment } from './ui';
 import * as db from '@/lib/storage/db';
 
@@ -50,12 +51,19 @@ async function flush() {
   }
 }
 
-function applyTheme(theme: string) {
-  document.documentElement.dataset.look = theme;
-  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+function applyLook({ theme, tint }: AppData['settings']) {
+  const root = document.documentElement;
+  root.dataset.look = theme;
+  root.style.cssText = '';
+  const css = getComputedStyle(root);
+  const read = (name: string) => css.getPropertyValue(name).trim();
+  const bg = read('--bg');
+  const own = tint ? tintCss(tint, { bg, paper: read('--paper'), ink: read('--ink') }) : '';
+  root.style.cssText = own;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
   try {
-    localStorage.setItem('edit2027:look', theme); // read by index.html before the first paint
+    localStorage.setItem('edit2027:look', theme); // both are read by index.html before the first paint
+    localStorage.setItem('edit2027:tint', own);
   } catch { /* storage is blocked */ }
 }
 
@@ -67,11 +75,12 @@ export async function start() {
     useStore.setState({ status: 'failed' }); // nothing is written, so the stored data stays untouched
     return;
   }
-  applyTheme(useStore.getState().data.settings.theme);
+  applyLook(useStore.getState().data.settings);
 
   useStore.subscribe((s, prev) => {
     if (s.data === prev.data) return;
-    if (s.data.settings.theme !== prev.data.settings.theme) applyTheme(s.data.settings.theme);
+    const [look, was] = [s.data.settings, prev.data.settings];
+    if (look.theme !== was.theme || look.tint !== was.tint) applyLook(look);
     if (fromOtherTab) return;
     if (s.data.settings.sounds && s.data.garden.awards !== prev.data.garden.awards) playSound('click');
     clearTimeout(tending);

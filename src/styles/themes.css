@@ -1,5 +1,16 @@
 /* The only place colours are defined. Themes change these variables and nothing else. */
+/* Cream Editorial: cream paper, plum ink. The first look of a new planner. */
 :root,
+[data-look='cream'] {
+  color-scheme: light;
+  --bg: #f7f0e4; --dot: #e6d9c4; --paper: #fffcf6; --ink: #2c1a23;
+  --text-muted: #6b5560; --line: #ecdfcd; --control: #957d7b;
+  --accent: #74304f; --soft: #f0dcd8; --on-accent: #fffaf2; --shadow: rgb(84 48 40 / 0.18);
+  --leaf: #7f9668; --leaf-2: #687f54; --stem: #566d47;
+  --petal: #d98a97; --petal-2: #bf6379; --petal-line: #8a3453; --heart: #edbf62;
+  --pot: #c98661; --pot-2: #b06e4b; --pot-rim: #d79a75; --soil: #54382c;
+  --soon: #8f5b08; --urgent: #b5362f;
+}
 [data-look='rose'] {
   color-scheme: light;
   --bg: #fbf1ef; --dot: #ecd3d1; --paper: #fffaf9; --ink: #2a1c21;
@@ -75,4 +86,13 @@
   --accent: #f0b48a; --soft: #3a3b46; --on-accent: #2c1608; --shadow: rgb(0 0 0 / 0.5);
   --petal: #f0b48a; --petal-2: #d98f62; --petal-line: #ffdcc2; --heart: #fbe7b0;
   --pot: #6c7d96; --pot-2: #55657c; --pot-rim: #8393aa; --soil: #2a2f38;
+}
+
+/* The banner that opens every section: always dark, whatever the theme. Everything on it uses the same names as on paper. */
+:root { --banner: #3f1b30; --banner-2: #5d2d49; }
+.banner {
+  --ink: #fff8ee; --text-muted: #ead7d9; --line: rgb(255 248 238 / 0.24); --control: rgb(255 248 238 / 0.6);
+  --accent: #fbeede; --on-accent: var(--banner); --paper: var(--banner-2); --soft: rgb(255 248 238 / 0.2); --bg: var(--banner-2);
+  --dot: var(--banner-2); --shadow: transparent;
+  color: var(--ink); background: var(--banner);
 }

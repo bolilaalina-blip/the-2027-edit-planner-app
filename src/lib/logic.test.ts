@@ -29,7 +29,7 @@ describe('backup', () => {
     expect(fromBackup(toBackup(d, '2027-03-01')).data).toEqual(d);
   });
   it('fills fields that an older backup did not have', () => {
-    expect(fromBackup('{"app":"the-2027-edit","schemaVersion":1,"data":{}}').data).toEqual(emptyData());
+    expect(fromBackup('{"app":"the-2027-edit","schemaVersion":2,"data":{}}').data).toEqual(emptyData());
   });
   it('refuses other, damaged and newer files', () => {
     const bad = (edit: (x: any) => void) => () => { const x = JSON.parse(toBackup(sample(), '2027-03-01')); edit(x); fromBackup(JSON.stringify(x)); };

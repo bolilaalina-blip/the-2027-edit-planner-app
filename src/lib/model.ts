@@ -1,20 +1,22 @@
 import { arr, bool, def, match, nullable, num, obj, oneOf, opt, rec, str, type Infer } from './schema';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 const DATE = /^2027-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const date = match(DATE, 'a 2027 date');
 const time = match(/^([01]\d|2[0-3]):[0-5]\d$/, 'a time');
 const level = oneOf(1, 2, 3, 4, 5);
 
-export const SECTION_IDS = ['week', 'month', 'year', 'habits', 'money', 'goals', 'wellbeing', 'library'] as const;
+export const SECTION_IDS = ['week', 'month', 'year', 'habits', 'money', 'goals', 'wellbeing', 'care', 'home', 'library'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 export const HABIT_ICONS = ['drop', 'walk', 'book', 'sun', 'leaf', 'wellbeing', 'notes', 'moon'] as const;
 export const HABIT_COLORS = ['rose', 'coral', 'amber', 'green', 'teal', 'plum'] as const;
 
 const settings = obj({
   name: def(str, () => ''),
-  theme: def(oneOf('rose', 'sage', 'lavender', 'midnight', 'seaglass', 'apricot', 'dusk'), () => 'rose' as const),
+  theme: def(oneOf('cream', 'rose', 'sage', 'lavender', 'midnight', 'seaglass', 'apricot', 'dusk'), () => 'cream' as const),
+  /** The reader's own colour. Without it the theme keeps its own. */
+  tint: opt(match(/^#[0-9a-f]{6}$/, 'a colour')),
   weekStart: def(oneOf('mon', 'sun'), () => 'mon' as const),
   currency: def(oneOf('€', '$', '£', '₴', 'zł', 'CA$', 'A$', 'CHF', 'kr', 'Kč'), () => '€' as const),
   timeFormat: def(oneOf('24', '12'), () => '24' as const),
@@ -142,6 +144,28 @@ const watch = obj({ id: str, title: str, kind: oneOf('film', 'series'), status: 
 const note = obj({ id: str, title: def(str, () => ''), text: def(str, () => ''), tags: def(arr(str), () => []), pinned: def(bool, () => false), createdAt: num, updatedAt: num });
 const library = obj({ bookGoal: def(nullable(num), () => null), books: def(arr(book), () => []), watch: def(arr(watch), () => []), notes: def(arr(note), () => []) });
 
+/** Self care and Home keep the real date of a tick, so days outside 2027 count as themselves. */
+const DEVICE_DATE = /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+export const CARE_ICONS = ['cup', 'candle', 'book', 'moon', 'bloom', 'walk', 'bath', 'music', 'leaf', 'wellbeing', 'notes', 'sun'] as const;
+const ritual = obj({ id: match(/^\w+$/, 'an id'), name: str, note: def(str, () => ''), icon: oneOf(...CARE_ICONS) });
+const care = obj({
+  rituals: def(arr(ritual), () => RITUALS()),
+  /** By day: what got time set aside, and what was enjoyed. */
+  days: def(rec(DEVICE_DATE, obj({ chosen: def(arr(str), () => []), done: def(arr(str), () => []) })), () => ({})),
+});
+const RITUALS = (): Infer<typeof ritual>[] => [
+  { id: 'coffee', name: 'Slow coffee', note: 'In the good cup', icon: 'cup' },
+  { id: 'candle', name: 'Light a candle', note: 'Any scent you love', icon: 'candle' },
+  { id: 'reading', name: 'Read a little', note: 'A few pages', icon: 'book' },
+  { id: 'reset', name: 'Evening reset', note: 'Lamp on, phone away', icon: 'moon' },
+  { id: 'flowers', name: 'Fresh flowers', note: 'One stem is enough', icon: 'bloom' },
+  { id: 'walk', name: 'A walk', note: 'No destination', icon: 'walk' },
+];
+
+export const ROOM_IDS = ['living', 'kitchen', 'bedroom', 'bathroom', 'other'] as const;
+export type RoomId = (typeof ROOM_IDS)[number];
+const home = obj({ tasks: def(arr(obj({ id: str, area: oneOf(...ROOM_IDS), text: str, doneOn: opt(match(DEVICE_DATE, 'a date')), createdAt: num })), () => []) });
+
 const MONTH = /^2027-\d\d$/;
 /** Everything here only grows, apart from `wear`. Experience is worked out from it, see lib/play. */
 const play = obj({
@@ -171,6 +195,8 @@ export const SLICES = {
   goals: def(arr(goal), () => []),
   vision: def(vision, () => vision({}, '')),
   library: def(library, () => library({}, '')),
+  care: def(care, () => care({}, '')),
+  home: def(home, () => home({}, '')),
 };
 export const appData = obj(SLICES);
 export type SliceName = keyof typeof SLICES;
@@ -202,6 +228,9 @@ export type Library = Infer<typeof library>;
 export type Book = Infer<typeof book>;
 export type Watch = Infer<typeof watch>;
 export type Note = Infer<typeof note>;
+export type Care = Infer<typeof care>;
+export type Ritual = Infer<typeof ritual>;
+export type HomeTask = Infer<typeof home>['tasks'][number];
 
 export const emptyData = (): AppData => appData({}, '');
 export const emptyDay = (): Day => day({}, '');

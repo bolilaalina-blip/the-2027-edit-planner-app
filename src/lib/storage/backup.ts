@@ -26,7 +26,7 @@ export function fromBackup(text: string): { data: AppData; exportedOn: string } 
 
 export const summarise = (d: AppData) => ({
   days: Object.keys(d.days).length,
-  tasks: d.tasks.length,
+  tasks: d.tasks.length + d.home.tasks.length,
   events: d.events.length,
   habits: d.habits.length,
 });

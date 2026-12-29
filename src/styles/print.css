@@ -9,10 +9,13 @@
   :root[data-look='midnight'], :root[data-look='dusk'] {
     color-scheme: light;
     --ink: #2a1c21; --text-muted: #5f5058; --line: #ddd2d4; --control: #8d7a80;
-    --accent: #8a3556; --soft: #f4e3e7; --on-accent: #fff; --shadow: transparent;
+    /* Stronger than the reader's own colour, which was chosen for a dark page. */
+    --accent: #8a3556 !important; --soft: #f4e3e7 !important; --on-accent: #fff !important; --shadow: transparent;
   }
   *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
   .dotted { background: none; }
+  .banner { --ink: #2a1c21; --text-muted: #5f5058; --line: #ddd2d4; background: none; padding: 0 !important; }
+  .banner-art, .banner-action { display: none; }
   .no-print, nav[aria-label="Sections"], nav[aria-label="Main"] { display: none !important; }
   main { padding: 0 !important; max-width: none !important; }
   main li { break-inside: avoid; }

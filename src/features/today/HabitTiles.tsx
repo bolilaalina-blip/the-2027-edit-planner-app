@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Icon } from '@/components/Icon';
-import { SectionTitle } from '@/components/PageTitle';
+import { SectionTitle } from '@/components/SectionTitle';
 import { Button } from '@/components/ui';
 import { HabitSheet } from '@/features/habits/HabitSheet';
 import { deviceToday, type ISODate } from '@/lib/dates';

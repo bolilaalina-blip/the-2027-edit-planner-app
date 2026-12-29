@@ -23,7 +23,7 @@ const putOff = () => update((d) => { d.settings.backupOn = deviceToday(); });
 /** Once a month, and only when there is something to keep. */
 export function BackupReminder({ today }: { today: ISODate }) {
   const since = useData((d) => d.settings.backupOn ?? d.settings.startedOn);
-  const written = useData((d) => Object.keys(d.days).length > 6);
+  const written = useData((d) => Object.keys(d.days).length + Object.keys(d.care.days).length > 6);
   if (!written || diffDays(since, today) < 30) return null;
   return (
     <Card title="A copy for safekeeping">
@@ -72,9 +72,9 @@ export function BackupPanel() {
   const refresh = () => void readUndo().then(setUndo, () => setUndo(null));
   useEffect(refresh, []);
   const reset = async () => {
-    const { name, theme, weekStart, currency, timeFormat, holidays, hidden, bloom, gamification, sounds, gentleDays, onboarded } = data.settings;
+    const { name, theme, tint, weekStart, currency, timeFormat, holidays, hidden, bloom, gamification, sounds, gentleDays, onboarded } = data.settings;
     const next = emptyData();
-    Object.assign(next.settings, { name, theme, weekStart, currency, timeFormat, holidays, hidden, bloom, gamification, sounds, gentleDays, onboarded, startedOn: deviceToday() });
+    Object.assign(next.settings, { name, theme, ...(tint && { tint }), weekStart, currency, timeFormat, holidays, hidden, bloom, gamification, sounds, gentleDays, onboarded, startedOn: deviceToday() });
     await replaceData(next);
     setAsking(false);
     refresh();

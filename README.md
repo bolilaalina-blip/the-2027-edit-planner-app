@@ -29,6 +29,8 @@ every reader with an empty one until they restore a backup.
 | Month texts, flowers, habit templates | `src/data/{months,flowers,habitTemplates}.ts` |
 | Public holidays | `src/data/holidays.ts` |
 | Colours of every look | `src/styles/themes.css` |
+| Drawings and layout of the banners | `src/components/art/Scenes.tsx`, `src/components/Banner.tsx` |
+| Suggested rituals | `RITUALS` in `src/lib/model.ts` |
 | What is saved, and its shape | `src/lib/model.ts` |
 | Version shown in Settings | `version` in `package.json` |
 

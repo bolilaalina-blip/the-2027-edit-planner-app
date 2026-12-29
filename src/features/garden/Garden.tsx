@@ -1,8 +1,9 @@
-import { Navigate, useNavigate, useParams } from 'react-router';
+import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { Progress } from '@/components/garden/Progress';
 import { LevelBadge } from '@/components/garden/Seal';
-import { PageTitle } from '@/components/PageTitle';
-import { Card, Segmented } from '@/components/ui';
+import { Banner } from '@/components/Banner';
+import { Card, Segmented, linkButton } from '@/components/ui';
+import { BADGES } from '@/data/badges';
 import { challengeById } from '@/data/challenges';
 import { PLAY } from '@/gamification.config';
 import { FIRST_DAY, addDays, clampToYear, inYear, parts } from '@/lib/dates';
@@ -20,11 +21,12 @@ export default function Garden() {
   const { view: param } = useParams();
   const navigate = useNavigate();
   const on = useStore((s) => playOn(s.data.settings));
+  const seals = useStore((s) => BADGES.filter((b) => s.data.play.badges[b.id]).length);
   if (!on) return <Navigate to="/today" replace />;
   const view: View = param === 'seals' || param === 'collection' ? param : 'week';
   return (
     <>
-      <PageTitle line={LINES[view]}>Your garden</PageTitle>
+      <Banner over="Garden" line={LINES[view]} stat={{ value: `${seals} of ${BADGES.length}`, label: 'seals' }} art="flower" action={<Link to="/year/greenhouse" className={linkButton}>Greenhouse</Link>}>Look what you have grown</Banner>
       <div className="mb-5 max-w-[480px] [&_legend]:sr-only"><Segmented label="View" value={view} onChange={(v) => navigate(v === 'week' ? '/garden' : `/garden/${v}`, { replace: true })} options={[{ id: 'week', label: 'This week' }, { id: 'seals', label: 'Seals' }, { id: 'collection', label: 'Collection' }]} /></div>
       {view === 'seals' ? <Seals /> : view === 'collection' ? <Collection /> : <Week />}
     </>

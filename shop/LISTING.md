@@ -19,7 +19,7 @@ This is a web app for the year 2027. It is not a printed planner, and it is not 
 
 WHAT YOU RECEIVE
 
-A 14-page PDF with your personal-use link, a QR code, setup steps for iPhone, iPad, Android and computers, and a short guide to every section. No account to create and no subscription.
+A 15-page PDF with your personal-use link, a QR code, setup steps for iPhone, iPad, Android and computers, and a short guide to every section. No account to create and no subscription.
 
 
 WHAT IS INSIDE
@@ -28,9 +28,9 @@ WHAT IS INSIDE
 - Week: a weekly focus, the whole week at once on a computer, a short review, and one tap to move unfinished tasks on
 - Month: a calendar with events, a goal, three key results and a monthly reset
 - Year: a greenhouse with twelve flowers, your year in stamps, a year calendar, and one picture of the whole year to save
-- Habits: for every day, chosen weekdays or a few times a week, with gentle days that keep your streak
+- Habits: for every day, chosen weekdays or a few times a week, with gentle days that keep your streak, and punch cards that end with a treat you choose
 - Money: income, spending by category, subscriptions, savings jars and debts
-- Goals: yearly goals split into quarters and months, a vision page, a wheel of life and quarterly reviews
+- Goals: yearly goals split into quarters and months, a bingo card for your wishes with your own photos, a vision page, a wheel of life and quarterly reviews
 - Wellbeing: a daily check-in, mood and energy charts and gratitude
 - Self care, Home and Letters: evening rituals, a list for every room with ready-made cleaning lists, and sealed letters to yourself
 - Your flower room: five bedroom styles, a figure you can dress, and a little shop where small steps earn coins. Nothing in it costs real money
@@ -117,11 +117,12 @@ Upload from `shop/out/listing` in this order.
 | 06-garden | Collected seals and gardener level on two phones |
 | 07-money | Monthly budget on a computer and savings jars on a phone |
 | 08-goals | Wheel of life and yearly goals on two phones |
-| 09-library | Bookshelf with coloured spines on a computer and a phone |
-| 10-looks | Four colour themes: Rose, Sage, Lavender and Midnight |
-| 11-midnight | Dark theme of the planner on a computer and a phone |
-| 12-print | Printed month and week pages of the planner |
-| 13-how-it-works | How it works: download the PDF, open the link, start writing |
+| 09-bingo-and-cards | A bingo card of goals with photos and punch cards for habits on two phones |
+| 10-library | Bookshelf with coloured spines on a computer and a phone |
+| 11-looks | Four colour themes: Rose, Sage, Lavender and Midnight |
+| 12-midnight | Dark theme of the planner on a computer and a phone |
+| 13-print | Printed month and week pages of the planner |
+| 14-how-it-works | How it works: download the PDF, open the link, start writing |
 
 The video is `shop/out/video.mp4`, made with `npm run build && npm run video`: 14.5 seconds, square, no sound.
 

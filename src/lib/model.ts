@@ -228,7 +228,28 @@ const deviceDate = match(DEVICE_DATE, 'a date');
 const letter = obj({ id: str, text: str, writtenOn: deviceDate, opensOn: deviceDate, openedOn: opt(deviceDate) });
 
 /** The reader's own pictures on the vision board, made small on the device before they are kept. */
-const photo = obj({ id: str, src: match(/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/, 'a picture'), createdAt: num });
+const PICTURE = match(/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/, 'a picture');
+const photo = obj({ id: str, src: PICTURE, createdAt: num });
+
+/** How a printed card looks: the paint of its frame, and the picture in its places. Drawn in lib/cardArt.ts. */
+export const CARD_PATTERNS = ['stripes', 'gingham', 'grid', 'meadow'] as const;
+export const CARD_PICTURES = ['flower', 'heart', 'star', 'cup', 'book', 'leaf', 'shoe', 'glass', 'moon', 'sun', 'apple', 'jar'] as const;
+
+/** Goals on a bingo card. Its pictures live in `snaps`, so that typing a word does not save them again. */
+const square = obj({ id: match(/^\w+$/, 'an id'), text: str, /** A yearly goal that this square stands for. */ goal: opt(str), doneOn: opt(deviceDate) });
+const bingo = obj({ id: str, title: str, size: oneOf(3, 4, 5), squares: arr(square), pattern: def(oneOf(...CARD_PATTERNS), () => 'gingham' as const), color: def(oneOf(...HABIT_COLORS), () => 'rose' as const), createdAt: num });
+/** One picture for a square, by the square's id. */
+const snap = obj({ src: PICTURE, createdAt: num });
+
+/** A card with holes for habits, and a treat at the end. The holes are worked out from the days, see lib/punch.ts. */
+const punch = obj({
+  id: str, name: str, habits: arr(str), holes: oneOf(5, 10, 15, 20), treat: def(str, () => ''),
+  picture: def(oneOf(...CARD_PICTURES), () => 'flower' as const), pattern: def(oneOf(...CARD_PATTERNS), () => 'stripes' as const), color: def(oneOf(...HABIT_COLORS), () => 'rose' as const),
+  /** Ticks count from this day on. */
+  from: date,
+  got: def(arr(obj({ on: date, treat: str, holes: num })), () => []),
+  createdAt: num,
+});
 
 /** Coins and what they brought into the room. Coins are counted from the ticks of each day, so a tick taken back takes its coins along. */
 const nest = obj({
@@ -258,6 +279,9 @@ export const SLICES = {
   letters: def(arr(letter), () => []),
   photos: def(arr(photo), () => []),
   nest: def(nest, () => nest({}, '')),
+  bingo: def(arr(bingo), () => []),
+  snaps: def(rec(/^\w+$/, snap), () => ({})),
+  punch: def(arr(punch), () => []),
 };
 export const appData = obj(SLICES);
 export type SliceName = keyof typeof SLICES;
@@ -296,6 +320,9 @@ export type HomeTask = Infer<typeof home>['tasks'][number];
 export type Letter = Infer<typeof letter>;
 export type Photo = Infer<typeof photo>;
 export type Nest = Infer<typeof nest>;
+export type BingoCard = Infer<typeof bingo>;
+export type BingoSquare = Infer<typeof square>;
+export type PunchCard = Infer<typeof punch>;
 
 export const emptyData = (): AppData => appData({}, '');
 export const emptyDay = (): Day => day({}, '');

@@ -62,7 +62,7 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
       <legend className="mb-1 text-[15px] font-medium">{label}</legend>
       <div className="flex gap-1 rounded-full bg-paper p-1 shadow-card">
         {options.map((o) => (
-          <label key={o.id} className="relative flex min-h-11 flex-1 items-center justify-center px-2 text-center text-[15px] rounded-full transition-colors duration-150 has-checked:bg-accent has-checked:font-medium has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+          <label key={o.id} className={`relative flex min-h-11 flex-1 items-center justify-center text-center rounded-full ${options.length > 4 ? 'px-1 text-[14px] sm:px-2 sm:text-[15px]' : 'px-2 text-[15px]'} transition-colors duration-150 has-checked:bg-accent has-checked:font-medium has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent`}>
             <input type="radio" name={name} checked={value === o.id} onChange={() => onChange(o.id)} className="absolute inset-0 cursor-pointer appearance-none outline-none" />
             {o.label}
           </label>

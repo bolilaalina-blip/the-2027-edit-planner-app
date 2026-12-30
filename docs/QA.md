@@ -1,5 +1,20 @@
 # QA checklist
 
+## Edition 1.1, step 12: goals bingo and punch cards
+
+Checked on 30 December 2026 in Chromium. `npm test`: 148 of 148. `npm run e2e`: 95 of 95.
+
+| Check | Result |
+|---|---|
+| Bingo | 9, 16 or 25 squares, own words, ideas or yearly goals; a goal is ticked in both places |
+| Photos on squares | Made smaller, kept on the device, part of the backup, back again with Undo; a file that is no picture gets a kind word |
+| The card as a picture | 1080 by 1400, in the paint of the card |
+| Punch cards | Holes are counted from the days themselves, so a tick taken back closes its hole. What is over goes onto the next card |
+| A full card | The treat waits as long as it likes. A missed day costs nothing |
+| Drawings | Own drawings: four frames, six colours, twelve pictures. Letters in Mali (Open Font License) |
+| Reading | Every size at 320 px in four themes, axe-core: no findings |
+| Older planners and backups | Open as before, with no cards |
+
 ## Edition 1.1, step 11: simpler, and easier to reach
 
 Checked on 30 December 2026 in Chromium. `npm test`: 137 of 137. `npm run e2e`: 86 of 86.

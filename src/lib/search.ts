@@ -6,9 +6,11 @@ import { playOn } from './play';
 /** A page that can be found by what it is for. */
 const PAGES: { to: string; name: string; words: string; open?: string; needs?: SectionId }[] = [
   { to: '/habits', name: 'Habits', words: 'habit streak gentle day pause routine', needs: 'habits' },
+  { to: '/habits/cards', name: 'Punch cards', words: 'punch card treat reward holes habit', needs: 'habits' },
   { to: '/money', name: 'Money', words: 'budget expenses spending income plan subscriptions', needs: 'money' },
   { to: '/money/savings', name: 'Savings', words: 'jars saving debt money dream', needs: 'money' },
   { to: '/goals', name: 'Goals', words: 'goals milestones steps', needs: 'goals' },
+  { to: '/goals/bingo', name: 'Bingo', words: 'bingo card goals squares photos bucket list wishes', needs: 'goals' },
   { to: '/goals/vision', name: 'Vision board', words: 'vision board photos words intention manifesto', needs: 'goals' },
   { to: '/goals/wheel', name: 'Wheel of life', words: 'wheel life balance areas', needs: 'goals' },
   { to: '/goals/reviews', name: 'Reviews', words: 'quarter year review look back questions', needs: 'goals' },
@@ -75,7 +77,9 @@ export function find(d: AppData, query: string): Hit[] {
     for (const [k, title] of [['wins', 'Wins'], ['lessons', 'Lessons'], ['changing', 'Changing']] as const) look('Your words', k + key, m[k], `${title}, ${name}`, `/month/${mm}`, key);
   }
   if (on('habits')) for (const h of d.habits) look('Habits', h.id, h.name, h.archivedOn ? 'Stopped' : h.reminder ?? 'Habit', '/habits', '', h.reminder ?? '');
+  if (on('habits')) for (const c of d.punch) look('Habits', c.id, c.name, 'Punch card', '/habits/cards', '', c.treat);
   if (on('goals')) {
+    for (const c of d.bingo) for (const s of c.squares) if (!s.goal) look('Goals', s.id, s.text, `${c.title}${s.doneOn ? ', done' : ''}`, '/goals/bingo');
     for (const g of d.goals) {
       const to = `/goals/goal/${g.id}`;
       look('Goals', g.id, g.title, g.doneOn ? 'Goal, reached' : 'Goal', to, '', g.why);

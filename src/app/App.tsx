@@ -39,7 +39,7 @@ export function App() {
           <Route path="/week/:date?" element={<Week />} />
           <Route path="/month/:mm?" element={<Month />} />
           <Route path="/year/:view?" element={<Year />} />
-          <Route path="/habits" element={<Habits />} />
+          <Route path="/habits/:view?" element={<Habits />} />
           <Route path="/wellbeing" element={<Wellbeing />} />
           <Route path="/self-care" element={<SelfCare />} />
           <Route path="/home" element={<Home />} />

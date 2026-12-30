@@ -98,6 +98,9 @@ const html = `<!doctype html><html lang="en" data-look="rose"><head><title>2027 
   `<h1>Money and big plans</h1>
    ${await half('money', 'Money', ['Tap <b>Add</b> and type the amount. Choose a category and save.', 'Set a <b>spending plan</b> for the month.', 'Add subscriptions once and they count by themselves.', 'Open <b>Savings</b> to make a jar for a trip or a rainy day.'])}
    ${await half('goals', 'Goals', ['Add a goal and open it.', 'Give each quarter a <b>milestone</b> and cut it into <b>steps</b>.', 'Give a step a month and it shows up in Month.', 'See <b>Vision</b>, <b>Wheel</b> and <b>Reviews</b> for the bigger picture.'])}`,
+  `<h1>Wishes and little treats</h1>
+   ${await half('bingo', 'Bingo', ['Open <b>Goals</b>, then <b>Bingo</b>. Choose a card of 9, 16 or 25 squares.', 'Write a wish on every square, take one of your goals, or tap <b>Fill with ideas</b>.', 'Tap a square to tick it or to add a <b>photo</b>.', 'A line across, down or corner to corner is a bingo. <b>Save as a picture</b> keeps the whole card.'])}
+   ${await half('cards', 'Punch cards', ['Open <b>Habits</b>, then <b>Punch cards</b>.', 'Choose one habit or several, the number of holes and a treat for yourself.', 'Every time you tick the habit, a hole is punched.', 'When the card is full, take your treat and start a new one. Cards never run out.'])}`,
   `<h1>A little time for you</h1>
    ${await half('wellbeing', 'Wellbeing', ['Check in once a day. The charts draw themselves.', 'Write down <b>three good things</b>.', 'Note what drained you and what filled you.'])}
    ${await half('care', 'Self care', ['Small rituals for the evening: slow coffee, a candle, a walk.', 'Set one aside for today and tick it when it is done.', 'Change them, or add your own.'])}`,

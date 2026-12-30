@@ -58,7 +58,7 @@ async function pictureOf(plant: SVGSVGElement, w: number, h: number) {
 }
 
 /** toBlob waits for the browser to be idle and can hang for seconds, so the picture is encoded directly. */
-function toFile(canvas: HTMLCanvasElement) {
+export function toFile(canvas: HTMLCanvasElement) {
   const bytes = atob(canvas.toDataURL('image/png').split(',')[1]!);
   return new Blob([Uint8Array.from(bytes, (x) => x.charCodeAt(0))], { type: 'image/png' });
 }
@@ -116,7 +116,7 @@ export async function drawYear(plants: SVGSVGElement[], { over, line, stats, foo
   return toFile(canvas);
 }
 
-function wrap(c: CanvasRenderingContext2D, text: string, max: number) {
+export function wrap(c: CanvasRenderingContext2D, text: string, max: number) {
   const lines = [''];
   for (const word of text.split(' ')) {
     const next = `${lines.at(-1)} ${word}`.trim();

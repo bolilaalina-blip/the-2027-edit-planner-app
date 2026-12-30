@@ -13,7 +13,7 @@ const read = async (name) => JSON.parse(await readFile(new URL(name, here), 'utf
 // The first file is also the test for entries from the first edition, so the newer sections live in a file of their own
 const demo = { ...await read('demo-year.json'), ...await read('demo-extra.json') };
 const SIZES = { phone: [390, 844, 3], tablet: [834, 1112, 2], desktop: [1440, 900, 2] };
-const PAGES = { today: 'today', week: 'week', month: 'month/09', greenhouse: 'year', stamps: 'year/stamps', habits: 'habits', wellbeing: 'wellbeing', garden: 'garden', seals: 'garden/seals', money: 'money', savings: 'money/savings', goals: 'goals', wheel: 'goals/wheel', library: 'library', care: 'self-care', home: 'home', letters: 'letters', summary: 'year/summary' };
+const PAGES = { today: 'today', week: 'week', month: 'month/09', greenhouse: 'year', stamps: 'year/stamps', habits: 'habits', wellbeing: 'wellbeing', garden: 'garden', seals: 'garden/seals', money: 'money', savings: 'money/savings', goals: 'goals', wheel: 'goals/wheel', bingo: 'goals/bingo', cards: 'habits/cards', library: 'library', care: 'self-care', home: 'home', letters: 'letters', summary: 'year/summary' };
 const out = new URL('out/', here);
 await mkdir(new URL('screens/', out), { recursive: true });
 await mkdir(new URL('listing/', out), { recursive: true });

@@ -45,7 +45,7 @@ export function Shop({ onClose }: { onClose: () => void }) {
   return (
     <Sheet open onClose={onClose} title="The little shop">
       <p className="flex items-center gap-2"><Coin size={30} /><span className="font-display text-[26px] leading-none">{purse(nest)}</span><span>{purse(nest) === 1 ? 'coin' : 'coins'}</span><span className="ml-auto text-sm text-muted">{today} of {DAY_CAP} today</span></p>
-      <p className="mt-2 mb-3 text-[15px] text-muted">A task brings {WORTH.task}, a habit {WORTH.habit}, a ritual {WORTH.care}, something at home {WORTH.home}, and saving money {WORTH.jar} once a day.</p>
+      <p className="mt-2 mb-3 text-[15px] text-muted">A task brings {WORTH.task}, a habit {WORTH.habit}, a ritual {WORTH.care}, something at home {WORTH.home}, a bingo square {WORTH.bingo}, and saving money {WORTH.jar} once a day.</p>
       <div role="group" aria-label="What to see" className="mb-3 grid grid-cols-2 gap-2">{([['decor', 'Little things'], ['furniture', 'Furniture'], ['pets', 'Company'], ['wear', 'To wear']] as const).map(([id, label]) => <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)} className="min-h-11 rounded-full border border-control px-3 text-[15px] hover:bg-soft aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent">{label}</button>)}</div>
       <ul className="grid grid-cols-2 gap-3">{tab === 'wear' ? CLOTHES.map((t) => <Item key={t.id} {...t} wear />) : THINGS.filter((t) => t.shelf === tab).map((t) => <Item key={t.id} {...t} />)}</ul>
       <Button variant="outline" className="mt-4 w-full" onClick={onClose}>Back to the room</Button>

@@ -25,6 +25,7 @@
   --color-note: var(--note);
   --font-display: 'Libre Bodoni Variable', Georgia, serif;
   --font-script: 'Pinyon Script', 'Segoe Script', cursive;
+  --font-hand: 'Mali', 'Outfit Variable', system-ui, sans-serif;
   --font-sans: 'Outfit Variable', system-ui, sans-serif;
   --breakpoint-sm: 560px;
   --breakpoint-md: 768px;

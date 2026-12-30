@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import { Icon } from '@/components/Icon';
 import { PageTitle } from '@/components/PageTitle';
 import { Button, Card, IconButton, Segmented } from '@/components/ui';
@@ -12,10 +13,23 @@ import { habitsOn } from '@/lib/tasks';
 import { dayIn, update, useData, useStore } from '@/state/store';
 import { toast, useDeviceToday } from '@/state/ui';
 import { HabitSheet } from './HabitSheet';
+import { PunchCards } from './PunchCards';
 
 const often = (h: Habit) => (h.perWeek ? `${h.perWeek} ${h.perWeek === 1 ? 'time' : 'times'} a week` : h.days.length === 7 ? 'Every day' : h.days.map((d) => WEEKDAYS[d]!.slice(0, 3)).join(', '));
 
 export default function Habits() {
+  const cards = useParams().view === 'cards';
+  const navigate = useNavigate();
+  return (
+    <>
+      <PageTitle line={cards ? 'Small steps, and a treat at the end.' : 'Small steps count.'}>Habits</PageTitle>
+      <div className="mb-5 max-w-[420px] [&_legend]:sr-only"><Segmented label="View" value={cards ? 'cards' : 'list'} onChange={(v) => navigate(v === 'cards' ? '/habits/cards' : '/habits', { replace: true })} options={[{ id: 'list', label: 'My habits' }, { id: 'cards', label: 'Punch cards' }]} /></div>
+      {cards ? <PunchCards /> : <HabitList />}
+    </>
+  );
+}
+
+function HabitList() {
   const device = useDeviceToday();
   const today = clampToYear(device);
   const all = useData((d) => d.habits);
@@ -40,7 +54,6 @@ export default function Habits() {
 
   return (
     <>
-      <PageTitle line="Small steps count.">Habits</PageTitle>
       {active.length > 0 && (
         <>
           <GentleDay today={today} left={kind.left} started={device >= FIRST_DAY} />

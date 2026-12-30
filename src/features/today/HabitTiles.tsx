@@ -11,9 +11,10 @@ import { actForHabit } from '@/lib/acts';
 import { earn, takeBack } from '@/lib/coins';
 import { award } from '@/lib/growth';
 import type { Habit } from '@/lib/model';
+import { justFull } from '@/lib/punch';
 import { dueWeight, habitsOn } from '@/lib/tasks';
 import { dayIn, update, useData, useStore } from '@/state/store';
-import { perform } from '@/state/ui';
+import { perform, toast } from '@/state/ui';
 
 const NONE: string[] = [];
 
@@ -21,6 +22,7 @@ const NONE: string[] = [];
 export const HabitPicture = ({ habit, size = 44 }: { habit: Pick<Habit, 'icon' | 'color'>; size?: number }) => <span className="grid shrink-0 place-items-center rounded-full" style={{ width: size, height: size, background: `color-mix(in srgb, var(--h-${habit.color}) 14%, var(--paper))`, '--tone': `var(--h-${habit.color})` } as CSSProperties}><Picture name={habit.icon} size={size * 0.68} /></span>;
 
 export function toggleHabit(id: string, date: ISODate, done: boolean) {
+  const before = useStore.getState().data;
   update((d) => {
     const day = dayIn(d, date);
     day.habits = day.habits.filter((x) => x !== id);
@@ -29,7 +31,11 @@ export function toggleHabit(id: string, date: ISODate, done: boolean) {
     day.habits.push(id);
     award(d, { source: 'habit', id, date, due: dueWeight(habitsOn(d.habits, date)) }, deviceToday());
   });
-  if (done) perform(actForHabit(useStore.getState().data.habits.find((h) => h.id === id)));
+  if (!done) return;
+  const { data } = useStore.getState();
+  perform(actForHabit(data.habits.find((h) => h.id === id)));
+  const [card] = justFull(before, data);
+  if (card) toast(`${card.name}: the card is full. ${card.treat ? `${card.treat} is` : 'A treat is'} waiting.`);
 }
 
 export function HabitTiles({ date }: { date: ISODate }) {

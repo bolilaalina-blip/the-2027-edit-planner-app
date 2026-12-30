@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/libre-bodoni/wght.css';
 import '@fontsource-variable/outfit/wght.css';
 import '@fontsource/pinyon-script/latin-400.css';
+import '@fontsource/mali/latin-700.css';
+import '@fontsource/mali/latin-ext-700.css';
 import './styles/index.css';
 import { App } from './app/App';
 import { ErrorBoundary } from './components/ErrorBoundary';

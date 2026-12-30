@@ -3,7 +3,7 @@ import type { ISODate } from './dates';
 import type { AppData, Nest } from './model';
 
 /** What a tick is worth. */
-export const WORTH = { task: 5, habit: 8, care: 4, home: 5, jar: 5 } as const;
+export const WORTH = { task: 5, habit: 8, care: 4, home: 5, jar: 5, bingo: 10 } as const;
 export const DAY_CAP = 60;
 type Source = keyof typeof WORTH;
 /** `source:id`, with the day behind it for things that come back. */

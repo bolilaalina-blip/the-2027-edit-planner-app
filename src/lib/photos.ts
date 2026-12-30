@@ -4,13 +4,13 @@ export const MOST_PHOTOS = 6;
 const SIDE = 720;
 
 /** Makes a picture small on the device. Nothing is sent anywhere. */
-export async function shrink(file: Blob): Promise<Photo> {
+export async function shrink(file: Blob, side = SIDE): Promise<Photo> {
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();
     img.src = url;
     await img.decode();
-    const k = Math.min(1, SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const k = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
     const el = document.createElement('canvas');
     el.width = Math.max(1, Math.round(img.naturalWidth * k));
     el.height = Math.max(1, Math.round(img.naturalHeight * k));

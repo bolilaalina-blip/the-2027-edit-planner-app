@@ -1,4 +1,4 @@
-# Etsy listing: The 2027 Edit
+# Etsy listing: 2027 Planner
 
 Status: proposed copy, 25 December 2026. Nothing was created or changed on Etsy.
 Paste the fields as they are. Notes and open points are at the end.
@@ -12,7 +12,7 @@ Paste the fields as they are. Notes and open points are at the end.
 ## Description
 
 ```
-The 2027 Edit is a digital planner that opens in your browser, on your phone, tablet or computer. Plan your days, weeks and months, look after your habits, and watch a different flower grow every month.
+2027 Planner is a digital planner that opens in your browser, on your phone, tablet or computer. Plan your days, weeks and months, look after your habits, and watch a different flower grow every month.
 
 This is a web app for the year 2027. It is not a printed planner, and it is not a PDF for GoodNotes, Notability or other note apps.
 
@@ -73,7 +73,7 @@ PLEASE READ BEFORE YOU BUY
 
 HOW IT WAS MADE
 
-The 2027 Edit was designed by HerPlanToBloom and created with the use of AI tools, including the code, the drawings and the texts. There is no AI inside the planner, and nothing you write is used to train one.
+2027 Planner was designed by HerPlanToBloom and created with the use of AI tools, including the code, the drawings and the texts. There is no AI inside the planner, and nothing you write is used to train one.
 
 
 TERMS
@@ -109,7 +109,7 @@ Upload from `shop/out/listing` in this order.
 
 | File | Alt text |
 |---|---|
-| 01-cover (square) | The 2027 Edit planner app on a laptop and a phone, on a desk with a daffodil and a pink sweet pea in pots |
+| 01-cover (square) | The 2027 Planner app on a laptop and a phone, on a desk with a daffodil and a pink sweet pea in pots |
 | 02-today | Today page and wellbeing check-in on two phones |
 | 03-greenhouse | Year page with a greenhouse of twelve monthly flowers on a computer |
 | 04-week-and-month | September calendar on a tablet and a weekly plan on a phone |

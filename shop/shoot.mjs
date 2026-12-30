@@ -58,6 +58,14 @@ async function screens(size, theme, pages = Object.keys(PAGES)) {
     await page.screenshot({ path: new URL(`screens/${theme}-${size}-${name}.png`, out).pathname });
     await page.keyboard.press('Escape');
   }
+  // One card on its own for the first picture of the listing
+  if (size === 'desktop' && theme === 'rose') {
+    await page.evaluate(() => { location.hash = '#/today'; });
+    await page.waitForTimeout(700);
+    const card = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Today’s quests' }) }).last();
+    await card.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    await card.screenshot({ path: new URL('screens/rose-desktop-quests.png', out).pathname });
+  }
   await page.context().close();
 }
 async function cover() {

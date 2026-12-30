@@ -1,4 +1,4 @@
-Fonts in The 2027 Edit
+Fonts in 2027 Planner
 
 ----------
 Copyright 2012 The Libre Bodoni Project Authors (https://github.com/googlefonts/Libre-Bodoni/)

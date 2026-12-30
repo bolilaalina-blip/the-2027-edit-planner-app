@@ -18,6 +18,7 @@ import { QuestCard } from '@/features/garden/QuestCard';
 import { SundayReport } from '@/features/garden/Report';
 import { playOn } from '@/lib/play';
 import { LetterCard } from '@/features/letters/LetterCard';
+import { Worth } from '@/features/room/Coins';
 import { RoomCard } from '@/features/room/RoomCard';
 import { CheckInCard } from './CheckInCard';
 import { LaterCard } from '@/features/tasks/LaterCard';
@@ -86,7 +87,7 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
             </ul>
           )}
           <TopThree date={date} title={date === deviceDate ? 'Top 3 today' : 'Top 3'} />
-          <Card title="Tasks">
+          <Card title="Tasks" aside={<Worth of="task" />}>
             <TaskList tasks={tasksOn(tasks, date)} date={date} />
             <QuickAdd label="Add a task" onAdd={(t) => addTask(t, date)} />
             {early.length > 0 && (

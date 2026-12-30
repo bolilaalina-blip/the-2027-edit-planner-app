@@ -39,7 +39,7 @@ const shot = async (name, size) => `<img class="phone" style="${size}" alt="" sr
 const half = async (name, title, list) => `<div class="half">${await shot(name, 'width:44mm;height:76mm')}<div><h2>${title}</h2><ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul></div></div>`;
 const button = `<a class="button" href="${address ?? '#'}">Open my planner</a>`;
 
-const html = `<!doctype html><html lang="en" data-look="rose"><head><title>The 2027 Edit: your planner link</title><link rel="stylesheet" href="${url}assets/${css}"><style>
+const html = `<!doctype html><html lang="en" data-look="rose"><head><title>2027 Planner: your planner link</title><link rel="stylesheet" href="${url}assets/${css}"><style>
   @page { size: 148mm 210mm; margin: 0; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   html, body { background: none; margin: 0; }
@@ -59,7 +59,7 @@ const html = `<!doctype html><html lang="en" data-look="rose"><head><title>The 2
   .draft { position: absolute; top: 5mm; left: 0; right: 0; text-align: center; font-weight: 700; color: #c03a33; font-size: 12px; }
 </style></head><body>${[
   `<p style="font-weight:600">HerPlanToBloom</p>
-   <h1 style="font-size:62px;margin-top:9mm">The <span style="color:var(--accent)">2027</span> Edit</h1>
+   <h1 style="font-size:62px;margin-top:9mm"><span style="color:var(--accent)">2027</span> Planner</h1>
    <p style="font-size:18px;line-height:1.4;margin-top:5mm;max-width:92mm">Thank you, and welcome. Your planner opens in the browser on your phone, tablet or computer.</p>
    <div style="margin-top:8mm">${button}</div>
    <p style="margin-top:4mm;font-size:15px">or type <b>${shown}</b></p>
@@ -70,7 +70,7 @@ const html = `<!doctype html><html lang="en" data-look="rose"><head><title>The 2
    ${steps('Android', ['Open the link in <b>Chrome</b>.', 'Tap the three dots, then <b>Add to Home screen</b> or <b>Install</b>.', 'Open the planner from its new icon.'])}
    ${steps('Computer', ['Open the link in your browser and save it as a bookmark.', 'In Chrome or Edge you can also choose <b>Install</b> in the address bar or the menu.'])}
    <p style="margin-top:12px">After the first visit the planner also opens without the internet.</p>`,
-  `<h1>Your first five minutes</h1><p class="lead">A short setup asks for your name, country, currency and theme. You can skip it and change everything later.</p>
+  `<h1>Your first five minutes</h1><p class="lead">A short setup asks for your name, your room and your figure. You can skip it and change everything later.</p>
    <div style="display:flex;gap:7mm;margin-top:6mm">${await shot('today', 'width:52mm;height:112.5mm')}<div>
    <h2>Find your way</h2><p><b>Today, Week, Month and Year</b> are at the bottom of the phone screen. Everything else is under <b>More</b>. On a wide screen the menu is on the side.</p>
    <h2 style="margin-top:14px">Try this first</h2><ol><li>Open <b>Today</b> and write one line in <b>Top 3</b>.</li><li>Choose a habit or two in <b>Habits</b>.</li><li>Open <b>Month</b> and add a birthday.</li><li>Tick the first thing you finish.</li></ol>
@@ -106,7 +106,7 @@ const html = `<!doctype html><html lang="en" data-look="rose"><head><title>The 2
    ${ask('Is it too much for me?', 'Hide any section in Settings. You can bring it back later with everything you wrote.')}
    ${ask('Something does not work.', 'Send me a message on Etsy. Say which device and browser you use, and I will help.')}</section>
    <p style="margin-top:10px;font-size:11.5px;color:var(--text-muted)">For your personal use. Please do not share or resell the link. The money pages are for personal tracking and not financial advice. The wellbeing pages are a personal journal and not medical advice.</p>`,
-].map((body, i) => `<div class="sheet">${address ? '' : '<p class="draft">DRAFT, the link is not set yet</p>'}${body}<p class="foot"><span>The 2027 Edit</span><span>${i + 1} of 10</span></p></div>`).join('')}</body></html>`;
+].map((body, i) => `<div class="sheet">${address ? '' : '<p class="draft">DRAFT, the link is not set yet</p>'}${body}<p class="foot"><span>2027 Planner</span><span>${i + 1} of 10</span></p></div>`).join('')}</body></html>`;
 
 await page.setContent(html, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
@@ -114,7 +114,7 @@ const spills = await page.evaluate(() => [...document.querySelectorAll('.sheet')
   const edge = sheet.querySelector('.foot').getBoundingClientRect().top;
   return [...sheet.querySelectorAll('section, p:not(.foot), a, li, img')].filter((e) => e.getBoundingClientRect().bottom > edge).map((e) => `page ${i + 1}: ${e.textContent.slice(0, 40)}`);
 }));
-const file = new URL(`out/${address ? 'The-2027-Edit.pdf' : 'The-2027-Edit-DRAFT.pdf'}`, here).pathname;
+const file = new URL(`out/${address ? '2027-Planner.pdf' : '2027-Planner-DRAFT.pdf'}`, here).pathname;
 await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true, tagged: true });
 await browser.close();
 await new Promise((done) => { server.httpServer.close(done); server.httpServer.closeAllConnections?.(); });

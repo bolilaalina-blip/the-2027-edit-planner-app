@@ -1,3 +1,4 @@
+import { Coin } from '@/components/Coin';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { Picture, type PictureName } from '@/components/Picture';
@@ -121,6 +122,7 @@ export function RoomCard({ date }: { date: ISODate }) {
         ))}
         </div>
         {flat && state.dreams.length > 0 && <div aria-hidden="true" className="absolute right-2.5 bottom-2.5 flex gap-1 rounded-full bg-paper px-3 py-1.5 shadow-card">{state.dreams.slice(-5).map((d, i) => <Picture key={i} name={dreamOf(d).picture} size={30} />)}</div>}
+        {!at && coins !== null && <Button variant="outline" className="absolute! top-2.5 right-2.5 pr-4! pl-3! shadow-card" onClick={() => setShop(true)}><Coin size={26} /><b key={coins} className="anim-tick font-semibold">{coins}</b><span className="sr-only"> {coins === 1 ? 'coin' : 'coins'}.</span>Shop</Button>}
         {at && <Button ref={back} variant="quiet" className="absolute! top-2.5 left-2.5 bg-paper! px-4! shadow-card" onClick={() => go(null)}><Icon name="left" size={18} />Back to the room</Button>}
       </div>
       <div className="p-4 lg:max-h-[520px] lg:overflow-y-auto lg:border-l lg:border-line lg:p-5" aria-live="polite">
@@ -130,7 +132,6 @@ export function RoomCard({ date }: { date: ISODate }) {
             <p className="text-muted">Tap a dot to come closer.{!flat && ' Drag sideways to look around.'}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button variant="outline" className="px-4!" onClick={() => setChoosing(true)}><Picture name="bed" size={24} />Style: {roomOf(style).label}</Button>
-              {coins !== null && <Button variant="outline" className="px-4!" onClick={() => setShop(true)}><Picture name="coin" size={24} /><span key={coins} className="anim-tick">{coins}</span><span className="sr-only"> {coins === 1 ? 'coin' : 'coins'}.</span>Shop</Button>}
             </div>
             <ul className="mt-3 hidden lg:block">
               {spots.map((s) => <li key={s.id} className="border-t border-line"><button type="button" onClick={() => go(s.id)} className="flex min-h-12 w-full items-center gap-3.5 text-left hover:text-accent"><Picture name={PLACE[s.id]} size={30} /><span className="flex-1">{s.name}</span><span className="text-sm text-muted">{s.thing}</span></button></li>)}

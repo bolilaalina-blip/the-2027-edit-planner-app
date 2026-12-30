@@ -53,6 +53,10 @@ test('coins come with a tick and go with it, once', async ({ context }) => {
   await expect(shop(page)).toHaveAccessibleName('0 coins. Shop');
   const task = page.locator('main').getByRole('checkbox', { name: 'Send the invoice' }).first();
   await task.click();
+  const purse = page.locator('[data-coins="5"]').filter({ hasText: 'in your purse' });
+  await expect(purse).toHaveText('+5coins.5 in your purse');
+  await expect(purse).toBeInViewport({ ratio: 1 });
+  await expect(purse).toHaveCount(0); // it leaves by itself
   await expect(shop(page)).toHaveAccessibleName('5 coins. Shop');
   await task.click();
   await expect(shop(page)).toHaveAccessibleName('0 coins. Shop');
@@ -94,6 +98,8 @@ test('without the game there are no coins and no shop', async ({ context }) => {
   const page = await open(context, { data: year({ gamification: false }) });
   await expect(room(page)).toBeVisible();
   await expect(shop(page)).toHaveCount(0);
+  await page.locator('main').getByRole('checkbox', { name: 'Send the invoice' }).first().click();
+  await expect(page.getByText(/in your purse|coins each/)).toHaveCount(0);
 });
 
 for (const [width, theme] of [[360, 'cream'], [1280, 'midnight']] as const) test(`the shop and a letter are easy to use at ${width} px, ${theme}`, async ({ context }) => {

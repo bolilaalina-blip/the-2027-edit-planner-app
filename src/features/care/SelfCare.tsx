@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { Picture } from '@/components/Picture';
 import { PageTitle, SectionTitle } from '@/components/PageTitle';
+import { Worth } from '@/features/room/Coins';
 import { Button, IconButton } from '@/components/ui';
 import { careOn, chooseRitual, momentOf, momentsInWeek, setMoment, type Moment } from '@/lib/care';
 import { actForRitual } from '@/lib/acts';
@@ -47,7 +48,7 @@ export default function SelfCare() {
         <Button className="shrink-0" onClick={start}>Choose for me</Button>
       </div>
       <section aria-label="My ritual tray">
-        <SectionTitle aside={week > 0 && `${week} ${week === 1 ? 'moment' : 'moments'} this week`}>My ritual tray</SectionTitle>
+        <SectionTitle aside={<span className="flex flex-wrap justify-end gap-x-3">{week > 0 && <span>{week} {week === 1 ? 'moment' : 'moments'} this week</span>}<Worth of="care" /></span>}>My ritual tray</SectionTitle>
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
           {care.rituals.map((r) => <Card key={r.id} r={r} moment={momentOf(day, r.id)} today={today} glow={glow?.id === r.id ? glow.n : 0} onEdit={() => setEditing(r)} />)}
           <li>

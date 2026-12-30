@@ -1,5 +1,19 @@
 # QA checklist
 
+## Edition 1.1, step 10: coins that can be seen
+
+Checked on 30 December 2026 in Chromium. `npm test`: 124 of 124. `npm run e2e`: 78 of 78.
+
+| Check | Result |
+|---|---|
+| A tick on a task, a habit, a ritual or something at home | Coins fly into a purse at the foot of the screen; it says how many came and how many there are, and leaves by itself |
+| A full day | Says once more that all 60 coins of today are in the purse |
+| A restored backup, a purchase, a tick taken back | No purse |
+| The purse next to a new seal or a message | Never on top of each other |
+| Levels and quests, or the room, switched off | No coins anywhere |
+| Less movement asked for by the device | The purse without flying coins |
+| The PDF for buyers | Called "2027 Planner" everywhere, ten pages, no spills; made here as a draft without an address |
+
 ## Edition 1.1, step 9: the first page
 
 Checked on 30 December 2026 in Chromium. `npm test`: 123 of 123. `npm run e2e`: 78 of 78.

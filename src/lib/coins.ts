@@ -30,6 +30,16 @@ export function takeBack(d: AppData, key: CoinKey) {
   }
 }
 
+/** What one tick has just brought: null without a new tick, 0 when the day is already full. */
+export function gained(was: Nest, now: Nest, today: ISODate): number | null {
+  if (was.coins === now.coins) return null;
+  const before = was.coins[today] ?? [];
+  const after = now.coins[today] ?? [];
+  if (after.length !== before.length + 1 || before.some((k, i) => after[i] !== k)) return null;
+  const n = coinsOn(after) - coinsOn(before);
+  return n || coinsOn(after) === DAY_CAP ? n : null;
+}
+
 /** Never below zero: what is in the room stays in the room. */
 export const purse = (n: Nest) => Math.max(0, Object.values(n.coins).reduce((sum, keys) => sum + coinsOn(keys), 0) - Object.values(n.bought).reduce((a, b) => a + b, 0));
 

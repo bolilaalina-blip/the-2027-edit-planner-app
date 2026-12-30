@@ -8,6 +8,7 @@ import { BloomDay } from '@/features/garden/BloomDay';
 import { Moments } from '@/features/garden/Moments';
 import { playOn } from '@/lib/play';
 import { Toast } from '@/components/Toast';
+import { CoinDrop } from '@/features/room/Coins';
 import { Onboarding } from '@/features/onboarding/Onboarding';
 import { useData } from '@/state/store';
 import { setCover, useUi } from '@/state/ui';
@@ -89,7 +90,7 @@ export function AppShell() {
       {cover && <Cover onOpened={() => setCover(false)} />}
       {!blocked && <BloomDay />}
       {!blocked && <Moments />}
-      <Toast />
+      <Toast>{!blocked && <CoinDrop />}</Toast>
     </>
   );
 }

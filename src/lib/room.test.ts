@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { THINGS } from '@/data/shop';
 import { actForHabit, actForHome, actForRitual, actForTask } from './acts';
 import { careOn, setMoment } from './care';
-import { bring, buy, coinsOn, earn, purse, shown, takeBack } from './coins';
+import { bring, buy, coinsOn, earn, gained, purse, shown, takeBack } from './coins';
 import { shining, tickHome } from './home';
 import { arrived, opened, waiting } from './letters';
 import { emptyData } from './model';
@@ -32,6 +32,16 @@ describe('coins', () => {
     for (let i = 0; i < 30; i++) earn(d, `task:${i}`, DAY);
     earn(d, 'task:next', '2027-03-11');
     expect(purse(d.nest)).toBe(65);
+  });
+  it('one tick says what it brought, a full day says so, and nothing else speaks', () => {
+    const d = emptyData();
+    const after = (change: () => void) => { const was = structuredClone(d.nest); change(); return gained(was, d.nest, DAY); };
+    expect(after(() => earn(d, 'habit:h', DAY))).toBe(8);
+    expect(after(() => takeBack(d, 'habit:h'))).toBe(null);
+    expect(after(() => buy(d, 'cat', 0))).toBe(null);
+    expect(after(() => { for (let i = 0; i < 11; i++) earn(d, `task:${i}`, DAY); })).toBe(null); // a restored backup, not a tick
+    expect(after(() => earn(d, 'habit:h', DAY))).toBe(5); // 55, and then only up to 60
+    expect(after(() => earn(d, 'task:more', DAY))).toBe(0);
   });
   it('buy a thing once, only with enough, and never go below zero', () => {
     const d = emptyData();

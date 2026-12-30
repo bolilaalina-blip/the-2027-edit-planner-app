@@ -1,5 +1,6 @@
 import { Check } from '@/components/Check';
 import { Card } from '@/components/ui';
+import { Worth } from '@/features/room/Coins';
 import { deviceToday, type ISODate } from '@/lib/dates';
 import { actForTask } from '@/lib/acts';
 import { earn, takeBack } from '@/lib/coins';
@@ -36,7 +37,7 @@ export function TopThree({ date, title }: { date: ISODate; title: string }) {
   // An emptied line closes up once the cursor leaves it.
   const tidy = () => top.some((p) => !p.text.trim()) && update((d) => { const day = dayIn(d, date); day.top3 = day.top3.filter((p) => p.text.trim()); });
   return (
-    <Card title={title}>
+    <Card title={title} aside={<Worth of="task" />}>
       {easy && <p className="-mt-1 mb-1 text-[15px] text-muted">One is plenty today. The other lines can stay empty.</p>}
       <ol className="divide-y divide-dashed divide-line">
         {[0, 1, 2].map((i) => {

@@ -58,7 +58,7 @@ finished 3000 x 2250 listing pictures to `shop/out/listing`. Texts and layouts a
 
     npm run build && npm run shots && npm run buyer-pdf -- https://2027.example.com/
 
-Use the final address. The result is `shop/out/The-2027-Edit.pdf`, with a link and a QR code. Without an address the command
+Use the final address. The result is `shop/out/2027-Planner.pdf`, with a link and a QR code. Without an address the command
 makes a draft. The listing text, tags and alt texts are in [shop/LISTING.md](shop/LISTING.md).
 
 ## Good to know

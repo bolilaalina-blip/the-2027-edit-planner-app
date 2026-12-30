@@ -5,6 +5,7 @@ import { Picture } from '@/components/Picture';
 import { SectionTitle } from '@/components/PageTitle';
 import { Button } from '@/components/ui';
 import { HabitSheet } from '@/features/habits/HabitSheet';
+import { Worth } from '@/features/room/Coins';
 import { deviceToday, type ISODate } from '@/lib/dates';
 import { actForHabit } from '@/lib/acts';
 import { earn, takeBack } from '@/lib/coins';
@@ -38,7 +39,7 @@ export function HabitTiles({ date }: { date: ISODate }) {
   const [managing, setManaging] = useState(false);
   return (
     <section>
-      <div className="flex items-center justify-between"><SectionTitle>Habits</SectionTitle>{habits.length > 0 && <Button variant="quiet" className="-mr-3 px-3 text-[15px]" aria-pressed={managing} onClick={() => setManaging(!managing)}>{managing ? 'Done' : 'Edit'}</Button>}</div>
+      <div className="flex items-center justify-between gap-3"><SectionTitle aside={habits.length > 0 && <Worth of="habit" />}>Habits</SectionTitle>{habits.length > 0 && <Button variant="quiet" className="-mr-3 px-3 text-[15px]" aria-pressed={managing} onClick={() => setManaging(!managing)}>{managing ? 'Done' : 'Edit'}</Button>}</div>
       <div className="grid grid-cols-3 gap-2.5">
         {habits.map((h) => (
           <button key={h.id} type="button" {...(managing ? { 'aria-label': `Edit ${h.name}` } : { role: 'checkbox', 'aria-checked': done.includes(h.id) })} onClick={() => (managing ? setEditing(h) : toggleHabit(h.id, date, !done.includes(h.id)))} className={`grid min-h-22 content-center justify-items-center gap-1.5 rounded-card bg-paper px-2 py-3 text-center shadow-card transition-colors duration-150 aria-checked:bg-soft aria-checked:font-semibold ${managing ? 'outline-2 outline-dashed outline-control' : ''}`}>

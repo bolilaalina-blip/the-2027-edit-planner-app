@@ -127,7 +127,7 @@ The video is `shop/out/video.mp4`, made with `npm run build && npm run video`: 1
 | Field | Value |
 |---|---|
 | Type | Digital, instant download |
-| File | `The-2027-Edit.pdf`, made with the final address |
+| File | `2027-Planner.pdf`, made with the final address |
 | Category | Search the form for "planner templates"; not confirmed against the live category list |
 | Who made it, what is it | You; a finished product. If Etsy asks how it was made, choose the option that names AI |
 | Price | Suggestion: 14.99 USD. See below |

@@ -16,7 +16,7 @@ describe('entries from the first edition', () => {
     expect(d.care.rituals).toHaveLength(6);
     expect(d.home.tasks).toEqual([]);
   });
-  it('keep their look; a new planner opens in Cranberry & Plum', () => {
+  it('keep their look; a new planner opens in Burgundy', () => {
     expect(migrate({ settings: { theme: 'sage' } }, 1).settings.theme).toBe('sage');
     expect(migrate({ settings: { name: 'Anna' } }, 1).settings.theme).toBe('rose');
     expect(emptyData().settings.theme).toBe('cranberry');

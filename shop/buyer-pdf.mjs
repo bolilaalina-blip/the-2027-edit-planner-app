@@ -35,11 +35,11 @@ const steps = (title, list) => `<section><h2>${title}</h2><ol>${list.map((x) => 
 const ask = (q, a) => `<div style="padding:7px 0"><h3>${q}</h3><p>${a}</p></div>`;
 const ask2 = (q, a) => `<div style="padding:6px 16px 0"><h3>${q}</h3><p>${a}</p></div>`;
 const flower = (m, style) => `<div class="flower" style="${style}">${flowers[m - 1]}</div>`;
-const shot = async (name, size) => `<img class="phone" style="${size}" alt="" src="data:image/png;base64,${(await readFile(new URL(`out/screens/rose-phone-${name}.png`, here))).toString('base64')}">`;
+const shot = async (name, size) => `<img class="phone" style="${size}" alt="" src="data:image/png;base64,${(await readFile(new URL(`out/screens/cranberry-phone-${name}.png`, here))).toString('base64')}">`;
 const half = async (name, title, list, from = 'top') => `<div class="half">${await shot(name, `width:44mm;height:76mm;object-position:${from}`)}<div><h2>${title}</h2><ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul></div></div>`;
 const button = `<a class="button" href="${address ?? '#'}">Open my planner</a>`;
 
-const html = `<!doctype html><html lang="en" data-look="rose"><head><title>2027 Planner: your planner link</title><link rel="stylesheet" href="${url}assets/${css}"><style>
+const html = `<!doctype html><html lang="en" data-look="cream"><head><title>2027 Planner: your planner link</title><link rel="stylesheet" href="${url}assets/${css}"><style>
   @page { size: 148mm 210mm; margin: 0; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   html, body { background: none; margin: 0; }

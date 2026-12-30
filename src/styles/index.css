@@ -6,8 +6,13 @@
 @theme inline {
   --color-*: initial;
   --color-transparent: transparent;
-  --color-bg: var(--bg);
-  --color-paper: var(--paper);
+  /* A card on the page, and a hollow in a card. Both may be see-through; --color-sheet never is. */
+  --color-paper: var(--card);
+  --color-bg: var(--well);
+  --color-sheet: var(--paper);
+  --color-ground: var(--bg);
+  --color-cta: var(--cta);
+  --color-on-cta: var(--on-cta);
   --color-ink: var(--ink);
   --color-muted: var(--text-muted);
   --color-line: var(--line);
@@ -30,10 +35,10 @@
   --breakpoint-sm: 560px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1000px;
-  --radius-card: 14px;
+  --radius-card: 18px;
   --radius-control: 12px;
-  --shadow-card: 0 0 0 1px var(--line), 0 10px 24px -16px var(--shadow);
-  --shadow-float: 0 10px 40px -8px var(--shadow);
+  --shadow-card: 0 0 0 1px var(--line), var(--edge), 0 14px 30px -20px var(--shadow);
+  --shadow-float: 0 0 0 1px var(--line), var(--edge), 0 14px 44px -10px var(--shadow);
 }
 
 @layer base {
@@ -45,10 +50,22 @@
   main:focus { outline: none; }
   .font-display { letter-spacing: -0.012em; }
   ::selection { background: var(--soft); }
+  main .grid > * { min-width: 0; }
   dialog { color: inherit; }
+  option, optgroup { background: var(--paper); color: var(--ink); }
 }
 
-.dotted { background: var(--bg) radial-gradient(var(--dot) 1.1px, transparent 1.4px) 0 0 / 18px 18px; }
+.page { background: var(--page), var(--bg); }
+/* The lights of the page stand still while it scrolls. An element of its own is smoother on a phone than a fixed background. */
+.backdrop { position: fixed; inset: 0; height: 100lvh; z-index: -1; pointer-events: none; }
+.sky { background: var(--sky); }
+/* A few still lights in the air around the room. */
+.stars { opacity: var(--stars); background:
+  radial-gradient(circle at 12% 18%, #fff 0 1.6px, transparent 2.6px), radial-gradient(circle at 71% 9%, #fff 0 1.3px, transparent 2.3px),
+  radial-gradient(circle at 38% 44%, rgb(255 255 255 / 0.7) 0 1px, transparent 2px), radial-gradient(circle at 88% 57%, #fff 0 1.8px, transparent 3px),
+  radial-gradient(circle at 55% 78%, rgb(255 255 255 / 0.6) 0 1.2px, transparent 2.2px), radial-gradient(circle at 22% 88%, rgb(255 255 255 / 0.8) 0 1.4px, transparent 2.4px);
+  background-size: 148px 132px, 191px 167px, 113px 121px, 223px 203px, 167px 149px, 251px 229px;
+  mask-image: linear-gradient(#000 40%, transparent 92%); }
 .ruled { line-height: 32px; background: repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px) local; }
 
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } }

@@ -24,7 +24,6 @@ import type { Room3D } from './scene';
 let greeted = false;
 
 const PLACE: Record<SpotId, PictureName> = { planter: 'habits', board: 'goals', desk: 'notes', shelf: 'library', armchair: 'candle', mirror: 'mirror', jar: 'money', letter: 'letter' };
-const SKY = { day: 'from-soft/70 to-paper', dusk: 'from-[#e9b9a4] to-paper', night: 'from-[#2a3052] to-[#6d6484]' };
 
 /**
  * The room is a second menu. Every thing in it also has a real button, so it works with a keyboard, with a screen reader,
@@ -110,25 +109,26 @@ export function RoomCard({ date }: { date: ISODate }) {
   const spot = spots.find((s) => s.id === at);
   return (
     <section aria-label="My room" onKeyDown={(e) => e.key === 'Escape' && at && go(null)} className="no-print mb-5 overflow-hidden rounded-card bg-paper shadow-card lg:mb-6 lg:grid lg:grid-cols-[minmax(0,1fr)_340px]">
-      <div className={`relative h-[min(92vw,400px)] bg-linear-to-b ${SKY[state.hour]} lg:h-[520px] [container-type:size]`}>
+      <div className={`relative h-[min(92vw,400px)] sky lg:h-[520px] [container-type:size]`}>
+        <span aria-hidden="true" className="stars absolute inset-0" />
         <canvas ref={canvas} aria-hidden="true" data-hour={state.hour} data-weather={state.weather} className={`absolute inset-0 h-full w-full touch-pan-y ${live ? '' : 'invisible'}`} />
         {/* The marks sit on the still picture first, and on the canvas once it runs */}
         <div className={live ? 'pointer-events-none absolute inset-0' : 'absolute inset-0 m-auto aspect-[900/866] w-[min(100cqw,103.9cqh)]'}>
         {!live && <img src={state.hour === 'night' ? roomOf(style).night : roomOf(style).still} alt="" width="900" height="866" className="h-full w-full" />}
         {!at && spots.map((s) => marks[s.id] && (
           <button key={s.id} ref={(el) => { buttons.current[s.id] = el; }} type="button" aria-label={`${s.thing}: ${s.name}`} title={s.name} onClick={() => go(s.id)} className="group pointer-events-auto absolute grid h-11 w-11 -translate-1/2 place-items-center rounded-full" style={{ left: `${marks[s.id]![0]}%`, top: `${marks[s.id]![1]}%` }}>
-            <span className="block h-3.5 w-3.5 rounded-full border-[3px] border-paper bg-accent shadow-card transition-transform duration-150 group-hover:scale-130" />
+            <span className="block h-3.5 w-3.5 rounded-full border-[3px] border-solid border-[#fff8f5] bg-accent shadow-card transition-transform duration-150 group-hover:scale-130" />
           </button>
         ))}
         </div>
-        {flat && state.dreams.length > 0 && <div aria-hidden="true" className="absolute right-2.5 bottom-2.5 flex gap-1 rounded-full bg-paper px-3 py-1.5 shadow-card">{state.dreams.slice(-5).map((d, i) => <Picture key={i} name={dreamOf(d).picture} size={30} />)}</div>}
-        {!at && coins !== null && <Button variant="outline" className="absolute! top-2.5 right-2.5 pr-4! pl-3! shadow-card" onClick={() => setShop(true)}><Coin size={26} /><b key={coins} className="anim-tick font-semibold">{coins}</b><span className="sr-only"> {coins === 1 ? 'coin' : 'coins'}.</span>Shop</Button>}
-        {at && <Button ref={back} variant="quiet" className="absolute! top-2.5 left-2.5 bg-paper! px-4! shadow-card" onClick={() => go(null)}><Icon name="left" size={18} />Back to the room</Button>}
+        {flat && state.dreams.length > 0 && <div aria-hidden="true" className="absolute right-2.5 bottom-2.5 flex gap-1 rounded-full bg-sheet px-3 py-1.5 shadow-card">{state.dreams.slice(-5).map((d, i) => <Picture key={i} name={dreamOf(d).picture} size={30} />)}</div>}
+        {!at && coins !== null && <Button variant="outline" className="absolute! top-2.5 right-2.5 bg-sheet! pr-4! pl-3! shadow-card" onClick={() => setShop(true)}><Coin size={26} /><b key={coins} className="anim-tick font-semibold">{coins}</b><span className="sr-only"> {coins === 1 ? 'coin' : 'coins'}.</span>Shop</Button>}
+        {at && <Button ref={back} variant="quiet" className="absolute! top-2.5 left-2.5 bg-sheet! px-4! shadow-card" onClick={() => go(null)}><Icon name="left" size={18} />Back to the room</Button>}
       </div>
       <div className="p-4 lg:max-h-[520px] lg:overflow-y-auto lg:border-l lg:border-line lg:p-5" aria-live="polite">
         {spot ? <RoomPanel spot={spot} date={date} onFace={onFace} /> : (
           <>
-            <h2 className="font-display text-[21px]">My flower room</h2>
+            <h2 className="font-display text-[21px]">My flower <i className="text-accent italic">room</i></h2>
             <p className="text-muted">Tap a dot to come closer.{!flat && ' Drag sideways to look around.'}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button variant="outline" className="px-4!" onClick={() => setChoosing(true)}><Picture name="bed" size={24} />Style: {roomOf(style).label}</Button>

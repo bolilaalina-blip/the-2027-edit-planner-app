@@ -5,7 +5,7 @@ type Raw = Record<string, unknown>;
 
 /** MIGRATIONS[n] turns version n into version n + 1. Never edit an entry after release; add the next one. */
 export const MIGRATIONS: Record<number, (d: Raw) => Raw> = {
-  // New planners open in Cranberry & Plum. Readers who were here before keep the Rose they started with.
+  // New planners open in Burgundy. Readers who were here before keep the Rose they started with.
   1: (d) => ({ ...d, settings: { theme: 'rose', ...(d.settings as Raw | undefined) } }),
 };
 

@@ -20,7 +20,7 @@ function Words<T extends string>({ label, list, names, value, onPick }: { label:
   return (
     <Group label={label}>
       <div className="flex flex-wrap gap-2">
-        {list.map((id) => <label key={id} className={`relative flex min-h-11 items-center rounded-full border border-control px-3.5 text-[15px] has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent ${RING}`}><input type="radio" name={name} checked={value === id} onChange={() => onPick(id)} className={HIT} />{names[id]}</label>)}
+        {list.map((id) => <label key={id} className={`relative flex min-h-11 items-center rounded-full border border-control px-3.5 text-[15px] has-checked:border-cta has-checked:bg-cta has-checked:text-on-cta ${RING}`}><input type="radio" name={name} checked={value === id} onChange={() => onPick(id)} className={HIT} />{names[id]}</label>)}
       </div>
     </Group>
   );

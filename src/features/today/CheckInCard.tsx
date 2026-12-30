@@ -25,7 +25,7 @@ function Scale({ label, names, value, onPick, draw }: { label: string; names: st
       <p className="flex justify-between text-[15px]"><span className="font-medium">{label}</span><span className="text-muted">{value ? names[value - 1] : 'Tap one'}</span></p>
       <div className="mt-1 flex justify-between">
         {names.map((n, i) => (
-          <button key={n} type="button" aria-label={n} aria-pressed={value === i + 1} onClick={() => onPick(value === i + 1 ? undefined : ((i + 1) as Level))} className="grid h-12 w-12 place-items-center rounded-full bg-bg text-muted transition-colors duration-150 aria-pressed:bg-accent aria-pressed:text-on-accent">
+          <button key={n} type="button" aria-label={n} aria-pressed={value === i + 1} onClick={() => onPick(value === i + 1 ? undefined : ((i + 1) as Level))} className="grid h-12 w-12 place-items-center rounded-full bg-bg text-muted transition-colors duration-150 aria-pressed:bg-cta aria-pressed:text-on-cta">
             <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{draw(i)}</svg>
           </button>
         ))}

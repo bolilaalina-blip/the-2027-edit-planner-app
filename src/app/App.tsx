@@ -24,7 +24,7 @@ export function App() {
   const status = useStore((s) => s.status);
   if (status === 'failed') {
     return (
-      <div className="dotted grid min-h-dvh place-content-center gap-3 p-6">
+      <div className="page grid min-h-dvh place-content-center gap-3 p-6">
         <h1 className="font-display text-3xl">Your planner could not be opened</h1>
         <p className="max-w-[46ch]">Your entries were not changed. Close other tabs with the planner and reload this page.</p>
       </div>

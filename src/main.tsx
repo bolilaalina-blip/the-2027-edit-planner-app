@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/libre-bodoni/wght.css';
+import '@fontsource-variable/libre-bodoni/wght-italic.css';
 import '@fontsource-variable/outfit/wght.css';
 import '@fontsource/pinyon-script/latin-400.css';
 import '@fontsource/mali/latin-700.css';

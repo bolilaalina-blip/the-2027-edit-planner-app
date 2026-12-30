@@ -46,7 +46,7 @@ export default function Letters() {
         <Card title="Dear me,">
           <Lines hideLabel label="Your letter" rows={8} maxLength={20000} value={text} placeholder="What do you hope is true by the time you read this?" onChange={(e) => write(e.target.value)} />
           <div className="mt-4"><Field label="Open it on" type="date" min={first} max={LAST} value={date} onChange={(e) => setDate(e.target.value)} hint={date && !good ? 'Pick a day after today.' : 'It stays sealed until then.'} /></div>
-          <div className="mt-2.5 flex flex-wrap gap-2">{quick.map(([label, d]) => <button key={label} type="button" aria-pressed={date === d} onClick={() => setDate(d)} className="min-h-11 rounded-full border border-control px-3.5 text-[15px] hover:bg-soft aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent">{label}</button>)}</div>
+          <div className="mt-2.5 flex flex-wrap gap-2">{quick.map(([label, d]) => <button key={label} type="button" aria-pressed={date === d} onClick={() => setDate(d)} className="min-h-11 rounded-full border border-control px-3.5 text-[15px] hover:bg-soft aria-pressed:border-cta aria-pressed:bg-cta aria-pressed:text-on-cta">{label}</button>)}</div>
           <Button className="mt-4 w-full" disabled={!text.trim() || !good} onClick={seal}>Seal the letter</Button>
         </Card>
         <div className="grid gap-5 lg:gap-6">

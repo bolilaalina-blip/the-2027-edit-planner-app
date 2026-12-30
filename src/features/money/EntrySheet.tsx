@@ -58,7 +58,7 @@ export function EntrySheet({ entry, date: start, today, onClose }: { entry?: Ent
           {picking && <div className="mt-2"><Field label="Date" type="date" min={FIRST_DAY} max={LAST_DAY} value={date} required onChange={(e) => setDate(e.target.value)} hint={isRealDate(date) ? undefined : 'Pick a day in 2027.'} /></div>}
         </div>
         <Field label="Note (optional)" value={note} maxLength={80} onChange={(e) => setNote(e.target.value)} />
-        <div className="sticky bottom-0 flex justify-between gap-2.5 bg-paper py-2">
+        <div className="sticky bottom-0 flex justify-between gap-2.5 bg-sheet py-2">
           {entry ? <Button variant="danger" onClick={remove}>Delete</Button> : <span />}
           <Button type="submit" disabled={!cents || !category || !isRealDate(date)}>Save</Button>
         </div>

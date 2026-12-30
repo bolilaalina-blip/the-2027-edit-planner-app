@@ -17,10 +17,10 @@ export function CardPaper({ pattern, color, snug, children }: { pattern: CardPat
   const edge = w < 420 ? (snug ? 15 : 20) : 24;
   const art = useMemo(() => (w && h ? frame(w, h, edge, pattern, color) : ''), [w, h, edge, pattern, color]);
   const { ink, pale } = TONES[color];
-  const paper = { '--paper': PAPER, '--bg': PAPER, '--ink': DARK, '--text-muted': FAINT, '--accent': ink, '--on-accent': '#ffffff', '--soft': pale, '--line': '#e3d6cf', '--control': '#94807a', padding: edge + (snug ? (w < 420 ? 8 : 14) : 13) } as CSSProperties;
+  const paper = { '--paper': PAPER, '--bg': PAPER, '--card': PAPER, '--well': '#f4ebe5', '--cta': ink, '--on-cta': '#ffffff', '--edge': '0 0 transparent', '--ink': DARK, '--text-muted': FAINT, '--accent': ink, '--on-accent': '#ffffff', '--soft': pale, '--line': '#e3d6cf', '--control': '#94807a', padding: edge + (snug ? (w < 420 ? 8 : 14) : 13) } as CSSProperties;
   return (
     <div style={{ '--page': 'var(--bg)' } as CSSProperties}>
-      <div ref={box} style={paper} className="relative overflow-hidden rounded-[6px] bg-paper text-ink shadow-card">
+      <div ref={box} style={paper} className="relative overflow-hidden rounded-[6px] scheme-light bg-paper text-ink shadow-card">
         <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" className="absolute inset-0" dangerouslySetInnerHTML={{ __html: art }} />
         <div className="relative">{children}</div>
       </div>

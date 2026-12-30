@@ -61,7 +61,7 @@ function Preview({ x }: { x: Decor }): ReactNode {
     case 'flower': return <div className={small}><Bloom flower={x.plant} variety={x.plant === 'orchid' ? undefined : x.id} stage={5} still label="" /></div>;
     case 'pot': return <svg viewBox="36 122 88 72" className="h-24" data-pot={x.id}><Pot kind={x.id as PotKind} /></svg>;
     case 'frame': return <FrameArt id={x.id} />;
-    case 'theme': return <div data-look={x.id} className="dotted grid h-24 w-full max-w-[140px] place-items-center rounded-control [&_svg]:h-20 [&_svg]:w-auto"><Bloom stage={5} still label="" /></div>;
+    case 'theme': return <div data-look={x.id} className="page grid h-24 w-full max-w-[140px] place-items-center rounded-control [&_svg]:h-20 [&_svg]:w-auto"><Bloom stage={5} still label="" /></div>;
     case 'ink': return x.id === 'margin' ? <span className="-rotate-4 font-script text-[36px] leading-none text-accent">no rush</span>
       : x.id === 'swash' ? <span className="relative font-display text-[28px]">Today<svg viewBox="0 0 200 14" preserveAspectRatio="none" fill="none" stroke="var(--accent)" strokeWidth="2.4" strokeLinecap="round" className="absolute -bottom-2 left-0 h-2.5 w-full"><path d="M3 8C40 2 86 3 122 6S182 9 197 4M30 12C70 7 120 9 158 11" vectorEffect="non-scaling-stroke" /></svg></span>
       : <svg viewBox="0 0 44 40" fill="none" stroke="var(--accent)" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" className="h-16"><path d="M12 12l3 6 6 1-5 4 1 6-5-3-6 3 1-6-4-5 6-1zM32 6q1 5 5 5-4 1-5 5-1-4-5-5 4 0 5-5M31 26c-5-5 2-7 3-3 2-4 8-1 3 4l-3 3z" /></svg>;

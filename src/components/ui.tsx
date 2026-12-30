@@ -1,8 +1,9 @@
 import { useId, useState, type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { Icon, type IconName } from './Icon';
+import { Slant } from './Slant';
 
 const VARIANTS = {
-  primary: 'bg-accent text-on-accent hover:brightness-110',
+  primary: 'bg-cta text-on-cta hover:brightness-95',
   outline: 'bg-paper border border-control hover:bg-soft',
   quiet: 'text-accent hover:bg-soft hover:text-ink',
   danger: 'bg-paper border border-control text-(--urgent) hover:bg-soft',
@@ -15,7 +16,7 @@ export function Button({ variant = 'primary', className = '', ...p }: ComponentP
 export function Card({ title, aside, children, className = '' }: { title?: string; aside?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section className={`rounded-card bg-paper p-4 shadow-card md:p-5 ${className}`}>
-      {title && <div className="mb-1.5 flex min-h-8 items-center justify-between gap-3"><h2 className="font-display text-[21px]">{title}</h2>{aside}</div>}
+      {title && <div className="mb-1.5 flex min-h-8 items-center justify-between gap-3"><h2 className="font-display text-[21px]"><Slant>{title}</Slant></h2>{aside}</div>}
       {children}
     </section>
   );
@@ -58,11 +59,11 @@ export function Toggle({ label, checked, onChange }: { label: string; checked: b
 export function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
   const name = useId();
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="mb-1 text-[15px] font-medium">{label}</legend>
       <div className="flex gap-1 rounded-full bg-paper p-1 shadow-card">
         {options.map((o) => (
-          <label key={o.id} className={`relative flex min-h-11 flex-1 items-center justify-center text-center rounded-full ${options.length > 4 ? 'px-1 text-[14px] sm:px-2 sm:text-[15px]' : 'px-2 text-[15px]'} transition-colors duration-150 has-checked:bg-accent has-checked:font-medium has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent`}>
+          <label key={o.id} className={`relative flex min-h-11 flex-1 items-center justify-center text-center rounded-full ${options.length > 4 ? 'px-1 text-[14px] sm:px-2 sm:text-[15px]' : 'px-2 text-[15px]'} transition-colors duration-150 has-checked:bg-cta has-checked:font-medium has-checked:text-on-cta has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent`}>
             <input type="radio" name={name} checked={value === o.id} onChange={() => onChange(o.id)} className="absolute inset-0 cursor-pointer appearance-none outline-none" />
             {o.label}
           </label>

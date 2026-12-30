@@ -7,7 +7,7 @@ const COLOURS = [
 ] as const;
 const set = (tint?: string) => update((d) => { if (tint) d.settings.tint = tint; else delete d.settings.tint; });
 const cell = 'relative flex flex-col items-center gap-1 rounded-control py-1.5 text-center text-[13px] leading-tight has-checked:bg-paper has-checked:font-semibold has-checked:shadow-card has-focus-visible:outline-2 has-focus-visible:outline-accent';
-const dot = 'block h-9 w-9 rounded-full border-2 border-paper outline outline-control';
+const dot = 'block h-9 w-9 rounded-full border-2 border-solid border-ground outline outline-control';
 const hit = 'absolute inset-0 h-full w-full cursor-pointer appearance-none outline-none';
 
 /** One colour for buttons and marks. The paper stays that of the theme. */

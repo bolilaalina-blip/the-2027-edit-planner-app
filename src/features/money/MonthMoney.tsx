@@ -36,7 +36,7 @@ export function MonthMoney({ month, today }: { month: string; today: ISODate }) 
   const totals = [['Came in', t.income], ['Went out', t.spent], ['Saved', t.saved]] as const;
   return (
     <>
-      <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <nav aria-label="Change month" className="flex items-center gap-2">
           {m > 1 ? <Link to={`/money/${mm(m - 1)}`} aria-label={MONTHS[m - 2]} className={arrow}><Icon name="left" size={20} /></Link> : <span className="w-11" />}
           <h2 aria-live="polite" className="min-w-28 text-center font-display text-[24px]">{MONTHS[m - 1]}</h2>

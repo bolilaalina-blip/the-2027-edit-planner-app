@@ -1,5 +1,19 @@
 # QA checklist
 
+## Edition 1.1, step 13: burgundy glass, and every look anew
+
+Checked on 30 December 2026 in Chromium. `npm test`: 176 of 176. `npm run e2e`: 95 of 95.
+
+| Check | Result |
+|---|---|
+| The first look | Burgundy: a deep page with soft lights, half-transparent cards, white pills, one word of a title in italics |
+| The other looks | Twelve more in coloured glass, White on white paper. All ids are the old ones, so older planners and backups open in their own look |
+| Contrast | Calculated for all 14 looks on every ground a word can stand on, cards inside cards included, and with 133 picked colours each (`src/styles/themes.test.ts`): text at least 4.5:1, outlines at least 3:1 |
+| Money chart | New colours for dark glass, checked for colour blindness |
+| Paper | Every glass look prints with dark ink on white |
+| Pages at 320 px | No sideways scroll on Month, Money, Goals and Library, which had a few pixels of it before |
+| Edition 1.0 with a full demo year, then this build at the same address | Entries identical, an old backup restores |
+
 ## Edition 1.1, step 12: goals bingo and punch cards
 
 Checked on 30 December 2026 in Chromium. `npm test`: 148 of 148. `npm run e2e`: 95 of 95.

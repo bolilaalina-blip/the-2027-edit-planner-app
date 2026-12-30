@@ -27,7 +27,7 @@ export function FlowerCard({ date }: { date: ISODate }) {
     <Card className="grid grid-cols-[minmax(0,4fr)_minmax(0,7fr)] items-center gap-3 md:gap-5">
       <div className="mx-auto w-full max-w-[170px] [&_svg]:h-auto [&_svg]:w-full"><MonthBloom month={monthKey(date)} stage={stage} resting={resting} /></div>
       <div aria-live="polite">
-        <h2 className="font-display text-[21px] leading-tight md:text-2xl">Your {MONTHS[m - 1]} {flower.name.toLowerCase()}</h2>
+        <h2 className="font-display text-[21px] leading-tight md:text-2xl">Your {MONTHS[m - 1]} <i className="text-accent italic">{flower.name.toLowerCase()}</i></h2>
         <p className="mt-1 mb-3 text-[15px] text-muted">{line}</p>
         <GrowthBar stage={stage} />
         {on && today >= FIRST_DAY && date <= today && <CareTrio date={date} />}

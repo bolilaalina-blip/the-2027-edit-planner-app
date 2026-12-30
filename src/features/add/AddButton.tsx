@@ -26,7 +26,7 @@ export function AddButton({ hidden }: { hidden: boolean }) {
   if (hidden || /^\/library\/notes\/./.test(pathname)) return null;
   return (
     <>
-      <button type="button" aria-label="Add something" aria-haspopup="dialog" onClick={() => setWhat('task')} className="no-print fixed right-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-20 grid h-14 w-14 place-items-center rounded-full bg-accent text-on-accent shadow-float outline-2 outline-bg hover:brightness-110 focus-visible:outline-ink lg:right-8 lg:bottom-8"><Icon name="plus" size={28} /></button>
+      <button type="button" aria-label="Add something" aria-haspopup="dialog" onClick={() => setWhat('task')} className="no-print fixed right-4 bottom-[calc(6.25rem+env(safe-area-inset-bottom))] z-20 grid h-14 w-14 place-items-center rounded-full bg-cta text-on-cta shadow-float outline-2 outline-ground hover:brightness-95 focus-visible:outline-ink lg:right-8 lg:bottom-8"><Icon name="plus" size={28} /></button>
       {what === 'task' && <AddSheet today={today} seen={seen} onPick={setWhat} onClose={close} />}
       {what === 'date' && <EventSheet date={seen} onClose={close} />}
       {what === 'money' && <Suspense fallback={null}><EntrySheet date={seen} today={device} onClose={close} /></Suspense>}

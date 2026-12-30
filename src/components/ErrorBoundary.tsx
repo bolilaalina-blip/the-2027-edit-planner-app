@@ -11,7 +11,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { broken: 
   render() {
     if (!this.state.broken) return this.props.children;
     return (
-      <div className="dotted grid min-h-dvh place-content-center justify-items-start gap-4 p-6">
+      <div className="page grid min-h-dvh place-content-center justify-items-start gap-4 p-6">
         <h1 className="font-display text-3xl">This page did not open</h1>
         <p className="max-w-[46ch]">Your entries are still on this device. Reload to try again. You can also save a backup first.</p>
         <div className="flex flex-wrap gap-2.5">

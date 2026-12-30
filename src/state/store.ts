@@ -59,7 +59,7 @@ function applyLook({ theme, tint }: AppData['settings']) {
   const css = getComputedStyle(root);
   const read = (name: string) => css.getPropertyValue(name).trim();
   const bg = read('--bg');
-  const own = tint ? tintCss(tint, { bg, paper: read('--paper'), ink: read('--ink') }) : '';
+  const own = tint ? tintCss(tint, { bg: read('--peak'), paper: read('--paper'), ink: read('--ink') }) : '';
   root.style.cssText = own;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
   try {

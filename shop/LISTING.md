@@ -46,7 +46,7 @@ Small steps feed the flower of the month. It never wilts. If you take a break, i
 
 MAKE IT YOURS
 
-- Eleven themes from the start, including a dark one, three more to earn, or a colour of your own
+- Eleven themes from the start, ten of coloured glass and one on white paper, three more to earn, or a colour of your own
 - Monday or Sunday start, 12 or 24 hour time, your currency sign
 - Hide the sections you do not need
 - Print any month or week on one sheet, A4 or US Letter
@@ -119,8 +119,8 @@ Upload from `shop/out/listing` in this order.
 | 08-goals | Wheel of life and yearly goals on two phones |
 | 09-bingo-and-cards | A bingo card of goals with photos and punch cards for habits on two phones |
 | 10-library | Bookshelf with coloured spines on a computer and a phone |
-| 11-looks | Four colour themes: Rose, Sage, Lavender and Midnight |
-| 12-midnight | Dark theme of the planner on a computer and a phone |
+| 11-looks | Four colour themes: Burgundy, Moss & Blush, Lavender and White |
+| 12-white | White theme of the planner on a computer and a phone |
 | 13-print | Printed month and week pages of the planner |
 | 14-how-it-works | How it works: download the PDF, open the link, start writing |
 

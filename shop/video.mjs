@@ -35,7 +35,7 @@ const room = listing(flowers)[0][1].match(/<div class="room">[\s\S]*?<div class=
 const flower = (m, x, y, w) => `<div class="flower" style="left:${x}px;top:${y}px;width:${w}px">${flowers[m - 1]}</div>`;
 
 const [W, H, SCALE, X, Y] = [1200, 750, 1.09, 96, 356]; // the screen inside the laptop
-await page.route('**/scene.html', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><html data-look="rose">${style}<link rel="stylesheet" href="${url}assets/${css}"><style>
+await page.route('**/scene.html', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><html data-look="cranberry">${style}<link rel="stylesheet" href="${url}assets/${css}"><style>
   body { height: 1500px; } .lid { box-sizing: content-box; }
   #caption { left: 60px; top: 92px; width: 1380px; text-align: center; color: #fff6f1; font: 400 104px/1.05 'Libre Bodoni Variable', serif; letter-spacing: -0.01em; white-space: nowrap; }
   iframe { display: block; width: ${W}px; height: ${H}px; border: 0; transform: scale(${SCALE}); transform-origin: 0 0; background: #fbf1ef; }

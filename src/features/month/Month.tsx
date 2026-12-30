@@ -80,7 +80,7 @@ export default function Month() {
         {settings.bloom && <div className="w-28 shrink-0 md:w-36 [&_svg]:h-auto [&_svg]:w-full text-center"><MonthBloom key={key} month={key} stage={stageOf(garden, key)} />{stageOf(garden, key) === 5 && <button type="button" onClick={() => showPostcard(key)} className="min-h-11 rounded-full px-2 text-[15px] font-semibold text-accent hover:bg-soft hover:text-ink">Postcard</button>}</div>}
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-6">
         <div>
           <div className="touch-pan-y" onTouchStart={(e) => { touch.current = { x: e.touches[0]!.clientX, y: e.touches[0]!.clientY }; }} onTouchEnd={swiped}>
             <Card className="px-1! md:px-4!">
@@ -119,7 +119,7 @@ export default function Month() {
               </table>
             </Card>
           </div>
-          <nav aria-label="Change month" className="mt-4 flex items-center justify-between gap-2">
+          <nav aria-label="Change month" className="flex-wrap mt-4 flex items-center justify-between gap-2">
             {m > 1 ? <Link to={`/month/${mm(m - 1)}`} className="group flex items-center gap-3"><span className={arrow}><Icon name="left" size={20} /></span>{MONTHS[m - 2]}</Link> : <span />}
             <Button variant="quiet" className="px-4 text-[15px]" onClick={() => print()}><Icon name="print" size={18} />Print</Button>
             {m < 12 && <Link to={`/month/${mm(m + 1)}`} className="group flex items-center gap-3">{MONTHS[m]}<span className={arrow}><Icon name="right" size={20} /></span></Link>}

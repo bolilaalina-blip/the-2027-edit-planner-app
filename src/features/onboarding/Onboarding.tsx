@@ -33,11 +33,11 @@ export function Onboarding({ hidden }: { hidden: boolean }) {
   const who = name.trim();
   const whose = who ? `${who}’s` : 'My';
   return (
-    <div inert={hidden} role="region" aria-label="Set up" className="fixed inset-0 z-30 bg-bg">
+    <div inert={hidden} role="region" aria-label="Set up" className="page fixed inset-0 z-30">
       <div className="flex h-full flex-col landscape:flex-row">
         <Stage view={step < 2 ? 'room' : face ? 'face' : 'me'} title={[`${whose} year`, `${whose} room`, who || 'My mirror'][step]!} />
         <Button variant="quiet" onClick={finish} className="absolute! top-[calc(0.6rem+env(safe-area-inset-top))] right-2 text-[#fff6ef]! outline-[#fff6ef]! hover:bg-[#fff6ef]/12! landscape:right-auto landscape:left-2">Skip</Button>
-        <div className="relative flex min-h-0 flex-1 flex-col bg-bg portrait:-mt-6 portrait:rounded-t-[28px] landscape:w-[min(50vw,500px)] landscape:flex-none">
+        <div className="relative flex min-h-0 flex-1 flex-col page portrait:-mt-6 portrait:rounded-t-[28px] landscape:w-[min(50vw,500px)] landscape:flex-none">
           <ol className="mx-auto flex w-full max-w-[620px] gap-2 px-5 pt-3 landscape:px-8 landscape:pt-[min(5vh,2.5rem)]">
             {STEPS.map((s, i) => (
               <li key={s} className="flex-1"><button type="button" aria-current={i === step ? 'step' : undefined} onClick={() => go(i)} className="flex min-h-11 w-full flex-col justify-end gap-1.5 text-left text-[15px] text-muted aria-[current=step]:font-medium aria-[current=step]:text-ink"><span>{s}</span><span className={`h-1 rounded-full ${i <= step ? 'bg-accent' : 'bg-line'}`} /></button></li>

@@ -50,7 +50,7 @@ function SetSheet({ set, tasks, onClose }: { set: HomeSet; tasks: HomeTask[]; on
           </fieldset>
         );
       })}
-      <div className="sticky bottom-0 -mx-5 mt-4 bg-paper px-5 py-2"><Button className="w-full" disabled={!chosen.length} onClick={add}>{fresh.length ? `Add ${chosen.length} ${chosen.length === 1 ? 'task' : 'tasks'}` : 'All of it is on your list'}</Button></div>
+      <div className="sticky bottom-0 -mx-5 mt-4 bg-sheet px-5 py-2"><Button className="w-full" disabled={!chosen.length} onClick={add}>{fresh.length ? `Add ${chosen.length} ${chosen.length === 1 ? 'task' : 'tasks'}` : 'All of it is on your list'}</Button></div>
     </Sheet>
   );
 }

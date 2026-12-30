@@ -50,7 +50,7 @@ async function screens(size, theme, pages = Object.keys(PAGES)) {
     await page.screenshot({ path: new URL(`screens/${theme}-${size}-${name}.png`, out).pathname });
   }
   // Two sheets that open with a tap, for the buyers' PDF
-  if (size === 'phone' && theme === 'rose') for (const [name, path, button] of [['add', 'today', 'Add something'], ['shop', 'today', /Shop$/]]) {
+  if (size === 'phone' && theme === 'cranberry') for (const [name, path, button] of [['add', 'today', 'Add something'], ['shop', 'today', /Shop$/]]) {
     await page.evaluate((p) => { location.hash = `#/${p}`; }, path);
     await page.waitForTimeout(700);
     await page.getByRole('button', { name: button }).click();
@@ -59,12 +59,12 @@ async function screens(size, theme, pages = Object.keys(PAGES)) {
     await page.keyboard.press('Escape');
   }
   // One card on its own for the first picture of the listing
-  if (size === 'desktop' && theme === 'rose') {
+  if (size === 'desktop' && theme === 'cranberry') {
     await page.evaluate(() => { location.hash = '#/today'; });
     await page.waitForTimeout(700);
     const card = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Today’s quests' }) }).last();
     await card.evaluate((e) => e.scrollIntoView({ block: 'center' }));
-    await card.screenshot({ path: new URL('screens/rose-desktop-quests.png', out).pathname });
+    await card.screenshot({ path: new URL('screens/cranberry-desktop-quests.png', out).pathname });
   }
   await page.context().close();
 }
@@ -73,14 +73,14 @@ async function cover() {
   const page = await (await browser.newContext({ viewport: { width, height }, deviceScaleFactor, reducedMotion: 'reduce' })).newPage();
   await page.goto(url);
   await page.waitForTimeout(800);
-  await page.screenshot({ path: new URL('screens/rose-phone-cover.png', out).pathname });
+  await page.screenshot({ path: new URL('screens/cranberry-phone-cover.png', out).pathname });
   await page.context().close();
 }
 const only = process.argv[2]; // `npm run shots -- 01` redraws one finished picture
 if (!only) {
-await Promise.all([screens('phone', 'rose'), screens('phone', 'midnight'), screens('tablet', 'rose')]);
-await Promise.all([screens('desktop', 'rose'), screens('desktop', 'midnight'), screens('tablet', 'midnight', ['today', 'greenhouse', 'week'])]);
-await Promise.all([screens('phone', 'sage', ['today', 'month']), screens('phone', 'lavender', ['today', 'month']), cover()]);
+await Promise.all([screens('phone', 'cranberry'), screens('phone', 'cream'), screens('tablet', 'cranberry')]);
+await Promise.all([screens('desktop', 'cranberry'), screens('desktop', 'cream'), screens('tablet', 'cream', ['today', 'greenhouse', 'week'])]);
+await Promise.all([screens('phone', 'moss', ['today', 'month']), screens('phone', 'lavender', ['today', 'month']), cover()]);
 }
 
 /** Paper pages as pictures, and the flowers as drawings. */
@@ -115,7 +115,7 @@ for (const [name, body] of listing(flowers).filter(([n]) => !only || n.startsWit
   const high = name === '01-cover' ? 1500 : 1125; // the first picture is square
   await page.setViewportSize({ width: 1500, height: high });
   await page.goto(url);
-  await page.setContent(`<!doctype html><html data-look="${name.includes('midnight') ? 'midnight' : 'rose'}">${style}<style>body { height: ${high}px }</style><link rel="stylesheet" href="${url}assets/${css}">${body}</html>`, { waitUntil: 'networkidle' });
+  await page.setContent(`<!doctype html><html data-look="${name.includes('white') ? 'cream' : 'cranberry'}">${style}<style>body { height: ${high}px }</style><link rel="stylesheet" href="${url}assets/${css}">${body}</html>`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   const spills = await page.evaluate((h) => [...document.querySelectorAll('h1,h2,p,li')].filter((e) => { const b = e.getBoundingClientRect(); return b.left < 40 || b.right > 1460 || b.top < 30 || b.bottom > h - 25; }).map((e) => e.textContent.slice(0, 40)), high);
   const empty = await page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).length);

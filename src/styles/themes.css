@@ -1,160 +1,116 @@
 /* The only place colours are defined. Themes change these variables and nothing else. */
-/* The side bar, the cover and the chosen item in the menu. A look that says nothing takes them from its own accent. */
+
+/*
+ * Every look but one is glass: a deep page with two or three soft lights in it, and half-transparent cards on top.
+ * --bg and --paper are always solid: drawings, menus that open over the page and pictures made from it use them.
+ * --peak is the hardest ground a word can ever stand on (the lightest on glass), so what is readable there is readable everywhere (see themes.test.ts).
+ */
 :root,
-[data-look] { --side: var(--accent); --on-side: var(--on-accent); --room: var(--side); --on-room: var(--on-side); --pill: var(--soft); --on-pill: var(--ink); --note: var(--soft); }
-/* The six looks of The Content Room: one strong colour for the side and the buttons, soft tints, near-white paper. */
+[data-look] {
+  color-scheme: dark;
+  --page: radial-gradient(130% 75% at 92% 8%, var(--g1), transparent 72%), radial-gradient(105% 62% at -8% 54%, var(--g2), transparent 70%), radial-gradient(110% 50% at 78% 106%, var(--g3), transparent 72%), linear-gradient(165deg, var(--bg), var(--deep));
+  --card: rgb(255 255 255 / 0.075); --well: rgb(0 0 0 / 0.17); --line: rgb(255 255 255 / 0.14);
+  --edge: inset 0 1px 0 rgb(255 255 255 / 0.1); --shadow: rgb(0 0 0 / 0.45);
+  --side: rgb(255 255 255 / 0.065); --on-side: var(--ink); --bar: color-mix(in srgb, var(--paper) 90%, transparent);
+  --cta: #fff6f3; --on-cta: var(--on-accent); --pill: var(--cta); --on-pill: var(--on-cta); --note: var(--soft);
+  --room: var(--deep); --on-room: var(--ink);
+  --sky: radial-gradient(64% 46% at 50% 52%, color-mix(in srgb, var(--accent) 34%, transparent), transparent), linear-gradient(var(--g1), transparent);
+  --stars: 0.85;
+  --leaf: #93b484; --leaf-2: #769a68; --stem: #a3c394; --soil: #33211c;
+  /* Habit colours: at least 4.5:1 against --peak and against the tick inside. */
+  --h-rose: #fcb2c8; --h-coral: #feb6a4; --h-amber: #f5cf7d; --h-green: #afe0af; --h-teal: #a0ddec; --h-plum: #d2c0f5;
+  --soon: #fad18a; --urgent: #ffbab1;
+  /* Money chart, in this order: checked for colour blindness and contrast on the paper colours. */
+  --m-fixed: #22a9cf; --m-variable: #c9607d; --m-subs: #cc8a2e; --m-debt: #8c7ad4; --m-save: #2f9a50;
+}
+/* Burgundy, the look a new planner opens in. */
 :root,
 [data-look='cranberry'] {
-  color-scheme: light;
-  --bg: #fff8f7; --dot: transparent; --paper: #fffcfb; --ink: #4a1a33;
-  --text-muted: #694055; --line: #e7dfe1; --control: #987b89;
-  --accent: #8c1d3b; --soft: #f4dada; --on-accent: #fffcfb; --shadow: rgb(74 26 51 / 0.12);
-  --side: var(--accent); --on-side: #fffcfb; --room: #4a1a33; --on-room: #fffcfb; --note: #f1c6c6;
-  --leaf: #7f9668; --leaf-2: #687f54; --stem: #566d47;
-  --petal: #e8a5ae; --petal-2: #d07e8c; --petal-line: #8c1d3b; --heart: #f0cb78;
-  --pot: #a94a60; --pot-2: #8f384d; --pot-rim: #bd6277; --soil: #44222c;
-  --soon: #8a5708; --urgent: #b5321f;
+  --bg: #380e18; --deep: #290911; --g1: #681c30; --g2: #581e36; --g3: #531123; --paper: #5a202d; --peak: #793b47;
+  --ink: #fbf0f2; --text-muted: #e5cbce; --control: #c49ea3; --accent: #febdc6; --soft: #803747; --on-accent: #350513;
+  --petal: #f0b3bd; --petal-2: #dc8b9b; --petal-line: #fbd9df; --heart: #f3cf7e; --pot: #b8566c; --pot-2: #9c4257; --pot-rim: #cc7387;
 }
+/* Forest, with a blush light. */
 [data-look='moss'] {
-  color-scheme: light;
-  --bg: #fffdf8; --dot: transparent; --paper: #fffefb; --ink: #26341d;
-  --text-muted: #4b5642; --line: #e3e3dc; --control: #838a7a;
-  --accent: #567047; --soft: #f7dfe4; --on-accent: #fffdf8; --shadow: rgb(38 52 29 / 0.13);
-  --side: var(--accent); --on-side: #fffdf8; --room: #26341d; --on-room: #fffdf8; --pill: #f2c6cf; --note: #dde8be;
-  --leaf: #a9c46c; --leaf-2: #86a254; --stem: #5f7a4f;
-  --petal: #f2c6cf; --petal-2: #e3a1b0; --petal-line: #a5586b; --heart: #f0cf6b;
-  --pot: #c98661; --pot-2: #b06e4b; --pot-rim: #d79a75; --soil: #4a3a2a;
-  --soon: #8a5708; --urgent: #b5362f;
+  --bg: #162314; --deep: #0f190d; --g1: #2c4327; --g2: #4d292f; --g3: #20341c; --paper: #2a3c26; --peak: #445740;
+  --ink: #eff6ee; --text-muted: #c9d8c5; --control: #9bb196; --accent: #fdc2ce; --soft: #435a3e; --on-accent: #111f0d;
+  --petal: #f2c6cf; --petal-2: #e3a1b0; --petal-line: #fce4e9; --heart: #f0cf6b; --pot: #c98661; --pot-2: #b06e4b; --pot-rim: #d79a75;
 }
+/* Deep water, with melon. */
 [data-look='lagoon'] {
-  color-scheme: light;
-  --bg: #f8f7ef; --dot: transparent; --paper: #fffefa; --ink: #0e302f;
-  --text-muted: #375352; --line: #e0e3e0; --control: #7b8f8c;
-  --accent: #1f6562; --soft: #f1d3d1; --on-accent: #fffefa; --shadow: rgb(14 48 47 / 0.13);
-  --side: #6bb1ad; --on-side: #0f3433; --room: #edecdb; --on-room: #143f3e; --pill: #fffefa; --note: #edecdb;
-  --leaf: #7db0a0; --leaf-2: #5c9385; --stem: #3f7568;
-  --petal: #e6748e; --petal-2: #cd5673; --petal-line: #8f2f48; --heart: #f5d489;
-  --pot: #6bb1ad; --pot-2: #519793; --pot-rim: #86c3bf; --soil: #3b4440;
-  --soon: #8a5708; --urgent: #b5362f;
+  --bg: #042426; --deep: #031a1b; --g1: #014548; --g2: #50282b; --g3: #003538; --paper: #113e40; --peak: #2e595c;
+  --ink: #ebf6f7; --text-muted: #bdd9da; --control: #88b2b4; --accent: #ffbfb8; --soft: #265c5f; --on-accent: #002021;
+  --petal: #f29aa9; --petal-2: #dd7487; --petal-line: #fccfd5; --heart: #f5d489; --pot: #6bb1ad; --pot-2: #519793; --pot-rim: #86c3bf;
 }
+/* Petrol, with lemon. */
 [data-look='citrus'] {
-  color-scheme: light;
-  --bg: #fffbee; --dot: transparent; --paper: #fffefa; --ink: #1f4448;
-  --text-muted: #456466; --line: #e2e6e3; --control: #7e9393;
-  --accent: #2c6b70; --soft: #fae0d8; --on-accent: #fffefa; --shadow: rgb(31 68 72 / 0.13);
-  --side: #7fc4c3; --on-side: #12393b; --room: #fff3c7; --on-room: #1f4448; --pill: #fff3c7; --note: #fff3c7;
-  --leaf: #a7c4a0; --leaf-2: #83a87c; --stem: #5d8a63;
-  --petal: #c9b4e6; --petal-2: #ab90d2; --petal-line: #664d9c; --heart: #ffe07a;
-  --pot: #f0b9a6; --pot-2: #dd9d87; --pot-rim: #f8d1c5; --soil: #554539;
-  --soon: #8a5708; --urgent: #b5362f;
+  --bg: #082428; --deep: #05191d; --g1: #0e434c; --g2: #423310; --g3: #04343b; --paper: #173d43; --peak: #33585f;
+  --ink: #ebf6f8; --text-muted: #bdd8dd; --control: #89b2b9; --accent: #f8dc86; --soft: #2c5a62; --on-accent: #001f24;
+  --petal: #d3c1ec; --petal-2: #b59cdb; --petal-line: #ebe0fa; --heart: #ffe07a; --pot: #f0b9a6; --pot-2: #dd9d87; --pot-rim: #f8d1c5;
 }
+/* Coffee, with a blue morning. */
 [data-look='espresso'] {
-  color-scheme: light;
-  --bg: #f6f3ed; --dot: transparent; --paper: #fefdfb; --ink: #2a1d17;
-  --text-muted: #4e433e; --line: #e2e0dd; --control: #8b837f;
-  --accent: #43291f; --soft: #d6e2f0; --on-accent: #fefdfb; --shadow: rgb(42 29 23 / 0.14);
-  --side: var(--accent); --on-side: #fefdfb; --room: #1f140f; --on-room: #fefdfb; --pill: #c5d6ea; --note: #e6e4b4;
-  --leaf: #97a17e; --leaf-2: #7b8663; --stem: #636d4d;
-  --petal: #dda792; --petal-2: #c48771; --petal-line: #7d4a37; --heart: #ece29a;
-  --pot: #8a6a5c; --pot-2: #725448; --pot-rim: #a08072; --soil: #2f211a;
-  --soon: #8a5708; --urgent: #b5362f;
+  --bg: #2b1b14; --deep: #1f130d; --g1: #503428; --g2: #21384b; --g3: #3f271d; --paper: #473127; --peak: #634b41;
+  --ink: #fbf1ed; --text-muted: #e5cdc3; --control: #c2a192; --accent: #b7d9f7; --soft: #674b3f; --on-accent: #27160e;
+  --petal: #e6b7a4; --petal-2: #cf937d; --petal-line: #f7dcd0; --heart: #ece29a; --pot: #a5806f; --pot-2: #8a6858; --pot-rim: #ba9786;
 }
+/* Clay, with mint. */
 [data-look='sienna'] {
-  color-scheme: light;
-  --bg: #f6fbf8; --dot: transparent; --paper: #fffefb; --ink: #3d1a10;
-  --text-muted: #5e4138; --line: #e6e0dc; --control: #98847d;
-  --accent: #963c20; --soft: #cde8da; --on-accent: #fffefb; --shadow: rgb(61 26 16 / 0.13);
-  --side: var(--accent); --on-side: #fffefb; --room: #36150b; --on-room: #fffefb; --note: #fbe3a2;
-  --leaf: #92bfa5; --leaf-2: #71a287; --stem: #51806a;
-  --petal: #f2a987; --petal-2: #db845f; --petal-line: #963c20; --heart: #fbe3a2;
-  --pot: #a8694f; --pot-2: #8f543c; --pot-rim: #bc8068; --soil: #41261b;
-  --soon: #8a5708; --urgent: #b5321f;
+  --bg: #361308; --deep: #280d05; --g1: #642612; --g2: #1b3d32; --g3: #501a08; --paper: #572717; --peak: #754131;
+  --ink: #fbf1ee; --text-muted: #e5ccc5; --control: #c3a095; --accent: #b3edd3; --soft: #7c3f2c; --on-accent: #330c02;
+  --petal: #f7bfa3; --petal-2: #e59573; --petal-line: #fddccd; --heart: #fbe3a2; --pot: #bd7a5d; --pot-2: #a26448; --pot-rim: #cf9075;
 }
-/* Cream Editorial: cream paper, plum ink. */
-[data-look='cream'] {
-  color-scheme: light;
-  --bg: #f7f0e4; --dot: #e6d9c4; --paper: #fffcf6; --ink: #2c1a23;
-  --text-muted: #6b5560; --line: #ecdfcd; --control: #957d7b;
-  --accent: #74304f; --soft: #f0dcd8; --on-accent: #fffaf2; --shadow: rgb(84 48 40 / 0.18);
-  --leaf: #7f9668; --leaf-2: #687f54; --stem: #566d47;
-  --petal: #d98a97; --petal-2: #bf6379; --petal-line: #8a3453; --heart: #edbf62;
-  --pot: #c98661; --pot-2: #b06e4b; --pot-rim: #d79a75; --soil: #54382c;
-  --soon: #8f5b08; --urgent: #b5362f;
-}
+/* Mulberry and pink. */
 [data-look='rose'] {
-  color-scheme: light;
-  --bg: #fbf1ef; --dot: #ecd3d1; --paper: #fffaf9; --ink: #2a1c21;
-  --text-muted: #745c62; --line: #efdcd9; --control: #a07f86;
-  --accent: #b0426a; --soft: #f4d6dc; --on-accent: #ffffff; --shadow: rgb(120 40 60 / 0.18);
-  --leaf: #6f9a6a; --leaf-2: #5b8a5c; --stem: #4d7550;
-  --petal: #e88ba6; --petal-2: #d96b8c; --petal-line: #b9446a; --heart: #f3c85b;
-  --pot: #cd8a63; --pot-2: #b87450; --pot-rim: #d9976f; --soil: #5b3a2c;
-  --soon: #96600a; --urgent: #c03a33;
+  --bg: #311424; --deep: #240d19; --g1: #5b2744; --g2: #562325; --g3: #481b34; --paper: #50273d; --peak: #6d4158;
+  --ink: #faf0f5; --text-muted: #e3cbd6; --control: #c09eae; --accent: #ffc0d7; --soft: #733f5a; --on-accent: #2d0d1f;
+  --petal: #f0a3b9; --petal-2: #dd7d99; --petal-line: #fccfdb; --heart: #f3c85b; --pot: #cd8a63; --pot-2: #b87450; --pot-rim: #d9976f;
 }
+/* Grey green. */
 [data-look='sage'] {
-  color-scheme: light;
-  --bg: #eef2ea; --dot: #d4dfcf; --paper: #fbfcf9; --ink: #1d2820;
-  --text-muted: #55655a; --line: #dbe4d6; --control: #7b8f7f;
-  --accent: #3b6b48; --soft: #d3e4d1; --on-accent: #ffffff; --shadow: rgb(40 70 45 / 0.18);
-  --leaf: #6b9c6b; --leaf-2: #548657; --stem: #3c6a43;
-  --petal: #fbf3dc; --petal-2: #f1e0b4; --petal-line: #b59a56; --heart: #e9b23f;
-  --pot: #d9cdb8; --pot-2: #c2b498; --pot-rim: #e4dac8; --soil: #5a4a38;
-  --soon: #96620a; --urgent: #b93a33;
+  --bg: #17221b; --deep: #101813; --g1: #2d4134; --g2: #333824; --g3: #213327; --paper: #2b3b30; --peak: #45564a;
+  --ink: #edf6f0; --text-muted: #c4d9ca; --control: #94b29d; --accent: #c9eab8; --soft: #44584b; --on-accent: #111e16;
+  --petal: #fbf3dc; --petal-2: #f1e0b4; --petal-line: #fffaeb; --heart: #e9b23f; --pot: #d9cdb8; --pot-2: #c2b498; --pot-rim: #e4dac8;
 }
+/* Violet dusk. */
 [data-look='lavender'] {
-  color-scheme: light;
-  --bg: #f2eff9; --dot: #ddd6ee; --paper: #fcfbff; --ink: #231e33;
-  --text-muted: #645d7d; --line: #e3ddf1; --control: #8b82a8;
-  --accent: #654dae; --soft: #e0d8f5; --on-accent: #ffffff; --shadow: rgb(60 40 120 / 0.18);
-  --leaf: #8aa58a; --leaf-2: #728f74; --stem: #647f66;
-  --petal: #b6a3e6; --petal-2: #9b84d6; --petal-line: #6a52b3; --heart: #f3cf6b;
-  --pot: #b9b3c9; --pot-2: #a29bb6; --pot-rim: #c8c3d5; --soil: #453c55;
-  --soon: #96620a; --urgent: #b93a4a;
+  --bg: #221838; --deep: #181129; --g1: #402f68; --g2: #4a2647; --g3: #322353; --paper: #3a2d59; --peak: #544877;
+  --ink: #f4f2fb; --text-muted: #d3cfe5; --control: #aba4c3; --accent: #d9c6fe; --soft: #56477f; --on-accent: #1d1236;
+  --petal: #cbbcf0; --petal-2: #ab96de; --petal-line: #e6ddfb; --heart: #f3cf6b; --pot: #b9b3c9; --pot-2: #a29bb6; --pot-rim: #c8c3d5;
+}
+/* Nearly black, for evenings. */
+[data-look='midnight'] {
+  --bg: #171217; --deep: #100c10; --g1: #362b34; --g2: #3e1b2d; --g3: #271e26; --paper: #2f272e; --peak: #4c434b;
+  --ink: #f8f1f7; --text-muted: #dbced9; --control: #b5a3b2; --accent: #fcbcd4; --soft: #4e444d; --on-accent: #1f181e;
+  --petal: #e88ba6; --petal-2: #d0607f; --petal-line: #f6bccb; --heart: #f3c85b; --pot: #b87450; --pot-2: #9c5f40; --pot-rim: #c98560;
 }
 /* Three more to earn. */
 [data-look='seaglass'] {
-  color-scheme: light;
-  --bg: #eaf3f3; --dot: #cbdfe0; --paper: #fafdfd; --ink: #17282c;
-  --text-muted: #4d6469; --line: #d5e5e6; --control: #6f8c91;
-  --accent: #1f6a78; --soft: #cbe5e7; --on-accent: #ffffff; --shadow: rgb(20 80 90 / 0.18);
-  --leaf: #7da785; --leaf-2: #628f6e; --stem: #48765a;
-  --petal: #f6b9a6; --petal-2: #ea9580; --petal-line: #ad5540; --heart: #fbe3a0;
-  --pot: #a9c6c9; --pot-2: #87abaf; --pot-rim: #bed6d8; --soil: #40494a;
-  --soon: #8a5a08; --urgent: #b5372f;
+  --bg: #0e2422; --deep: #091918; --g1: #1c4341; --g2: #063c47; --g3: #113432; --paper: #1f3d3b; --peak: #395855;
+  --ink: #ebf6f5; --text-muted: #bdd9d7; --control: #89b3af; --accent: #acece7; --soft: #355a58; --on-accent: #061f1e;
+  --petal: #f6b9a6; --petal-2: #ea9580; --petal-line: #fdd9cd; --heart: #fbe3a0; --pot: #a9c6c9; --pot-2: #87abaf; --pot-rim: #bed6d8;
 }
 [data-look='apricot'] {
+  --bg: #301907; --deep: #231105; --g1: #59300f; --g2: #592119; --g3: #472306; --paper: #4e2e16; --peak: #6b4830;
+  --ink: #faf2ec; --text-muted: #e3cec0; --control: #c0a28f; --accent: #fec894; --soft: #71472a; --on-accent: #2d1301;
+  --petal: #f9b27c; --petal-2: #ee9154; --petal-line: #ffd8b8; --heart: #fff0c4; --pot: #8fa7a0; --pot-2: #748d86; --pot-rim: #a5bab4;
+}
+[data-look='dusk'] {
+  --bg: #14202f; --deep: #0d1722; --g1: #283d58; --g2: #472f1e; --g3: #1c2f46; --paper: #27384d; --peak: #415269;
+  --ink: #eef4fc; --text-muted: #c6d4e7; --control: #97abc6; --accent: #fdc89b; --soft: #3f546f; --on-accent: #0e1b2c;
+  --petal: #f0b48a; --petal-2: #d98f62; --petal-line: #ffdcc2; --heart: #fbe7b0; --pot: #6c7d96; --pot-2: #55657c; --pot-rim: #8393aa;
+}
+/* The one look on white paper. */
+[data-look='cream'] {
   color-scheme: light;
-  --bg: #fdf3e7; --dot: #f1dbc1; --paper: #fffcf7; --ink: #33231a;
-  --text-muted: #74594a; --line: #f3e3d0; --control: #a3836d;
-  --accent: #a84a1c; --soft: #fbdcc0; --on-accent: #ffffff; --shadow: rgb(140 80 30 / 0.18);
-  --leaf: #8ba06a; --leaf-2: #718854; --stem: #5f7746;
-  --petal: #f9b27c; --petal-2: #ee9154; --petal-line: #a9531c; --heart: #fff0c4;
-  --pot: #8fa7a0; --pot-2: #748d86; --pot-rim: #a5bab4; --soil: #54402f;
-  --soon: #8a5a08; --urgent: #b5372f;
-}
-/* Habit colours: at least 4.5:1 against paper and against the tick inside. */
-:root { --h-rose: #b0426a; --h-coral: #b04a30; --h-amber: #8d5c0a; --h-green: #3b6b48; --h-teal: #28697a; --h-plum: #6a52b3;
-  /* Money chart, in this order: checked for colour blindness and contrast on the paper colours. */
-  --m-fixed: #299abe; --m-variable: #90314e; --m-subs: #be7c1c; --m-debt: #7d6ac0; --m-save: #1d6835; }
-
-[data-look='midnight'],
-[data-look='dusk'] {
-  --h-rose: #ec8aa7; --h-coral: #f0937a; --h-amber: #e7b04c; --h-green: #8cc48f; --h-teal: #7cc0d0; --h-plum: #b9a5ee;
-  --m-fixed: #05abd7; --m-variable: #b85570; --m-subs: #ce8b32; --m-debt: #7d6ac0; --m-save: #1d7d3e;
-  color-scheme: dark;
-  --side: var(--paper); --on-side: var(--ink); --room: var(--bg); --on-room: var(--ink);
-  --bg: #1b1416; --dot: #30242a; --paper: #261c1f; --ink: #f6e8ea;
-  --text-muted: #bfa8ad; --line: #3d2d32; --control: #8d7279;
-  --accent: #ec8aa7; --soft: #4a2a35; --on-accent: #2a0f19; --shadow: rgb(0 0 0 / 0.5);
-  --leaf: #7dab78; --leaf-2: #659463; --stem: #7fae7f;
-  --petal: #e88ba6; --petal-2: #d0607f; --petal-line: #f6bccb; --heart: #f3c85b;
-  --pot: #b87450; --pot-2: #9c5f40; --pot-rim: #c98560; --soil: #3a241b;
-  --soon: #e7b04c; --urgent: #f2867e;
-}
-[data-look='dusk'] {
-  --bg: #161c26; --dot: #27313f; --paper: #1f2734; --ink: #eaeef4;
-  --text-muted: #a8b3c2; --line: #313c4c; --control: #76859a;
-  --accent: #f0b48a; --soft: #3a3b46; --on-accent: #2c1608; --shadow: rgb(0 0 0 / 0.5);
-  --petal: #f0b48a; --petal-2: #d98f62; --petal-line: #ffdcc2; --heart: #fbe7b0;
-  --pot: #6c7d96; --pot-2: #55657c; --pot-rim: #8393aa; --soil: #2a2f38;
+  --bg: #ffffff; --deep: #ffffff; --g1: #ffffff; --g2: #ffffff; --g3: #ffffff; --paper: #ffffff; --peak: #fbf5f5;
+  --page: none; --card: #ffffff; --well: #fbf5f5; --line: #ecdfe2; --edge: 0 0 transparent; --shadow: rgb(90 30 50 / 0.2);
+  --ink: #3a1424; --text-muted: #6d4c59; --control: #957582; --accent: #8c1d3b; --soft: #f8e3e7; --on-accent: #ffffff;
+  --side: #ffffff; --bar: rgb(255 255 255 / 0.94); --cta: var(--accent); --pill: var(--soft); --on-pill: var(--ink);
+  --room: #4a1a33; --on-room: #ffffff; --sky: linear-gradient(#f8e3e7, #ffffff); --stars: 0;
+  --leaf: #7f9668; --leaf-2: #687f54; --stem: #566d47; --soil: #54382c;
+  --petal: #e8a5ae; --petal-2: #d07e8c; --petal-line: #8c1d3b; --heart: #f0cb78; --pot: #a94a60; --pot-2: #8f384d; --pot-rim: #bd6277;
+  --h-rose: #b0426a; --h-coral: #b04a30; --h-amber: #8d5c0a; --h-green: #3b6b48; --h-teal: #28697a; --h-plum: #6a52b3;
+  --m-fixed: #299abe; --m-variable: #90314e; --m-subs: #be7c1c; --m-debt: #7d6ac0; --m-save: #1d6835;
+  --soon: #8a5708; --urgent: #b5321f;
 }

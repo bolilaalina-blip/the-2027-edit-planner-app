@@ -12,7 +12,7 @@ export function Toast({ children }: { children?: ReactNode }) {
       <div role="status" className="grid justify-items-center gap-2">
         {saveFailed && <p className="pointer-events-auto rounded-control bg-(--urgent) px-4 py-3 text-on-accent">Your last changes are not saved yet. Trying again. Please keep this page open.</p>}
       {t && (
-        <p key={t.id} className="anim-sheet pointer-events-auto flex min-h-12 items-center gap-2 rounded-full bg-ink py-1 pr-2 pl-5 text-bg shadow-float">
+        <p key={t.id} className="anim-sheet pointer-events-auto flex min-h-12 items-center gap-2 rounded-full bg-ink py-1 pr-2 pl-5 text-ground shadow-float">
           <span className="py-1.5 pr-3">{t.text}</span>
           {t.undo && <button type="button" onClick={() => { t.undo!(); closeToast(); }} className="min-h-11 rounded-full px-4 font-semibold underline underline-offset-4">{t.label}</button>}
         </p>

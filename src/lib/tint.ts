@@ -16,4 +16,4 @@ export function tint(picked: string, look: { bg: string; paper: string; ink: str
   const soft = until(mix(look.paper, accent, dark ? 0.26 : 0.2), look.paper, (c) => contrast(c, look.ink) >= 9);
   return { accent, soft, dark, onAccent: contrast(accent, '#ffffff') >= 4.5 ? '#ffffff' : '#1c1014' };
 }
-export const tintCss = (picked: string, look: { bg: string; paper: string; ink: string }) => { const t = tint(picked, look); return `--accent:${t.accent};--soft:${t.soft};--on-accent:${t.onAccent}${t.dark ? '' : `;--side:${t.accent};--on-side:${t.onAccent};--pill:${t.soft}`}`; };
+export const tintCss = (picked: string, look: { bg: string; paper: string; ink: string }) => { const t = tint(picked, look); return `--accent:${t.accent};--soft:${t.soft};--on-accent:${t.onAccent};--cta:${t.accent};--on-cta:${t.onAccent};${t.dark ? `--pill:${t.accent};--on-pill:${t.onAccent}` : `--pill:${t.soft}`}`; };

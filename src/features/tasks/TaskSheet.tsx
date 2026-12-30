@@ -73,7 +73,7 @@ export function DayPicker({ days, onChange }: { days: number[]; onChange: (d: nu
   return (
     <div role="group" aria-label="Days of the week" className="flex gap-0.5 md:gap-1">
       {WEEKDAYS.map((w, i) => (
-        <button key={w} type="button" aria-label={w} aria-pressed={days.includes(i)} onClick={() => onChange(days.includes(i) ? days.filter((x) => x !== i) : [...days, i])} className="min-h-11 min-w-0 flex-1 rounded-control border border-control text-sm aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent">{w.slice(0, 2)}</button>
+        <button key={w} type="button" aria-label={w} aria-pressed={days.includes(i)} onClick={() => onChange(days.includes(i) ? days.filter((x) => x !== i) : [...days, i])} className="min-h-11 min-w-0 flex-1 rounded-control border border-control text-sm aria-pressed:border-cta aria-pressed:bg-cta aria-pressed:text-on-cta">{w.slice(0, 2)}</button>
       ))}
     </div>
   );

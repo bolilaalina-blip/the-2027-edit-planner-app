@@ -15,6 +15,7 @@ export type RoomStyle = (typeof ROOM_STYLES)[number];
 export const SECTION_IDS = ['week', 'month', 'year', 'habits', 'money', 'goals', 'wellbeing', 'care', 'home', 'library', 'letters'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 export const HABIT_ICONS = ['drop', 'walk', 'book', 'sun', 'leaf', 'wellbeing', 'notes', 'moon'] as const;
+export const THEME_IDS = ['cranberry', 'moss', 'lagoon', 'citrus', 'espresso', 'sienna', 'cream', 'rose', 'sage', 'lavender', 'midnight', 'seaglass', 'apricot', 'dusk'] as const;
 export const HABIT_COLORS = ['rose', 'coral', 'amber', 'green', 'teal', 'plum'] as const;
 export type HabitColor = (typeof HABIT_COLORS)[number];
 
@@ -41,7 +42,7 @@ export type Me = Infer<typeof me>;
 
 const settings = obj({
   name: def(str, () => ''),
-  theme: def(oneOf('cranberry', 'moss', 'lagoon', 'citrus', 'espresso', 'sienna', 'cream', 'rose', 'sage', 'lavender', 'midnight', 'seaglass', 'apricot', 'dusk'), () => 'cranberry' as const),
+  theme: def(oneOf(...THEME_IDS), () => 'cranberry' as const),
   /** The reader's own colour. Without it the theme keeps its own. */
   tint: opt(match(/^#[0-9a-f]{6}$/, 'a colour')),
   weekStart: def(oneOf('mon', 'sun'), () => 'mon' as const),

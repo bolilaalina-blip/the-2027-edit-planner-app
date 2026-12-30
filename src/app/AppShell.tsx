@@ -44,11 +44,12 @@ export function AppShell() {
   const chosen = 'bg-pill font-medium text-on-pill [--ink:var(--on-pill)] [--tone:var(--accent)]';
   return (
     <>
-      <div inert={blocked} className="dotted min-h-dvh lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
+      <div inert={blocked} className="min-h-dvh lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+        <div aria-hidden="true" className="page backdrop no-print" />
         <a href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }} className="sr-only z-40 rounded-full bg-accent px-5 py-3 text-on-accent focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to the page</a>
 
-        <nav aria-label="Sections" className="hidden bg-side text-on-side [--ink:var(--on-side)] [--tone:var(--on-side)] lg:block">
-          <div className="sticky top-0 flex h-dvh flex-col overflow-y-auto px-3.5 py-5">
+        <nav aria-label="Sections" className="hidden text-on-side [--ink:var(--on-side)] [--tone:var(--accent)] lg:block">
+          <div className="sticky top-4 mt-4 ml-4 flex h-[calc(100dvh-2rem)] flex-col overflow-y-auto rounded-[26px] bg-side px-3 py-4 shadow-card">
             <button type="button" onClick={() => setCover(true)} aria-label="2027, back to the cover" className="mb-3 min-h-11 px-4 text-left font-display text-2xl font-medium">2027</button>
             <NavLink to="/search" className={({ isActive }) => `mb-2 flex min-h-11 items-center gap-3 rounded-full border border-on-side/35 px-4 ${isActive ? 'bg-pill font-medium text-on-pill' : 'hover:bg-on-side/12'}`}><Icon name="search" size={20} />Search</NavLink>
             <ul className="flex flex-1 flex-col gap-1">
@@ -63,14 +64,14 @@ export function AppShell() {
           </div>
         </nav>
 
-        <main ref={main} id="main" tabIndex={-1} className="mx-auto w-full max-w-[1120px] px-4 pt-6 pb-28 md:px-8 lg:px-10 lg:pt-9 lg:pb-12">
+        <main ref={main} id="main" tabIndex={-1} className="mx-auto w-full max-w-[1120px] px-4 pt-6 pb-32 md:px-8 lg:px-10 lg:pt-9 lg:pb-12">
           <div key={section.id} className="anim-page">
             <Suspense fallback={<p className="text-muted">One moment…</p>}><Outlet /></Suspense>
           </div>
         </main>
       </div>
 
-      <nav aria-label="Main" inert={blocked} className="fixed inset-x-0 bottom-0 z-20 bg-side pb-[env(safe-area-inset-bottom)] text-on-side [--ink:var(--on-side)] [--tone:var(--on-side)] lg:hidden">
+      <nav aria-label="Main" inert={blocked} className="fixed inset-x-2.5 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-20 mx-auto max-w-[640px] rounded-[24px] bg-(--bar) text-on-side shadow-float backdrop-blur-xl [--ink:var(--on-side)] [--tone:var(--accent)] lg:hidden">
         <ul className="mx-auto flex max-w-[640px] px-1">
           {bottom.map((s) => (
             <li key={s.id} className="flex-1"><NavLink to={s.path} className={({ isActive }) => `${bottomItem} ${isActive ? chosen : ''}`}><Picture name={s.icon} size={27} />{s.label}</NavLink></li>

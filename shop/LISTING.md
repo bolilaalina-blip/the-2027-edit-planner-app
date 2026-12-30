@@ -1,6 +1,6 @@
 # Etsy listing: 2027 Planner
 
-Status: proposed copy, 25 December 2026. Nothing was created or changed on Etsy.
+Status: proposed copy, 30 December 2026. Nothing was created or changed on Etsy.
 Paste the fields as they are. Notes and open points are at the end.
 
 ## Title

@@ -2,18 +2,6 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { open, saved, visit, year } from './helpers';
 
-test('from the cover to the first page', async ({ context }) => {
-  const page = await open(context, { data: null });
-  await page.getByRole('button', { name: /^Open/ }).click();
-  await page.getByLabel('What should we call you?').fill('Anna');
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Next' }).click();
-  await page.getByRole('button', { name: 'Open Today' }).click();
-  await expect(page.locator('main h1')).toContainText('Anna');
-  await saved(page);
-  await page.reload();
-  await expect(page.locator('main h1')).toContainText('Anna');
-});
-
 test('a task is written, done and kept', async ({ context }) => {
   const page = await open(context);
   await page.getByRole('textbox', { name: 'Add a task' }).fill('Water the herbs');

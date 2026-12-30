@@ -53,7 +53,7 @@ function Postcard({ month, onClose }: { month: number; onClose: () => void }) {
     let live = true;
     let made = '';
     const name = useStore.getState().data.settings.name.trim();
-    const footer = `Grown ${name ? `by ${name}${on ? `, ${levelName(play.level)}` : ''}` : 'with care'}\nThe 2027 Edit`;
+    const footer = `Grown ${name ? `by ${name}${on ? `, ${levelName(play.level)}` : ''}` : 'with care'}\n2027`;
     drawPostcard(plant.current!.querySelector('svg')!, { month, flower: flower.name, line: flower.line, stats, footer, frame }).then(
       (b) => { if (live) { made = URL.createObjectURL(b); setBlob(b); setUrl(made); } },
       () => live && setFailed(true),

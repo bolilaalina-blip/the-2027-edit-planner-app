@@ -17,7 +17,7 @@ test.describe('the opening', () => {
       await page.setViewportSize({ width, height });
       const button = cover(page).getByRole('button', { name: 'Open my planner' });
       await expect(button).toBeInViewport({ ratio: 1 });
-      await expect(cover(page).getByRole('heading', { name: 'The 2027 Edit' })).toBeInViewport({ ratio: 1 });
+      await expect(cover(page).getByRole('heading', { name: '2027' })).toBeInViewport({ ratio: 1 });
       expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width)).toBe(true);
     }
@@ -27,7 +27,7 @@ test.describe('the opening', () => {
     expect(errors).toEqual([]);
   });
 
-  test('the story can be skipped, and does not come back the same day', async ({ browser }) => {
+  test('the story can be skipped, and does not come back', async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: 'no-preference' });
     const page = await open(context, { opened: null });
     const errors = watch(page);
@@ -43,14 +43,11 @@ test.describe('the opening', () => {
     await context.close();
   });
 
-  test('a new day: a greeting that leaves by itself', async ({ browser }) => {
-    test.setTimeout(60_000);
-    const context = await browser.newContext({ reducedMotion: 'no-preference', viewport: { width: 390, height: 700 } });
+  test('later days start with the planner itself', async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: 'no-preference' });
     const page = await open(context, { opened: '2027-03-09' });
-    await expect(cover(page)).toContainText('Good morning');
-    await expect(cover(page)).toContainText('Petal 69 of 365');
-    await expect(cover(page)).toHaveCount(0, { timeout: 45_000 });
     await expect(page.locator('main h1')).toBeVisible();
+    await expect(cover(page)).toHaveCount(0);
     await context.close();
   });
 
@@ -74,12 +71,8 @@ test.describe('the opening', () => {
     await context.close();
   });
 
-  test('settings: it can be switched off and played again', async ({ context }) => {
+  test('settings: it can be played again', async ({ context }) => {
     const page = await open(context, { data: year(), path: 'settings' });
-    const toggle = page.getByRole('switch', { name: 'Open my planner with a flower' }).or(page.getByRole('checkbox', { name: 'Open my planner with a flower' }));
-    await expect(toggle).toBeChecked();
-    await toggle.click();
-    await expect(toggle).not.toBeChecked();
     await page.getByRole('button', { name: 'Play it again' }).click();
     await cover(page).getByRole('button', { name: 'Open my planner' }).click();
     await expect(cover(page)).toHaveCount(0);

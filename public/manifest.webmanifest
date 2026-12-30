@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "The 2027 Edit",
-  "short_name": "2027 Edit",
+  "name": "2027 Planner",
+  "short_name": "2027",
   "description": "A planner for the year 2027. Private, offline, yours.",
   "lang": "en",
   "start_url": "./",

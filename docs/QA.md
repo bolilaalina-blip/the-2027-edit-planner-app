@@ -1,5 +1,22 @@
 # QA checklist
 
+## Edition 1.1, step 9: the first page
+
+Checked on 30 December 2026 in Chromium. `npm test`: 123 of 123. `npm run e2e`: 78 of 78.
+
+| Check | Result |
+|---|---|
+| The opening | Only the first time on a device; later days start with the planner. "Play it again" is in Settings |
+| The first page: a name, a room, a figure | The room on the stage answers to every choice; all three are kept after a reload |
+| Colours, dates, money and sections | Behind "Colours and more", and in Settings as before |
+| Screens from 320 px to 1440 px, a phone on its side | The title and the button are always in view, nothing moves sideways, axe finds nothing |
+| No WebGL | The picture of the chosen room instead of the moving one |
+| A name in another alphabet | Written in the display font, because the script font has only Latin letters |
+| The name of the planner | "2027 Planner" in the app. The mark inside backup files is unchanged, so old backups still open |
+| Edition 1.0 with a full demo year, then this build | All entries identical |
+
+- [ ] How smooth it is on a real phone.
+
 ## Edition 1.1, step 8: the opening
 
 Checked on 30 December 2026 in Chromium. `npm test`: 124 of 124. `npm run e2e`: 75 of 75.
@@ -7,8 +24,7 @@ Checked on 30 December 2026 in Chromium. `npm test`: 124 of 124. `npm run e2e`: 
 | Check | Result |
 |---|---|
 | First visit: words on petals, 2027, the flower, the name and the button | Plays once on a device; Skip is there from the first moment |
-| Every new day on Today: a greeting and one more petal in colour | About five seconds, leaves by itself; a tap or Escape ends it |
-| Less movement asked for by the device | A still flower on the first visit, nothing on other days |
+| Less movement asked for by the device | A still flower on the first visit |
 | No WebGL | The row of flowers from the first edition, and the button |
 | Screens from 320 px to 1440 px, a phone on its side | Name and button are always in view |
 | Looks: Cream, Lagoon, Citrus, Midnight | The ground is always deep, the petals take the colours of the look |

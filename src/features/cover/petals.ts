@@ -114,7 +114,7 @@ void main(){
   float shade = mix(1.0, mix(0.07,1.12,smoothstep(0.3,1.0,v)*0.75+0.25*smoothstep(0.0,0.6,v)), vForm.x);
   float edge = pow(1.0-abs(dot(n,toEye)),3.0);
   vec3 c = base*(lit*shade + through) + vLow*(1.0-clamp(lit*shade,0.0,1.0))*0.34 + vTop*edge*0.12*shade;
-  c += (vForm.y < 0.0 ? vTop*0.9 : vec3(1.0,0.7,0.28)*0.6)*abs(vForm.y)*(0.3+0.8*v);
+  c += vTop*0.9*abs(vForm.y)*(0.3+0.8*v);
   float haze = smoothstep(-0.6,-5.0,vP.z)*0.82;
   c = mix(c, ground, haze);
   float grey = dot(c, vec3(0.3,0.55,0.15)); c = max(mix(vec3(grey), c, 1.22), 0.0);
@@ -146,10 +146,6 @@ export interface Petals {
 }
 export interface Plan {
   tones: Tones;
-  /** Writes the year first. Without it the petals come straight to the flower. */
-  year: boolean;
-  /** Days that have come: these petals have their full colour, and the last of them is golden. Null colours all of them. */
-  day: number | null;
   font: string;
 }
 
@@ -198,13 +194,10 @@ export function createPetals(canvas: HTMLCanvasElement, plan: Plan): Petals | nu
   const each = Array.from({ length: N }, (_, i) => {
     const k = i / (N - 1);
     const r = [roll(), roll(), roll(), roll(), roll(), roll()] as [number, number, number, number, number, number];
-    const come = plan.day === null || i >= N - plan.day; // a flower opens from the outside
-    const gold = plan.day !== null && i === N - plan.day;
-    // Deep in the middle, light at the rim. Days still to come wait in a pale shade.
+    // Deep in the middle, light at the rim
     const top = blend(blend(blend(tones.core, tones.deep, 0.25), tones.petal, smooth(0.05, 0.7, k)), white, 0.42 * smooth(0.45, 1, k) + Math.max(0, r[0] - 0.6) * 0.2);
     const low = blend(blend(tones.core, tones.ground, 0.3), tones.deep, smooth(0.15, 1, k) * 0.9);
-    const pale = blend(tones.petal, white, 0.72);
-    return { k, r, gold, top: gold ? blend(tones.heart, white, 0.15) : plan.day === null ? top : come ? blend(tones.petal, tones.deep, 0.25 + r[0] * 0.55) : pale, low: gold ? tones.heart : plan.day === null ? low : come ? tones.core : blend(tones.petal, white, 0.3) };
+    return { k, r, top, low };
   });
 
   let [w, h] = [1, 1];
@@ -222,15 +215,16 @@ export function createPetals(canvas: HTMLCanvasElement, plan: Plan): Petals | nu
     halfW = (halfH * cw) / ch;
     lens = [FAR / halfW, FAR / halfH];
     const tall = ch > cw * 1.05;
-    text = plan.year ? lettering(tall ? ['20', '27'] : ['2027'], plan.font) : text;
+    text = lettering(tall ? ['20', '27'] : ['2027'], plan.font);
     written = Math.min(halfW * 2 * (tall ? 0.8 : 0.74), (halfH * 2 * 0.72) / text.high);
     bloom = tall ? Math.min(halfW * 0.88, halfH * 0.5) : Math.min(halfW * 0.5, halfH * 0.86);
     centre = tall ? [0, halfH * 0.3, 0] : [halfW * 0.42, 0, 0];
-    if (tall && plan.year) {
+    if (tall) {
       // Between the name on top and the words below
-      const room = ch - 52 - (ch < 640 ? 318 : 372);
+      const title = ch < 640 ? cw * 0.24 : Math.min(190, Math.max(72, cw * 0.33));
+      const room = ch - 52 - title * 0.86 - 275;
       const unit = (halfH * 2) / ch;
-      bloom = Math.min(halfW * 0.88, room * 0.54 * unit);
+      bloom = Math.min(halfW * 0.88, room * 0.5 * unit);
       centre = [0, halfH - (52 + room * 0.47) * unit, 0];
     }
   };
@@ -258,10 +252,10 @@ export function createPetals(canvas: HTMLCanvasElement, plan: Plan): Petals | nu
   };
   const lean = about(0, 1.08);
   const flower = (i: number, t: number, open: number): { at: Vec; turn: Quat; size: number; bend: number; cup: number } => {
-    const { k, r, gold } = each[i]!;
+    const { k, r } = each[i]!;
     const far = k ** 0.8;
-    const tilt = mix(mix(0.02, 0.36, far), mix(0.06, 1.78, k ** 0.86) + (r[0] - 0.5) * 0.2, open) - (gold ? 0.34 * k * open : 0); // today's petal lies over its neighbours
-    const long = mix(0.2, 1.0, k ** 0.8) * (gold ? 1.16 : 0.9 + r[1] * 0.2);
+    const tilt = mix(mix(0.02, 0.36, far), mix(0.06, 1.78, k ** 0.86) + (r[0] - 0.5) * 0.2, open);
+    const long = mix(0.2, 1.0, k ** 0.8) * (0.9 + r[1] * 0.2);
     const q = times(about(1, i * GOLDEN + t * 0.13), about(0, tilt));
     const base = turn(about(1, i * GOLDEN + t * 0.13), [0, 0.3 * (1 - k) - 0.16, 0.02 + 0.12 * Math.sqrt(k)]);
     const breath = 1 + Math.sin(t * 1.1 + k * 3) * 0.008;
@@ -270,15 +264,14 @@ export function createPetals(canvas: HTMLCanvasElement, plan: Plan): Petals | nu
   };
 
   const draw: Petals['draw'] = ({ t, out, gather }) => {
-    const [A, B] = plan.year ? [3.1, 5.9] : [-9, 0]; // when the year is written, and when it turns into the flower
+    const [A, B] = [3.1, 5.9]; // when the year is written, and when it turns into the flower
     each.forEach((e, i) => {
       const { r, k } = e;
-      const p1 = plan.year ? smooth(0, 1, (t - A - r[4] * 0.55) / 1.25) : 0;
-      const late = e.gold ? 1.05 : 0;
-      const p2 = Math.max(gather, smooth(0, 1, (t - B - k * 0.75 - r[3] * 0.2 - late) / (plan.year ? 1.35 : 1.15)));
-      const open = Math.max(gather, smooth(0, 1, (t - B - 0.55 - k * 0.5 - late) / (plan.year ? 2.1 : 1.5)));
+      const p1 = smooth(0, 1, (t - A - r[4] * 0.55) / 1.25);
+      const p2 = Math.max(gather, smooth(0, 1, (t - B - k * 0.75 - r[3] * 0.2) / 1.35));
+      const open = Math.max(gather, smooth(0, 1, (t - B - 0.55 - k * 0.5) / 2.1));
       let s: { at: Vec; turn: Quat; size: number; bend?: number; cup?: number } = drift(i, t);
-      const born = Math.max(gather, plan.year ? smooth(0, 1, (t - r[1] * 0.9) / 0.9) : smooth(0, 1, (t - r[1] * 0.2) / 0.4));
+      const born = Math.max(gather, smooth(0, 1, (t - r[1] * 0.9) / 0.9));
       s.size *= born;
       if (p1 > 0 && p2 < 1) { const y = year(i, t); const lift = Math.sin(p1 * Math.PI); s = { at: [mix(s.at[0], y.at[0], p1), mix(s.at[1], y.at[1], p1) + lift * (r[0] - 0.5) * 0.7, mix(s.at[2], y.at[2], p1)], turn: between(s.turn, y.turn, p1), size: mix(s.size, y.size, p1) }; }
       let [bend, cup, inside] = [0.7 * (r[2] - 0.2), 0.9, 0];
@@ -306,7 +299,7 @@ export function createPetals(canvas: HTMLCanvasElement, plan: Plan): Petals | nu
         inside *= 1 - go;
       }
       spots[i] = s.at;
-      live.set([...s.at, Math.max(0.0001, s.size), ...s.turn, bend, cup, inside, (e.gold ? 0.24 + 0.14 * Math.sin(t * 2.4) : 0) - p1 * (1 - p2) * 0.6, ...e.low, ...e.top], i * WIDTH);
+      live.set([...s.at, Math.max(0.0001, s.size), ...s.turn, bend, cup, inside, -p1 * (1 - p2) * 0.6, ...e.low, ...e.top], i * WIDTH);
     });
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);

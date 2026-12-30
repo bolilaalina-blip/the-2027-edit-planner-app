@@ -25,7 +25,7 @@ export async function open(context: BrowserContext, { on = '2027-03-10T09:30:00'
     localStorage.setItem('test', '1');
     localStorage.setItem('edit2027:pending', JSON.stringify({ version: 2, patch }));
   }, data);
-  // The opening has already been seen today, unless a test is about it
+  // The opening has already been seen, unless a test is about it
   if (data && opened) await context.addInitScript((day) => { if (location.protocol !== 'about:') localStorage.setItem('edit2027:opened', day); }, opened);
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(on));

@@ -43,7 +43,7 @@ function Tones<T extends string | number>({ label, list, value, onPick }: { labe
 }
 
 /** Everything about the figure in the room. Only a few outfits wait in the shop. */
-export function Mirror({ onFace }: { onFace: (close: boolean) => void }) {
+export function Mirror({ onFace, named = true }: { onFace: (close: boolean) => void; /** The name can be written here too. */ named?: boolean }) {
   const me = useData((d) => d.settings.me);
   const name = useData((d) => d.settings.name);
   const nest = useData((d) => d.nest);
@@ -60,7 +60,7 @@ export function Mirror({ onFace }: { onFace: (close: boolean) => void }) {
       <div className="[&_legend]:sr-only"><Segmented label="What to change" value={tab} options={TABS} onChange={setTab} /></div>
       {tab === 'me' && (
         <>
-          <div className="mt-4"><Field label="Name" value={name} maxLength={40} autoComplete="given-name" onChange={(e) => update((d) => { d.settings.name = e.target.value; })} /></div>
+          {named && <div className="mt-4"><Field label="Name" value={name} maxLength={40} autoComplete="given-name" onChange={(e) => update((d) => { d.settings.name = e.target.value; })} /></div>}
           <Words label="Figure" list={SHAPES} names={SHAPE_NAMES} value={me.shape} onPick={(shape) => set({ shape })} />
           <Tones label="Skin" list={SKINS.map((color, i) => ({ id: (i + 1) as Me['skin'], color, name: `Skin tone ${i + 1} of ${SKINS.length}, from light to deep` }))} value={me.skin} onPick={(skin) => set({ skin })} />
           <Button variant="outline" className="mt-5" onClick={surprise}><Icon name="swap" size={18} />Surprise me</Button>

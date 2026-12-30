@@ -57,8 +57,6 @@ const settings = obj({
   /** Levels, quests, seals and the rest of the garden games. */
   gamification: def(bool, () => true),
   sounds: def(bool, () => false),
-  /** The flower that opens the planner, once a day. */
-  opening: def(bool, () => true),
   /** How many gentle days a month may have. */
   gentleDays: def(oneOf(1, 2), () => 2 as const),
   onboarded: def(bool, () => false),

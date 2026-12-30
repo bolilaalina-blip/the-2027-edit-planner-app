@@ -74,7 +74,7 @@ export interface RoomEvents {
   onLost: () => void;
 }
 
-export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, me: Me, open: SpotId[], still: boolean, state: RoomState, on: RoomEvents) {
+export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, me: Me, open: SpotId[], still: boolean, state: RoomState, on: RoomEvents, /** Empty air above and below the room, in shares of the picture. */ air = { top: 0, bottom: 0 }) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   let sharp = Math.min(devicePixelRatio, 2);
   renderer.setPixelRatio(sharp);
@@ -483,7 +483,9 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, me: Me, 
     const h = canvas.clientHeight;
     if (!w || !h || (w === size.w && h === size.h)) return;
     size = { w, h };
-    camera.aspect = w / h;
+    const inner = h * (1 - air.top - air.bottom);
+    camera.aspect = w / inner;
+    if (inner < h) camera.setViewOffset(w, inner, 0, -h * air.top, w, h);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
     marks();

@@ -14,7 +14,7 @@ const describe = (d: AppData) => { const s = summarise(d); return [plural(s.days
 export async function exportBackup() {
   const t = deviceToday();
   const { data } = useStore.getState();
-  if (!(await saveText(`the-2027-edit-${t}.json`, toBackup({ ...data, settings: { ...data.settings, backupOn: t } }, t)))) return;
+  if (!(await saveText(`my-2027-${t}.json`, toBackup({ ...data, settings: { ...data.settings, backupOn: t } }, t)))) return;
   putOff();
   toast('Backup ready');
 }
@@ -72,9 +72,9 @@ export function BackupPanel() {
   const refresh = () => void readUndo().then(setUndo, () => setUndo(null));
   useEffect(refresh, []);
   const reset = async () => {
-    const { name, theme, tint, weekStart, currency, timeFormat, holidays, hidden, bloom, room, roomStyle, me, gamification, sounds, opening, gentleDays, onboarded } = data.settings;
+    const { name, theme, tint, weekStart, currency, timeFormat, holidays, hidden, bloom, room, roomStyle, me, gamification, sounds, gentleDays, onboarded } = data.settings;
     const next = emptyData();
-    Object.assign(next.settings, { name, theme, ...(tint && { tint }), weekStart, currency, timeFormat, holidays, hidden, bloom, room, roomStyle, me, gamification, sounds, opening, gentleDays, onboarded, startedOn: deviceToday() });
+    Object.assign(next.settings, { name, theme, ...(tint && { tint }), weekStart, currency, timeFormat, holidays, hidden, bloom, room, roomStyle, me, gamification, sounds, gentleDays, onboarded, startedOn: deviceToday() });
     next.nest = data.nest;
     await replaceData(next);
     setAsking(false);

@@ -22,15 +22,15 @@ export const ROOMS: { id: RoomStyle; label: string; note: string; still: string;
 export const roomOf = (id: RoomStyle) => ROOMS.find((r) => r.id === id)!;
 
 /** Five bedrooms. The things and what they open stay the same in each of them. */
-export function RoomStyles() {
+export function RoomStyles({ strip = false }: { /** One row to slide on a phone. */ strip?: boolean }) {
   const style = useData((d) => d.settings.roomStyle);
   const name = useId();
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="sr-only">Bedroom style</legend>
-      <div className="grid grid-cols-2 gap-3">
+      <div className={strip ? '-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pt-1.5 pb-3 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 landscape:mx-0 landscape:grid landscape:grid-cols-2 landscape:overflow-visible landscape:px-0' : 'grid grid-cols-2 gap-3'}>
         {ROOMS.map((r) => (
-          <label key={r.id} className="relative flex flex-col rounded-card bg-bg p-2.5 text-center shadow-card last:odd:col-span-2 has-checked:bg-soft has-checked:outline-3 has-checked:outline-accent has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-accent">
+          <label key={r.id} className={`relative flex flex-col rounded-card p-2.5 text-center shadow-card ${strip ? 'w-[164px] shrink-0 snap-center scroll-mx-5 bg-paper md:w-auto landscape:w-auto' : 'bg-bg'} last:odd:col-span-2 has-checked:bg-soft has-checked:outline-3 has-checked:outline-accent has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-accent`}>
             <input type="radio" name={name} checked={style === r.id} onChange={() => update((d) => { d.settings.roomStyle = r.id; })} className="absolute inset-0 cursor-pointer appearance-none outline-none" />
             <img src={r.still} alt="" width="900" height="866" loading="lazy" className="mx-auto h-auto w-full max-w-[190px]" />
             <span className="mt-1 font-display text-lg leading-tight">{r.label}</span>

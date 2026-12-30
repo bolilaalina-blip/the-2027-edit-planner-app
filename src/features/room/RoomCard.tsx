@@ -10,6 +10,7 @@ import { calm } from '@/lib/motion';
 import { playOn } from '@/lib/play';
 import { useData } from '@/state/store';
 import { perform, useUi } from '@/state/ui';
+import { whenFree } from './free';
 import { marksOn } from './marks';
 import { RoomPanel } from './RoomPanel';
 import { roomOf, RoomStyles } from './RoomStyles';
@@ -72,9 +73,7 @@ export function RoomCard({ date }: { date: ISODate }) {
 
   useEffect(() => {
     let gone = false;
-    // The room is loaded behind the opening, but built after it: two pictures at once are too much for a phone
-    const clear = new Promise<void>((done) => { if (!useUi.getState().cover) return done(); const stop = useUi.subscribe((u) => { if (!u.cover) { stop(); done(); } }); });
-    void Promise.all([import('./scene'), clear]).then(([{ createRoom }]) => {
+    void Promise.all([import('./scene'), whenFree()]).then(([{ createRoom }]) => {
       if (gone || !canvas.current) return;
       const el = canvas.current;
       room.current = createRoom(el, styleNow.current, saved.current.me, ids, calm(), saved.current.state, {

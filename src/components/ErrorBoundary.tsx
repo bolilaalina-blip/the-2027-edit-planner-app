@@ -16,7 +16,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { broken: 
         <p className="max-w-[46ch]">Your entries are still on this device. Reload to try again. You can also save a backup first.</p>
         <div className="flex flex-wrap gap-2.5">
           <Button onClick={() => { location.hash = '#/today'; location.reload(); }}>Reload</Button>
-          <Button variant="outline" onClick={() => { const t = deviceToday(); void saveText(`the-2027-edit-${t}.json`, toBackup(useStore.getState().data, t)); }}>Save a backup</Button>
+          <Button variant="outline" onClick={() => { const t = deviceToday(); void saveText(`my-2027-${t}.json`, toBackup(useStore.getState().data, t)); }}>Save a backup</Button>
         </div>
       </div>
     );

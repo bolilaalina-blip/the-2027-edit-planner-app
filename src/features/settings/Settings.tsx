@@ -11,7 +11,7 @@ import { RegionOptions, SectionOptions } from './Options';
 import { ThemePicker } from './ThemePicker';
 
 export default function Settings() {
-  const { name, bloom, room, gentleDays, gamification, sounds, opening } = useData((d) => d.settings);
+  const { name, bloom, room, gentleDays, gamification, sounds } = useData((d) => d.settings);
   const level = useData((d) => d.play.level);
   return (
     <>
@@ -25,7 +25,7 @@ export default function Settings() {
           <SectionOptions />
         </Card>
         <Card title="Flower room"><Toggle label="Show my room on Today" checked={room} onChange={(v) => update((d) => { d.settings.room = v; })} /><p className="mt-1 text-sm text-muted">Tap a thing in the room to open its part of the planner. Drag sideways to look around.</p>{room && <div className="mt-4"><RoomStyles /></div>}</Card>
-        <Card title="The opening"><Toggle label="Open my planner with a flower" checked={opening} onChange={(v) => update((d) => { d.settings.opening = v; })} /><p className="mt-1 text-sm text-muted">Once a day, for a few seconds. Every day gives it one more petal.</p><Button variant="outline" className="mt-3" onClick={() => setCover('story')}>Play it again</Button></Card>
+        <Card title="The opening"><p className="text-muted">A year of petals that gathers into a flower. It plays the first time you open the planner.</p><Button variant="outline" className="mt-3" onClick={() => setCover(true)}>Play it again</Button></Card>
         <Card title="Bloom"><Toggle label="Show my flowers" checked={bloom} onChange={(v) => update((d) => { d.settings.bloom = v; })} />
           {bloom && <><Toggle label="Levels, quests and seals" checked={gamification} onChange={(v) => update((d) => { d.settings.gamification = v; })} /><Toggle label="Soft sounds" checked={sounds} onChange={(v) => { update((d) => { d.settings.sounds = v; }); if (v) play('chime'); }} /></>}
           <p className="mt-1 text-sm text-muted">Turn off whatever you do not need. Everything you earned stays safe.</p></Card>
@@ -33,7 +33,7 @@ export default function Settings() {
         <Card title="On your home screen"><HomeScreenPanel /></Card>
         <Card title="Backup"><BackupPanel /></Card>
         <Card title="About">
-          <p className="max-w-[56ch]">The 2027 Edit, by HerPlanToBloom. Version {__APP_VERSION__}. Everything you write stays on this device.</p>
+          <p className="max-w-[56ch]">2027 Planner, by HerPlanToBloom. Version {__APP_VERSION__}. Everything you write stays on this device.</p>
         </Card>
       </div>
     </>

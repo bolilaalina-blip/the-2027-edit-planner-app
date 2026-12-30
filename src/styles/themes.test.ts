@@ -38,3 +38,9 @@ describe.each(THEME_IDS)('the look %s', (id) => {
     }
   });
 });
+
+it('never writes in a see-through colour', () => {
+  // --color-bg and --color-paper are glass: right for a ground, invisible as text. Text on a light pill is text-ground.
+  const files = import.meta.glob<string>('../**/*.tsx', { eager: true, query: '?raw', import: 'default' });
+  expect(Object.entries(files).filter(([, code]) => /[\s"'`](?:text|fill|stroke)-(?:bg|paper)[\s"'`/]/.test(code)).map(([name]) => name)).toEqual([]);
+});

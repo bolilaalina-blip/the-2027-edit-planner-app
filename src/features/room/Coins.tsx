@@ -46,7 +46,7 @@ export function CoinDrop() {
   return (
     <div role="status">
       {drop && (
-        <p key={drop.id} data-coins={drop.n} className="anim-purse flex min-h-12 items-center gap-2 rounded-full bg-ink py-1 pr-5 pl-3 text-bg shadow-float">
+        <p key={drop.id} data-coins={drop.n} className="anim-purse flex min-h-12 items-center gap-2 rounded-full bg-ink py-1 pr-5 pl-3 text-ground shadow-float">
           <span className="relative grid h-8 w-8 place-items-center">
             <Coin size={30} />
             {way && drop.n > 0 && [0, 1, 2].map((i) => <span key={i} aria-hidden="true" className="anim-fly absolute inset-0 grid place-items-center" style={{ ...way, animationDelay: `${i * 90}ms` } as CSSProperties}><Coin size={26} /></span>)}

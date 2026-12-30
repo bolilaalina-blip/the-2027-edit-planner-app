@@ -7,3 +7,13 @@ shop/out
 .env.*
 test-results
 playwright-report
+shop/film/venv
+shop/film/oidn
+shop/film/keys
+shop/film/depth
+shop/film/clips
+shop/film/out
+shop/film/*.png
+shop/film/*.wav
+shop/film/track.json
+shop/film/way.json

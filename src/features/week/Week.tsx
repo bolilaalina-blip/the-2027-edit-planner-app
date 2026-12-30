@@ -30,7 +30,7 @@ export default function Week() {
   const week = useData((d) => d.weeks[key]) ?? BLANK;
   const data = useStore((s) => s.data);
 
-  // On a phone the strip opens on today.
+  // On a phone the strip opens on today. A computer shows four days and, below them, the other three.
   useEffect(() => {
     const el = strip.current?.querySelector<HTMLElement>('[data-today]');
     if (el && strip.current) strip.current.scrollLeft = el.offsetLeft - strip.current.offsetLeft - (strip.current.clientWidth - el.offsetWidth) / 2;
@@ -71,7 +71,7 @@ export default function Week() {
 
       <div className="mb-5 max-w-[640px]"><Field label="Weekly focus" placeholder="If only one thing goes well, let it be…" maxLength={140} value={week.focus} onChange={(e) => write({ focus: e.target.value })} /></div>
 
-      <ol ref={strip} aria-label="Days" tabIndex={0} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pt-1 pb-4 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10 xl:-mx-8 xl:grid xl:grid-cols-7 xl:gap-2 xl:overflow-visible xl:px-0 min-[1600px]:-mx-28">
+      <ol ref={strip} aria-label="Days" tabIndex={0} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pt-1 pb-4 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10 xl:mx-0 xl:grid xl:grid-cols-12 xl:gap-4 xl:overflow-visible xl:px-0 xl:[&>li]:col-span-3 xl:[&>li:nth-child(n+5)]:col-span-4">
         {dates.map((x) => <DayColumn key={x} date={x} today={x === today} data={data} />)}
       </ol>
 

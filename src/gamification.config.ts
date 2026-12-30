@@ -18,8 +18,8 @@ export const PLAY = {
   challengeRestWeeks: 14,
   /** Edits still count towards a week for this long after its Sunday. */
   graceDays: 2,
-  /** Rest tokens arrive by themselves each month and cannot be bought or saved up. */
-  restPerMonth: 2,
+  /** Gentle days, one for every week. They keep every streak: taken by hand, or by themselves on a missed day. */
+  gentlePerMonth: 4,
   /** Full bloom, plus this share of the month's days in balance. */
   goldenShare: 0.66,
   /** Low mood or energy (this value or less) for this many days in a row turns on Low-energy mode. */

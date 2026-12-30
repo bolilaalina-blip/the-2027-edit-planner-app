@@ -19,19 +19,22 @@ This is a web app for the year 2027. It is not a printed planner, and it is not 
 
 WHAT YOU RECEIVE
 
-A 10-page PDF with your personal-use link, a QR code, setup steps for iPhone, iPad, Android and computers, and a short guide to every section. No account to create and no subscription.
+A 14-page PDF with your personal-use link, a QR code, setup steps for iPhone, iPad, Android and computers, and a short guide to every section. No account to create and no subscription.
 
 
 WHAT IS INSIDE
 
 - Today: three priorities, tasks with times and repeats, an hour by hour plan, habits, mood, energy, sleep, water and one line about the day
-- Week: a weekly focus, all seven days side by side on a computer, a short review, and one tap to move unfinished tasks on
+- Week: a weekly focus, the whole week at once on a computer, a short review, and one tap to move unfinished tasks on
 - Month: a calendar with events, a goal, three key results and a monthly reset
-- Year: a greenhouse with twelve flowers, your year in stamps, and a year calendar
+- Year: a greenhouse with twelve flowers, your year in stamps, a year calendar, and one picture of the whole year to save
 - Habits: for every day, chosen weekdays or a few times a week, with gentle days that keep your streak
 - Money: income, spending by category, subscriptions, savings jars and debts
 - Goals: yearly goals split into quarters and months, a vision page, a wheel of life and quarterly reviews
-- Wellbeing: a daily check-in, mood and energy charts, gratitude and a brain dump
+- Wellbeing: a daily check-in, mood and energy charts and gratitude
+- Self care, Home and Letters: evening rituals, a list for every room with ready-made cleaning lists, and sealed letters to yourself
+- Your flower room: five bedroom styles, a figure you can dress, and a little shop where small steps earn coins. Nothing in it costs real money
+- A plus on every page, one search for everything you wrote, and a calendar file with your dates so that your own calendar can remind you
 - Library: a shelf for your books, a watchlist and notes
 - Public holidays for nine countries, or none: Ireland, UK (England and Wales), USA, Canada, Australia, Germany, France, Poland, Ukraine
 
@@ -43,7 +46,7 @@ Small steps feed the flower of the month. It never wilts. If you take a break, i
 
 MAKE IT YOURS
 
-- Four themes from the start, including a dark one, and three more to earn
+- Eleven themes from the start, including a dark one, three more to earn, or a colour of your own
 - Monday or Sunday start, 12 or 24 hour time, your currency sign
 - Hide the sections you do not need
 - Print any month or week on one sheet, A4 or US Letter

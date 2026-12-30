@@ -25,6 +25,9 @@ export const SECTIONS: Section[] = [
   { id: 'settings', path: '/settings', label: 'Settings', icon: 'settings', line: 'Make it yours.' },
 ];
 
+/** Not a section of its own, but a page like the others. */
+export const SEARCH: Section = { id: 'search', path: '/search', label: 'Search', icon: 'notes', line: 'Everything you wrote, in one place.' };
+
 export const BOTTOM_IDS = ['today', 'week', 'month', 'year'];
 export const sectionById = (id: string) => SECTIONS.find((s) => s.id === id)!;
-export const sectionForPath = (path: string) => SECTIONS.find((s) => path === s.path || path.startsWith(`${s.path}/`)) ?? SECTIONS[0]!;
+export const sectionForPath = (path: string) => [...SECTIONS, SEARCH].find((s) => path === s.path || path.startsWith(`${s.path}/`)) ?? SECTIONS[0]!;

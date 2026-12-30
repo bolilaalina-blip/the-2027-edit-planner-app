@@ -1,12 +1,10 @@
 import { FIRST_DAY, LAST_DAY, addDays, clampToYear, daysInMonth, inYear, monthKey, toISO, weekDates, type ISODate } from './dates';
-import type { AppData, Day, Habit } from './model';
+import type { AppData, Day, Habit, SectionId } from './model';
 import { habitsOn, isDone, tasksOn } from './tasks';
 
 type Days = AppData['days'];
 const did = (days: Days, id: string, date: ISODate) => days[date]?.habits.includes(id) ?? false;
 const gentle = (days: Days, date: ISODate) => days[date]?.gentle === true;
-
-export const gentleUsed = (days: Days, month: string) => Object.keys(days).filter((d) => d.startsWith(month) && days[d]!.gentle).length;
 
 /** Dates of a habit's life so far, oldest first. */
 function life(h: Habit, today: ISODate) {
@@ -117,6 +115,31 @@ export function monthTotals(d: AppData, key: string) {
   }
   return { habits, tasks, checkIns };
 }
+
+/** The whole year in numbers. Everything counts what is there, nothing counts what is missing. */
+export function yearTotals(d: AppData) {
+  const months = Array.from({ length: 12 }, (_, i) => ({ m: i + 1, ...monthTotals(d, `2027-${String(i + 1).padStart(2, '0')}`) }));
+  const sum = (k: 'tasks' | 'habits' | 'checkIns') => months.reduce((n, x) => n + x[k], 0);
+  const days = Object.entries(d.days);
+  const { hidden } = d.settings;
+  const on = (s: SectionId) => !hidden.includes(s);
+  const thanks = on('wellbeing') ? days.flatMap(([date, x]) => x.gratitude.filter((t) => t.trim()).map((text) => ({ date, text: text.trim() }))).sort((a, b) => a.date.localeCompare(b.date)) : [];
+  const books = on('library') ? d.library.books.filter((b) => b.status === 'finished' && b.title.trim()).sort((a, b) => (a.finishedOn ?? '').localeCompare(b.finishedOn ?? '')) : [];
+  const habits = on('habits') ? d.habits.map((h) => ({ habit: h, n: days.filter(([, x]) => x.habits.includes(h.id)).length })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n) : [];
+  const best = months.map((x) => ({ m: x.m, n: x.tasks + (on('habits') ? x.habits : 0) })).reduce((a, b) => (b.n > a.n ? b : a));
+  return {
+    tasks: sum('tasks'), habitTicks: on('habits') ? sum('habits') : 0, checkIns: on('wellbeing') ? sum('checkIns') : 0,
+    blooms: d.settings.bloom ? Object.values(d.garden.stages).filter((s) => s === 5).length : 0,
+    habits, books, thanks,
+    goals: on('goals') ? d.goals.filter((g) => g.doneOn) : [],
+    milestones: on('goals') ? d.goals.flatMap((g) => g.milestones).filter((m) => m.doneOn).length : 0,
+    jars: on('money') ? d.money.jars.filter((j) => j.doneOn) : [],
+    saved: on('money') ? d.money.jars.reduce((n, j) => n + j.adds.reduce((a, p) => a + p.cents, 0), 0) : 0,
+    care: on('care') ? Object.entries(d.care.days).filter(([x]) => x.startsWith('2027')).reduce((n, [, x]) => n + x.done.length, 0) : 0,
+    best: best.n > 0 ? best : null,
+  };
+}
+export type YearTotals = ReturnType<typeof yearTotals>;
 
 export const monthRange = (m: number): [ISODate, ISODate] => [toISO(2027, m, 1), toISO(2027, m, daysInMonth(m))];
 export const lastDays = (to: ISODate, n: number) => Array.from({ length: n }, (_, i) => addDays(to, i - n + 1)).filter((d) => d >= FIRST_DAY && d === clampToYear(d));

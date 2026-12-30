@@ -1,5 +1,27 @@
 # QA checklist
 
+## Edition 1.1, step 11: simpler, and easier to reach
+
+Checked on 30 December 2026 in Chromium. `npm test`: 137 of 137. `npm run e2e`: 86 of 86.
+
+| Check | Result |
+|---|---|
+| Levels, seals and days in a row | Only in Garden, habits included. Nothing pops up about them on other pages |
+| The list without dates | One list, "Later" on Today. What was in "Brain dump" is the same list |
+| Gentle days | One kind of pause, four a month. A missed day uses one by itself |
+| Settings | Nine cards that open with a tap; a link leads straight to Backup or Reminders |
+| The plus | On every page except inside a note: a task, an expense, a date, a note |
+| Search | Every section, without hidden ones. A sealed letter is never shown |
+| Reminders | A calendar file (.ics) with dates, tasks, letters, charges and a daily minute, as chosen. The planner itself sends nothing |
+| Ready-made lists for Home | Five lists, no doubles, one Undo |
+| The year in one picture | 1080 by 1920, savings only when switched on |
+| Week on a computer | Two rows, every day wider than 220 px from 1280 px up |
+| Home at 320 px | The room cards were wider than the screen; fixed |
+| The PDF for buyers | 14 pages, no spills; a draft without an address |
+| Edition 1.0 with a full demo year, then this build | All entries identical |
+
+- [ ] The calendar file on a real iPhone and a real Android phone.
+
 ## Edition 1.1, step 10: coins that can be seen
 
 Checked on 30 December 2026 in Chromium. `npm test`: 124 of 124. `npm run e2e`: 78 of 78.
@@ -20,7 +42,7 @@ Checked on 30 December 2026 in Chromium. `npm test`: 123 of 123. `npm run e2e`: 
 
 | Check | Result |
 |---|---|
-| The opening | Only the first time on a device; later days start with the planner. "Play it again" is in Settings |
+| The opening | Only the first time on a device; later days start with the planner. "Play the opening again" is in Settings, under About |
 | The first page: a name, a room, a figure | The room on the stage answers to every choice; all three are kept after a reload |
 | Colours, dates, money and sections | Behind "Colours and more", and in Settings as before |
 | Screens from 320 px to 1440 px, a phone on its side | The title and the button are always in view, nothing moves sideways, axe finds nothing |

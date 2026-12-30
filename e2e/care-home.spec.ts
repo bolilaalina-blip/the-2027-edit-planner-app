@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { open, saved } from './helpers';
+import { open, saved, unfold } from './helpers';
 
 test('a ritual gets time, gets done, and stays', async ({ context }) => {
   const page = await open(context, { path: 'self-care' });
@@ -50,6 +50,7 @@ test('home tasks are added, edited, ticked and started again', async ({ context 
 
 test('a picked colour is there before the page is, and leaves again', async ({ context }) => {
   const page = await open(context, { path: 'settings' });
+  await unfold(page, 'Theme');
   const accent = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
   const own = await accent();
   await page.getByRole('radio', { name: 'Teal' }).check();
@@ -60,6 +61,7 @@ test('a picked colour is there before the page is, and leaves again', async ({ c
   await page.waitForFunction(() => document.documentElement.style.cssText.includes('--accent'));
   await page.locator('main h1').waitFor();
   expect(await accent()).toBe(teal);
+  await unfold(page, 'Theme');
   await page.getByRole('radio', { name: 'Theme’s own' }).check();
   expect(await accent()).toBe(own);
 });

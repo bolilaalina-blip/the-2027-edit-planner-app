@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FLOWERS } from '@/data/flowers';
 import { emptyData, emptyDay, type AppData, type Habit } from './model';
-import { completion, gentleUsed, monthTotals, stampOf, streaks } from './stats';
+import { completion, monthTotals, stampOf, streaks } from './stats';
 
 const habit = (o: Partial<Habit> = {}): Habit => ({ id: 'h', name: 'Walk', icon: 'walk', color: 'rose', days: [0, 1, 2, 3, 4, 5, 6], startedOn: '2027-03-01', ...o });
 const d = (n: number) => `2027-03-${String(n).padStart(2, '0')}`;
@@ -22,7 +22,6 @@ describe('streaks', () => {
   });
   it('passes over gentle days without adding to the count', () => {
     expect(streaks(habit(), data([1, 2, 4], [3]), d(4)).now).toBe(3);
-    expect(gentleUsed(data([], [3, 9]), '2027-03')).toBe(2);
   });
   it('skips weekdays that are not planned', () => {
     // 5 March 2027 is a Friday, 8 March the Monday after.

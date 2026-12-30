@@ -131,15 +131,11 @@ function tend() {
   if (next.settings.sounds) playSound('chime');
 }
 
-/** One card per piece of news. Many seals at once share a card. */
+/** One card per piece of news. Levels and seals are found in the garden, without a card. */
 function newsBetween(a: AppData, b: AppData): Moment[] {
   const news: Moment[] = [];
   for (const m of b.play.golden) if (!a.play.golden.includes(m)) news.push({ kind: 'golden', month: m });
-  if (b.play.level > a.play.level) news.push({ kind: 'level', level: b.play.level });
   for (const k in b.play.challenges) { const c = b.play.challenges[k]!; if (c.doneOn && !a.play.challenges[k]?.doneOn) news.push({ kind: 'challenge', id: c.id, gift: c.gift }); }
-  const seals = Object.keys(b.play.badges).filter((id) => !a.play.badges[id]);
-  if (seals.length > 2) news.push({ kind: 'badges', ids: seals });
-  else for (const id of seals) news.push({ kind: 'badge', id });
   return news;
 }
 

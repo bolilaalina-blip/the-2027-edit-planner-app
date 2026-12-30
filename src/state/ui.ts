@@ -3,14 +3,14 @@ import { create } from 'zustand';
 import type { Act } from '@/lib/acts';
 import { deviceToday } from '@/lib/dates';
 
-export type Moment = { kind: 'badge' | 'challenge'; id: string; gift?: string } | { kind: 'badges'; ids: string[] } | { kind: 'level'; level: number } | { kind: 'golden'; month: string };
+export type Moment = { kind: 'challenge'; id: string; gift?: string } | { kind: 'golden'; month: string };
 
 interface Ui {
   /** The opening is on screen. */
   cover: boolean;
   /** Month key of the postcard on screen. */
   postcard: string | null;
-  /** Seals, levels and other good news, shown one at a time. */
+  /** Good news, shown one at a time. Seals and levels wait quietly in the garden. */
   moments: Moment[];
   /** What the figure in the room plays next. It waits until the room is on screen. */
   act: Act | null;

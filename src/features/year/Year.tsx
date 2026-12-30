@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { Summary } from './Summary';
 import { Greenhouse } from '@/features/garden/Greenhouse';
 import { YearStamps } from '@/features/garden/YearStamps';
 import { Icon } from '@/components/Icon';
@@ -22,11 +23,13 @@ export default function Year() {
   const bloom = useData((d) => d.settings.bloom);
   const options = [...(bloom ? [{ id: 'greenhouse' as const, label: 'Greenhouse' }] : []), { id: 'stamps' as const, label: 'Stamps' }, { id: 'calendar' as const, label: 'Calendar' }];
   const view = options.find((o) => o.id === param)?.id ?? options[0]!.id;
+  if (param === 'summary') return <Summary />;
   return (
     <>
       <PageTitle line={LINES[view]}>Your 2027</PageTitle>
       <div className="mb-5 max-w-[480px] [&_legend]:sr-only"><Segmented label="View" value={view} onChange={(v) => navigate(`/year/${v}`, { replace: true })} options={options} /></div>
       {view === 'greenhouse' ? <Greenhouse /> : view === 'stamps' ? <YearStamps /> : <Calendar />}
+      <Link to="/year/summary" className="mt-6 flex items-center gap-3 rounded-card bg-soft p-4 hover:brightness-97 md:max-w-[480px]"><span className="min-w-0 flex-1"><span className="block font-display text-[21px]">Your year in one picture</span><span className="block text-[15px]">Flowers, books, habits and good things, as far as you are.</span></span><Icon name="right" size={20} /></Link>
     </>
   );
 }

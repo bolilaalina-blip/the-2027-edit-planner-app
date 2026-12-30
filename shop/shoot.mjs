@@ -9,9 +9,11 @@ import { preview } from 'vite';
 import { listing, style } from './listing.mjs';
 
 const here = new URL('.', import.meta.url);
-const demo = JSON.parse(await readFile(new URL('demo-year.json', here), 'utf8'));
+const read = async (name) => JSON.parse(await readFile(new URL(name, here), 'utf8'));
+// The first file is also the test for entries from the first edition, so the newer sections live in a file of their own
+const demo = { ...await read('demo-year.json'), ...await read('demo-extra.json') };
 const SIZES = { phone: [390, 844, 3], tablet: [834, 1112, 2], desktop: [1440, 900, 2] };
-const PAGES = { today: 'today', week: 'week', month: 'month/09', greenhouse: 'year', stamps: 'year/stamps', habits: 'habits', wellbeing: 'wellbeing', garden: 'garden', seals: 'garden/seals', money: 'money', savings: 'money/savings', goals: 'goals', wheel: 'goals/wheel', library: 'library' };
+const PAGES = { today: 'today', week: 'week', month: 'month/09', greenhouse: 'year', stamps: 'year/stamps', habits: 'habits', wellbeing: 'wellbeing', garden: 'garden', seals: 'garden/seals', money: 'money', savings: 'money/savings', goals: 'goals', wheel: 'goals/wheel', library: 'library', care: 'self-care', home: 'home', letters: 'letters', summary: 'year/summary' };
 const out = new URL('out/', here);
 await mkdir(new URL('screens/', out), { recursive: true });
 await mkdir(new URL('listing/', out), { recursive: true });
@@ -40,12 +42,21 @@ async function screens(size, theme, pages = Object.keys(PAGES)) {
   const page = await planner(size, theme);
   for (const name of pages) {
     await page.evaluate((p) => { location.hash = `#/${p}`; }, PAGES[name]);
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(name === 'summary' ? 1500 : 500);
     // News cards are lovely in life and in the way in a picture.
     for (let i = 0; i < 8; i++) { const close = page.locator('[role=status] button[aria-label=Close]').first(); if (!(await close.count())) break; await close.click(); }
     await page.evaluate(() => scrollTo(0, 0));
     await page.waitForTimeout(150);
     await page.screenshot({ path: new URL(`screens/${theme}-${size}-${name}.png`, out).pathname });
+  }
+  // Two sheets that open with a tap, for the buyers' PDF
+  if (size === 'phone' && theme === 'rose') for (const [name, path, button] of [['add', 'today', 'Add something'], ['shop', 'today', /Shop$/]]) {
+    await page.evaluate((p) => { location.hash = `#/${p}`; }, path);
+    await page.waitForTimeout(700);
+    await page.getByRole('button', { name: button }).click();
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: new URL(`screens/${theme}-${size}-${name}.png`, out).pathname });
+    await page.keyboard.press('Escape');
   }
   await page.context().close();
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MonthBloom, monthFlower } from '@/components/garden/MonthBloom';
 import { DECOR } from '@/data/decor';
-import { levelName, playOn } from '@/lib/play';
+import { playOn } from '@/lib/play';
 import { Sheet } from '@/components/Sheet';
 import { Button, Select } from '@/components/ui';
 import { MONTHS } from '@/lib/dates';
@@ -53,13 +53,13 @@ function Postcard({ month, onClose }: { month: number; onClose: () => void }) {
     let live = true;
     let made = '';
     const name = useStore.getState().data.settings.name.trim();
-    const footer = `Grown ${name ? `by ${name}${on ? `, ${levelName(play.level)}` : ''}` : 'with care'}\n2027`;
+    const footer = `Grown ${name ? `by ${name}` : 'with care'}\n2027`;
     drawPostcard(plant.current!.querySelector('svg')!, { month, flower: flower.name, line: flower.line, stats, footer, frame }).then(
       (b) => { if (live) { made = URL.createObjectURL(b); setBlob(b); setUrl(made); } },
       () => live && setFailed(true),
     );
     return () => { live = false; if (made) URL.revokeObjectURL(made); };
-  }, [month, stats, frame, flower.name, flower.line, on, play.level]);
+  }, [month, stats, frame, flower.name, flower.line]);
   const save = async () => {
     if (await saveFile(new File([blob!], `${MONTHS[month - 1]!.toLowerCase()}-${flower.name.toLowerCase().replace(/ /g, '-')}-2027.png`, { type: 'image/png' }))) toast('Postcard ready');
   };

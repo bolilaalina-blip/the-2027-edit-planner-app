@@ -8,10 +8,8 @@ import { challengeById } from '@/data/challenges';
 import { questById } from '@/data/quests';
 import { PLAY } from '@/gamification.config';
 import type { ISODate } from '@/lib/dates';
-import { challengeCount, dayStreak, openBook, swapQuest, tickQuest } from '@/lib/play';
+import { challengeCount, openBook, swapQuest, tickQuest } from '@/lib/play';
 import { update, useStore } from '@/state/store';
-
-export const daysInRow = (n: number) => `${n} ${n === 1 ? 'day' : 'days'} in a row`;
 
 /** Three small ones for today, with the week's challenge below. */
 export function QuestCard({ today }: { today: ISODate }) {
@@ -19,7 +17,6 @@ export function QuestCard({ today }: { today: ISODate }) {
   const day = data.play.quests[today];
   if (!day) return null;
   const book = openBook(data, today);
-  const streak = dayStreak(book).now;
   const easy = data.garden.easy.includes(today);
   const quests = day.ids.map((id) => questById(id)).filter((q) => q !== undefined);
   const open = quests.filter((q) => !day.done.includes(q.id)).length;
@@ -27,7 +24,7 @@ export function QuestCard({ today }: { today: ISODate }) {
   const c = challenge && challengeById(challenge.id);
   const count = challenge?.doneOn ? c!.goal : challengeCount(book, book.monday);
   return (
-    <Card title={easy ? 'One small quest' : 'Today’s quests'} aside={streak > 1 && <span className="text-sm text-muted">{daysInRow(streak)}</span>}>
+    <Card title={easy ? 'One small quest' : 'Today’s quests'}>
       <p className="text-[15px] text-muted">{!open ? 'All done. The flower noticed.' : easy ? 'The last days asked a lot. This is all for today, and only if you like.' : 'Little extras for the flower. Skip any you like.'}</p>
       <ul className="mt-1 divide-y divide-dashed divide-line">
         {quests.map((q) => {

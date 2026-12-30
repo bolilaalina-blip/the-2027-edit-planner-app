@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import type axeCore from 'axe-core';
 import { expect, test, type Page } from '@playwright/test';
-import { open, visit, year } from './helpers';
+import { open, visit, year, unfold } from './helpers';
 
 declare const axe: typeof axeCore;
 const source = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
@@ -73,7 +73,8 @@ test.describe('the opening', () => {
 
   test('settings: it can be played again', async ({ context }) => {
     const page = await open(context, { data: year(), path: 'settings' });
-    await page.getByRole('button', { name: 'Play it again' }).click();
+    await unfold(page, 'About');
+    await page.getByRole('button', { name: 'Play the opening again' }).click();
     await cover(page).getByRole('button', { name: 'Open my planner' }).click();
     await expect(cover(page)).toHaveCount(0);
     await visit(page, 'today');

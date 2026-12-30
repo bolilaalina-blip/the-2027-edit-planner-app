@@ -1,8 +1,9 @@
 import { createRequire } from 'node:module';
 import type axeCore from 'axe-core';
 import { expect, test, type Page } from '@playwright/test';
-import { PAGES, open, visit, year } from './helpers';
+import { PAGES, open, visit, year, unfold } from './helpers';
 
+const FOLDS = ['Theme', 'Name and dates', 'Sections', 'Room', 'Flowers and coins', 'Reminders', 'Backup', 'On your home screen', 'About'];
 declare const axe: typeof axeCore;
 const source = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const audit = (page: Page) => page.evaluate(async () => (await axe.run(document)).violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')}`)));
@@ -12,7 +13,7 @@ for (const [theme, width, tint] of [['cranberry', 390], ['cranberry', 1280], ['m
     const page = await open(context, { data: year({ theme, ...(tint && { tint }) }) });
     await page.setViewportSize({ width, height: 900 });
     await page.addScriptTag({ path: source });
-    for (const p of PAGES) { await visit(page, p); expect(await audit(page), p).toEqual([]); }
+    for (const p of PAGES) { await visit(page, p); if (p === 'settings') for (const card of FOLDS) await unfold(page, card); expect(await audit(page), p).toEqual([]); }
   });
 }
 
@@ -22,6 +23,7 @@ for (const width of [360, 768, 1000, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const p of PAGES) {
       await visit(page, p);
+      if (p === 'settings') for (const card of FOLDS) await unfold(page, card);
       expect(await page.evaluate(() => {
         const out: string[] = document.documentElement.scrollWidth > innerWidth ? ['the page scrolls sideways'] : [];
         for (const e of document.querySelectorAll<HTMLElement>('main *')) {

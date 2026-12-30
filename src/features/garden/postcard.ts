@@ -21,15 +21,7 @@ export async function drawPostcard(plant: SVGSVGElement, { month, flower, line, 
   for (let y = 27; y < H; y += 54) for (let x = 27; x < W; x += 54) { c.beginPath(); c.arc(x, y, 3.4, 0, 7); c.fill(); }
   drawFrame(c, frame, (n) => root.getPropertyValue(n).trim());
 
-  // An image has no access to the page, so its colours are written in as values.
-  const copy = plant.cloneNode(true) as SVGSVGElement;
-  copy.setAttribute('width', '1056');
-  copy.setAttribute('height', '1504');
-  const svg = new XMLSerializer().serializeToString(copy).replace(/var\((--[\w-]+)\)/g, (_, n: string) => v(n));
-  const img = new Image();
-  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  await img.decode();
-  c.drawImage(img, 540 - 292, 270, 584, 832);
+  c.drawImage(await pictureOf(plant, 1056, 1504), 540 - 292, 270, 584, 832);
 
   c.textAlign = 'center';
   const write = (text: string, y: number, font: string, color: string) => { c.font = font; c.fillStyle = v(color); c.fillText(text, W / 2, y, W - 240); };
@@ -49,9 +41,79 @@ export async function drawPostcard(plant: SVGSVGElement, { month, flower, line, 
     c.font = `500 34px ${sans}`; c.fillStyle = v('--text-muted'); c.fillText(label, x, 1622);
   });
   footer.split('\n').forEach((part, i, all) => write(part, 1722 - (all.length - 1 - i) * 46, `500 34px ${sans}`, '--text-muted'));
-  // toBlob waits for the browser to be idle and can hang for seconds, so the picture is encoded directly.
+  return toFile(canvas);
+}
+
+/** An image has no access to the page, so its colours are written in as values. */
+async function pictureOf(plant: SVGSVGElement, w: number, h: number) {
+  const css = getComputedStyle(plant);
+  const copy = plant.cloneNode(true) as SVGSVGElement;
+  copy.setAttribute('width', String(w));
+  copy.setAttribute('height', String(h));
+  const svg = new XMLSerializer().serializeToString(copy).replace(/var\((--[\w-]+)\)/g, (_, n: string) => css.getPropertyValue(n).trim());
+  const img = new Image();
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  await img.decode();
+  return img;
+}
+
+/** toBlob waits for the browser to be idle and can hang for seconds, so the picture is encoded directly. */
+function toFile(canvas: HTMLCanvasElement) {
   const bytes = atob(canvas.toDataURL('image/png').split(',')[1]!);
   return new Blob([Uint8Array.from(bytes, (x) => x.charCodeAt(0))], { type: 'image/png' });
+}
+
+export interface YearCard { over: string; line: string; stats: [string, string][]; footer: string }
+/** The whole year on one card: twelve pots on three shelves of an arched window, and what grew beside them. */
+export async function drawYear(plants: SVGSVGElement[], { over, line, stats, footer }: YearCard): Promise<Blob> {
+  const css = getComputedStyle(plants[0]!);
+  const v = (n: string) => css.getPropertyValue(n).trim();
+  const serif = '"Libre Bodoni Variable", Georgia, serif';
+  const sans = '"Outfit Variable", system-ui, sans-serif';
+  await Promise.all([document.fonts.load(`80px ${serif}`, 'A'), document.fonts.load(`500 40px ${sans}`, 'A')]);
+  const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  const c = canvas.getContext('2d')!;
+  c.fillStyle = v('--bg');
+  c.fillRect(0, 0, W, H);
+  c.fillStyle = v('--dot');
+  for (let y = 27; y < H; y += 54) for (let x = 27; x < W; x += 54) { c.beginPath(); c.arc(x, y, 3.4, 0, 7); c.fill(); }
+
+  c.textAlign = 'center';
+  const write = (text: string, y: number, font: string, color: string, max = W - 200) => { c.font = font; c.fillStyle = v(color); c.fillText(text, W / 2, y, max); };
+  write(over, 150, `500 40px ${sans}`, '--text-muted');
+  write('2027', 372, `250px ${serif}`, '--accent');
+
+  // The window
+  const [left, right, top, floor] = [120, W - 120, 440, 1330];
+  const r = (right - left) / 2;
+  const rise = 150; // a flat arch
+  const arch = () => { c.beginPath(); c.moveTo(left, floor); c.lineTo(left, top + rise); c.ellipse(W / 2, top + rise, r, rise, 0, Math.PI, 0); c.lineTo(right, floor); c.closePath(); };
+  arch(); c.fillStyle = v('--paper'); c.fill();
+  c.save(); arch(); c.clip();
+  c.strokeStyle = v('--line'); c.lineWidth = 3;
+  for (let i = 1; i < 4; i++) { const x = left + (i * (right - left)) / 4; c.beginPath(); c.moveTo(x, top); c.lineTo(x, floor); c.stroke(); }
+  const shelf = [800, 1065, 1330];
+  const [w, h] = [188, 268];
+  const pictures = await Promise.all(plants.map((p) => pictureOf(p, w * 2, h * 2)));
+  shelf.forEach((y) => { c.fillStyle = v('--soft'); c.fillRect(left, y - 16, right - left, 16); });
+  pictures.forEach((img, i) => { const x = left + (((i % 4) + 0.5) * (right - left)) / 4; c.drawImage(img, x - w / 2, shelf[Math.floor(i / 4)]! - 14 - h * 0.955, w, h); });
+  c.restore();
+  arch(); c.strokeStyle = v('--stem'); c.lineWidth = 9; c.stroke();
+
+  const rows = stats.length > 3 ? [stats.slice(0, Math.ceil(stats.length / 2)), stats.slice(Math.ceil(stats.length / 2))] : [stats];
+  rows.forEach((row, j) => row.forEach(([n, label], i) => {
+    const wide = 860 / row.length;
+    const x = W / 2 + (i - (row.length - 1) / 2) * wide;
+    const y = 1452 + j * 150 + (rows.length === 1 ? 70 : 0);
+    c.font = `84px ${serif}`; c.fillStyle = v('--ink'); c.fillText(n, x, y, wide - 24);
+    c.font = `500 34px ${sans}`; c.fillStyle = v('--text-muted'); c.fillText(label, x, y + 50, wide - 16);
+  }));
+  c.strokeStyle = v('--line'); c.lineWidth = 3; c.setLineDash([12, 10]);
+  c.beginPath(); c.moveTo(170, 1700); c.lineTo(W - 170, 1700); c.stroke();
+  c.font = `44px ${serif}`;
+  wrap(c, line, 820).slice(0, 2).forEach((part, i, all) => write(part, 1772 + i * 54 - (all.length > 1 ? 8 : 0), `44px ${serif}`, '--ink'));
+  write(footer, 1878, `500 30px ${sans}`, '--text-muted');
+  return toFile(canvas);
 }
 
 function wrap(c: CanvasRenderingContext2D, text: string, max: number) {

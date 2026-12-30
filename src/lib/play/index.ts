@@ -9,7 +9,7 @@ import { ALL_CARE, award, keysOf, monthDays, type Care, type Source } from '../g
 import type { AppData, Play, Settings } from '../model';
 import { dayStreak, needsEasy, openBook, weakest, type Book } from './book';
 
-export { dayStreak, needsEasy, openBook, weakest } from './book';
+export { dayStreak, kindDays, needsEasy, openBook, weakest } from './book';
 
 /** Without the flowers there is nothing to play with, so both switches count. */
 export const playOn = (s: Settings) => s.bloom && s.gamification;

@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium, expect, test } from '@playwright/test';
-import { PAGES, open, saved, visit, year } from './helpers';
+import { PAGES, open, saved, visit, year, unfold } from './helpers';
 
 test('entries survive closing the browser', async ({ baseURL }) => {
   const folder = mkdtempSync(join(tmpdir(), 'edit-'));
@@ -26,6 +26,7 @@ test('backup, reset, restore: nothing is lost', async ({ context }) => {
     const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save a backup' }).click()]);
     return readFileSync(await file.path(), 'utf8');
   };
+  await unfold(page, 'Backup');
   const before = await backup();
   await page.getByRole('button', { name: 'Reset the year' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Reset the year' }).click();
@@ -40,11 +41,14 @@ test('backup, reset, restore: nothing is lost', async ({ context }) => {
   await visit(page, 'today');
   await expect(page.getByRole('checkbox', { name: 'Send the invoice' })).toHaveCount(0);
   await visit(page, 'settings');
-  await expect(page.getByRole('switch', { name: 'Levels, quests and seals' }).or(page.getByRole('checkbox', { name: 'Levels, quests and seals' }))).not.toBeChecked();
+  await unfold(page, 'Flowers and coins');
+  await expect(page.getByRole('switch', { name: 'Coins, quests and seals' })).not.toBeChecked();
+  await unfold(page, 'Backup');
   await page.getByLabel('Backup file').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(before) });
   await page.getByRole('dialog').getByRole('button', { name: 'Restore' }).click();
   await saved(page);
   await visit(page, 'settings');
+  await unfold(page, 'Backup');
   const parsed = (s: string) => { const { data } = JSON.parse(s) as { data: unknown }; return data; };
   expect(parsed(before)).toBeTruthy();
   expect(parsed(await backup())).toEqual(parsed(before));
@@ -55,7 +59,7 @@ test('switching the game off hides all of it and keeps the flower', async ({ con
   await page.locator('main h1').waitFor();
   for (const p of PAGES.filter((x) => !x.startsWith('garden') && !['kit', 'settings'].includes(x))) {
     await visit(page, p);
-    await expect(page.locator('main'), p).not.toContainText(/quest|gardener level|weekly challenge|\bseals? earned|\bXP\b/i);
+    await expect(page.locator('main'), p).not.toContainText(/\bquests?\b|gardener level|weekly challenge|\bseals? earned|\bXP\b/i);
   }
   await visit(page, 'today');
   await expect(page.getByText(/^Your March/)).toBeVisible();

@@ -29,7 +29,7 @@ function Item({ id, name, note, price, wear }: { id: ThingId | OutfitId; name: s
       <img src={STILL[id]} alt="" width="320" height="320" loading="lazy" className="mx-auto h-auto w-full max-w-[150px]" />
       <span className="mt-1 font-display text-lg leading-tight">{name}</span>
       <span className="mt-0.5 mb-2.5 text-sm text-muted">{note}</span>
-      {!mine && short > 0 && <span className="mt-auto flex min-h-11 items-center justify-center gap-1.5 text-[15px]"><Coin size={22} />{price}<span className="text-muted">, {short} to go</span></span>}
+      {!mine && short > 0 && <span className="mt-auto flex min-h-11 items-center justify-center gap-1.5 text-[15px]"><Coin size={22} /><span>{price}<span className="text-muted">, {short} to go</span></span></span>}
       {!mine && short <= 0 && <Button className={small} onClick={take}>Get it for {price}<span className="sr-only"> coins: {name}</span></Button>}
       {mine && !wear && <Button variant="outline" className={small} onClick={put}>{shown(nest, id) ? 'Put away' : 'Bring back'}<span className="sr-only">: {name}</span></Button>}
       {mine && wear && <Button variant="outline" className={small} disabled={worn} onClick={() => update((d) => { d.settings.me.outfit = id as OutfitId; })}>{worn ? 'On you now' : 'Wear it'}<span className="sr-only">: {name}</span></Button>}

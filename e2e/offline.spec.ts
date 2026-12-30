@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { PAGES, open, saved, visit } from './helpers';
+import { PAGES, open, saved, visit, unfold } from './helpers';
 
 test('every page opens and saves without the internet', async ({ context }) => {
   const page = await open(context, { path: 'settings' });
+  await unfold(page, 'On your home screen');
   await expect(page.getByText('Ready to open without the internet.')).toBeVisible();
   await context.setOffline(true);
   await page.reload();

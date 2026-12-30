@@ -35,7 +35,13 @@ export async function open(context: BrowserContext, { on = '2027-03-10T09:30:00'
 /** Saving waits a moment for the next change. */
 export const saved = (page: Page) => page.waitForTimeout(800);
 
-export const PAGES = ['today', 'week', 'month', 'year', 'year/stamps', 'year/calendar', 'habits', 'wellbeing', 'self-care', 'home', 'letters', 'garden', 'garden/seals', 'garden/collection', 'money', 'money/savings', 'money/year', 'goals', 'goals/goal/g1', 'goals/vision', 'goals/wheel', 'goals/reviews', 'goals/reviews/year', 'library', 'library/watchlist', 'library/notes', 'library/notes/n1', 'settings', 'kit'];
+/** Opens a folded card in Settings. */
+export async function unfold(page: Page, name: string) {
+  const card = page.getByRole('main').getByRole('button', { name: new RegExp(`^${name}`), expanded: false });
+  if (await card.or(page.getByRole('main').getByRole('button', { name: new RegExp(`^${name}`), expanded: true })).first().getAttribute('aria-expanded') === 'false') await card.click();
+}
+
+export const PAGES = ['today', 'week', 'month', 'year', 'year/stamps', 'year/calendar', 'year/summary', 'search', 'habits', 'wellbeing', 'self-care', 'home', 'letters', 'garden', 'garden/seals', 'garden/collection', 'money', 'money/savings', 'money/year', 'goals', 'goals/goal/g1', 'goals/vision', 'goals/wheel', 'goals/reviews', 'goals/reviews/year', 'library', 'library/watchlist', 'library/notes', 'library/notes/n1', 'settings', 'kit'];
 export async function visit(page: Page, path: string) {
   await page.evaluate((p) => { location.hash = `#/${p}`; }, path);
   await page.waitForFunction((p) => location.hash === `#/${p}`, path);

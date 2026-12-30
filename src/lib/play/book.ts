@@ -51,23 +51,29 @@ export function openBook(d: AppData, today: ISODate) {
 export type Book = ReturnType<typeof openBook>;
 
 /**
- * Days in a row. A gap is bridged by gentle days first, then by the month's rest tokens. A gap that is
- * too long to bridge costs no tokens. Today never breaks a streak.
+ * Days in a row. A missed day is a gentle one as long as the month has some left; those taken by hand come
+ * out of the same few. A gap that is too long to bridge costs none. Today never breaks a streak.
  */
 export function dayStreak(b: Book) {
-  const spent: Record<string, number> = {};
+  const taken: Record<string, number> = {};
+  for (const x in b.d.days) if (b.d.days[x]!.gentle) { const m = monthKey(x); taken[m] = (taken[m] ?? 0) + 1; }
+  const left = (m: string) => Math.max(0, PLAY.gentlePerMonth - (taken[m] ?? 0));
+  /** Missed days that became gentle by themselves. */
+  const missed: ISODate[] = [];
   let now = 0;
   let best = 0;
   let previous: ISODate | null = null;
   const bridge = (from: ISODate, to: ISODate) => {
+    const gap: ISODate[] = [];
     const need: Record<string, number> = {};
     let n = 0;
     for (let x = from; x < to; x = addDays(x, 1)) {
       if (++n > 40) return false;
-      if (!b.day(x).gentle) { const m = monthKey(x); need[m] = (need[m] ?? 0) + 1; }
+      if (!b.day(x).gentle) { const m = monthKey(x); need[m] = (need[m] ?? 0) + 1; gap.push(x); }
     }
-    if (Object.entries(need).some(([m, c]) => (spent[m] ?? 0) + c > PLAY.restPerMonth)) return false;
-    for (const [m, c] of Object.entries(need)) spent[m] = (spent[m] ?? 0) + c;
+    if (Object.entries(need).some(([m, c]) => c > left(m))) return false;
+    for (const [m, c] of Object.entries(need)) taken[m] = (taken[m] ?? 0) + c;
+    missed.push(...gap);
     return true;
   };
   for (const date of b.active) {
@@ -77,7 +83,14 @@ export function dayStreak(b: Book) {
     previous = date;
   }
   if (previous && previous < b.today && !bridge(addDays(previous, 1), b.today)) now = 0;
-  return { now, best, restLeft: PLAY.restPerMonth - (spent[monthKey(b.today)] ?? 0) };
+  return { now, best, gentleLeft: left(monthKey(b.today)), missed };
+}
+
+/** The days as habits see them: a missed day that became gentle pauses them, too. */
+export function kindDays(b: Book): AppData['days'] {
+  const { missed } = dayStreak(b);
+  if (!missed.length) return b.d.days;
+  return { ...b.d.days, ...Object.fromEntries(missed.map((x) => [x, { ...b.day(x), gentle: true }])) };
 }
 
 /** Three days in a row of low mood or energy, ending today or yesterday when today is still empty. */

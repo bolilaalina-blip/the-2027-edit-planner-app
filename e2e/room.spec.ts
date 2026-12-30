@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { open, saved } from './helpers';
+import { open, saved, unfold } from './helpers';
 
 const room = (page: Page) => page.getByRole('region', { name: 'My room' });
 const dot = (page: Page, name: string) => room(page).getByRole('button', { name, exact: true });
@@ -56,6 +56,7 @@ test('hidden sections leave the room, and the room can be switched off', async (
   await page.getByRole('link', { name: 'Next day' }).click();
   await expect(room(page)).toHaveCount(0); // only today has the room
   await page.goto('./#/settings');
+  await unfold(page, 'Room');
   await page.getByRole('switch', { name: 'Show my room on Today' }).click();
   await saved(page);
   await page.goto('./#/today');
@@ -88,6 +89,7 @@ test('the bedroom style can be changed, and stays', async ({ context }) => {
   await page.reload();
   await expect(room(page).getByRole('button', { name: 'Style: Japanese' })).toBeVisible();
   await page.goto('./#/settings');
+  await unfold(page, 'Room');
   await expect(page.getByRole('radio', { name: 'Japanese' })).toBeChecked();
 });
 

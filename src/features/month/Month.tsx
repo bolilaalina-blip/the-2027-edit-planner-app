@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { Check, CheckLine } from '@/components/Check';
 import { Icon } from '@/components/Icon';
@@ -15,6 +15,7 @@ import { stepsIn } from '@/lib/goals';
 import { stageOf } from '@/lib/growth';
 import { monthMoney } from '@/lib/money';
 import { emptyMonth, newId, type CalendarEvent, type Month as MonthData } from '@/lib/model';
+import { kindDays, openBook } from '@/lib/play';
 import { completion, monthRange } from '@/lib/stats';
 import { eventsOn, tasksOn } from '@/lib/tasks';
 import { monthIn, update, useData, useStore } from '@/state/store';
@@ -31,7 +32,11 @@ export default function Month() {
   const events = useData((d) => d.events);
   const tasks = useData((d) => d.tasks);
   const habits = useData((d) => d.habits);
-  const allDays = useData((d) => d.days);
+  const everything = useStore((s) => s.data);
+  const { days: made, garden: grown } = everything;
+  // A missed day that became gentle pauses the habits here as well
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const allDays = useMemo(() => kindDays(openBook(everything, clampToYear(today))), [made, grown, today]);
   const garden = useData((d) => d.garden);
   const [sheet, setSheet] = useState<{ event?: CalendarEvent } | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);

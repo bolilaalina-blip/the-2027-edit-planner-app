@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import type axeCore from 'axe-core';
 import { expect, test, type Page } from '@playwright/test';
-import { open, saved, visit } from './helpers';
+import { open, saved, visit, unfold } from './helpers';
 
 declare const axe: typeof axeCore;
 const source = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
@@ -38,6 +38,7 @@ test.describe('the first page', () => {
     await expect(page.locator('main h1')).toContainText('Anna');
     await expect(setup(page)).toHaveCount(0);
     await visit(page, 'settings');
+    await unfold(page, 'Room');
     await expect(page.getByRole('radio', { name: /^Japanese/ })).toBeChecked();
     expect(errors).toEqual([]);
   });
@@ -79,6 +80,7 @@ test.describe('the first page', () => {
     await setup(page).getByRole('button', { name: 'Skip' }).click();
     await expect(page.locator('main h1')).toBeVisible();
     await visit(page, 'settings');
+    await unfold(page, 'Name and dates');
     await expect(page.getByLabel('Currency')).toHaveValue('$');
   });
 

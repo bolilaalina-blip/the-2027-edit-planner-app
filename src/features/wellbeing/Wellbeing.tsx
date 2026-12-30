@@ -1,7 +1,7 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router';
 import { PageTitle } from '@/components/PageTitle';
 import { Card, IconButton, Lines, Segmented } from '@/components/ui';
-import { LaterCard } from '@/features/tasks/LaterCard';
 import { CheckInCard, ENERGY, MOODS } from '@/features/today/CheckInCard';
 import { FIRST_DAY, LAST_DAY, MONTHS, WEEKDAYS, addDays, clampToYear, deviceToday, formatShort, parts, weekday } from '@/lib/dates';
 import { award } from '@/lib/growth';
@@ -16,7 +16,9 @@ const PROMPTS = ['Something small', 'Someone', 'Something about you'];
 
 export default function Wellbeing() {
   const today = clampToYear(useDeviceToday());
-  const [date, setDate] = useState(today);
+  // Search can lead to another day
+  const asked = (useLocation().state as { date?: string } | null)?.date;
+  const [date, setDate] = useState(asked && asked <= today ? asked : today);
   const [span, setSpan] = useState<'7' | '30'>('7');
   const days = useData((d) => d.days);
   const day = days[date];
@@ -82,7 +84,6 @@ export default function Wellbeing() {
               {averages.map(([label, v, unit]) => <div key={label}><dt className="text-[13px] text-muted">{label}</dt><dd><span className="font-display text-2xl">{v === null ? '–' : Math.round(v * 10) / 10}</span> <span className="text-[13px] text-muted">{v === null ? 'no entries' : unit}</span></dd></div>)}
             </dl>
           </Card>
-          <LaterCard date={today} title="Brain dump" />
         </div>
       </div>
       <p className="mt-6 text-sm text-muted">This is a personal journal, not medical advice.</p>

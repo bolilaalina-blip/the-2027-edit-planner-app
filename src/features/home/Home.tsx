@@ -7,6 +7,7 @@ import { PageTitle } from '@/components/PageTitle';
 import { Sheet } from '@/components/Sheet';
 import { Button, Field, QuickAdd, Select } from '@/components/ui';
 import { ROOMS } from '@/data/rooms';
+import { HomeSets } from './HomeSets';
 import { deviceToday } from '@/lib/dates';
 import { actForHome } from '@/lib/acts';
 import { countOf, startAgain, tickHome } from '@/lib/home';
@@ -19,15 +20,19 @@ const add = (text: string, area: RoomId) => update((d) => { d.home.tasks.push({ 
 export default function Home() {
   const tasks = useData((d) => d.home.tasks);
   const [open, setOpen] = useState<HomeTask | 'new' | null>(null);
+  const [started] = useState(tasks.length > 0); // the page keeps its order while it is open
   return (
     <>
       <div className="flex items-start justify-between gap-3">
         <PageTitle line="One corner at a time.">Home</PageTitle>
         <Button className="shrink-0" onClick={() => setOpen('new')}><Icon name="plus" size={18} />Add a task</Button>
       </div>
-      <div className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      {/* The first visit begins with them; later they wait below the rooms */}
+      {!started && <HomeSets tasks={tasks} />}
+      <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {ROOMS.map((r) => <Room key={r.id} room={r} tasks={tasks.filter((t) => t.area === r.id)} onOpen={setOpen} />)}
       </div>
+      {started && <HomeSets tasks={tasks} />}
       {open && <HomeSheet task={open === 'new' ? undefined : open} onClose={() => setOpen(null)} />}
     </>
   );

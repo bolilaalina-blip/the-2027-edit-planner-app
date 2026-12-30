@@ -36,7 +36,7 @@ const ask = (q, a) => `<div style="padding:7px 0"><h3>${q}</h3><p>${a}</p></div>
 const ask2 = (q, a) => `<div style="padding:6px 16px 0"><h3>${q}</h3><p>${a}</p></div>`;
 const flower = (m, style) => `<div class="flower" style="${style}">${flowers[m - 1]}</div>`;
 const shot = async (name, size) => `<img class="phone" style="${size}" alt="" src="data:image/png;base64,${(await readFile(new URL(`out/screens/rose-phone-${name}.png`, here))).toString('base64')}">`;
-const half = async (name, title, list) => `<div class="half">${await shot(name, 'width:44mm;height:76mm')}<div><h2>${title}</h2><ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul></div></div>`;
+const half = async (name, title, list, from = 'top') => `<div class="half">${await shot(name, `width:44mm;height:76mm;object-position:${from}`)}<div><h2>${title}</h2><ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul></div></div>`;
 const button = `<a class="button" href="${address ?? '#'}">Open my planner</a>`;
 
 const html = `<!doctype html><html lang="en" data-look="rose"><head><title>2027 Planner: your planner link</title><link rel="stylesheet" href="${url}assets/${css}"><style>
@@ -79,34 +79,48 @@ const html = `<!doctype html><html lang="en" data-look="rose"><head><title>2027 
    ${steps('Tasks', ['Type a task and press Enter or the plus.', 'Tap its text to add a time, a priority, a repeat or another date.', 'Tap the box to tick it.'])}
    ${ask2('Top 3', 'The three things that matter most today. One is plenty.')}
    ${ask2('Hour by hour', 'Open it and tap an hour to block time for work, sport or dinner.')}
-   ${ask2('Later', 'Thoughts without a date wait here. Tap one to give it a day.')}
+   ${ask2('Later', 'Too much in your head? Write it down here, without a date. Tap a thought to give it a day.')}
    ${ask2('How are you?', 'Mood, energy, water, sleep and movement, in a few taps.')}
-   ${ask2('Another day', 'Use the arrows at the top to look back or plan ahead.')}${flower(10, 'right:12mm;bottom:15mm;width:38mm')}${flower(9, 'right:52mm;bottom:15mm;width:36mm')}`,
+   ${ask2('Another day', 'Use the arrows at the top to look back or plan ahead.')}${flower(8, 'right:12mm;bottom:15mm;width:36mm')}${flower(7, 'right:51mm;bottom:15mm;width:33mm')}`,
+  `<h1>Add it, find it, hear about it</h1>
+   ${await half('add', 'The round plus', ['It waits on every page. Type a <b>task</b> and choose Today, Tomorrow or Later.', 'The same button adds an <b>expense</b>, a <b>date</b> or a <b>note</b>.'], 'bottom')}
+   ${steps('Search', ['Open <b>More</b> and tap <b>Search everything</b>. On a computer it is at the top of the menu.', 'Type a name or the beginning of a word. It looks through everything you wrote.'])}
+   ${steps('Reminders', ['Open <b>Settings</b>, then <b>Reminders</b>. Choose what your calendar should ring for and tap <b>Save the calendar file</b>.', 'Open the file and add it to your calendar. On an iPhone, share it to Mail, send it to yourself and tap it there.', 'After changes, save the file again.'])}`,
   `<h1>See what is ahead</h1>
-   ${await half('week', 'Week', ['Write one <b>weekly focus</b> at the top.', 'Swipe to see all seven days. On a computer they stand side by side.', 'Add a task under any day.', '<b>Move unfinished to next week</b> carries open tasks on.', 'Finish with the short <b>weekly review</b>.'])}
+   ${await half('week', 'Week', ['Write one <b>weekly focus</b> at the top.', 'Swipe to see all seven days. A computer shows the whole week at once.', 'Add a task under any day.', '<b>Move unfinished to next week</b> carries open tasks on.', 'Finish with the short <b>weekly review</b>.'])}
    ${await half('month', 'Month', ['Tap <b>Add a date</b> for birthdays, trips and deadlines.', 'Set one goal and up to three key results.', 'Close the month with <b>Monthly reset</b>.', 'Tap <b>Print</b> for a paper copy.'])}`,
   `<h1>Grow your flowers</h1>
-   ${await half('habits', 'Habits', ['Start with a ready idea or tap <b>New habit</b>.', 'Choose every day, set days or a few times a week.', 'Tap a day to mark it.', 'Need a pause? <b>Take one today</b> gives you a gentle day and keeps your streaks.'])}
-   ${await half('greenhouse', 'Year and Garden', ['Each month has its own flower. Tasks are its <b>water</b>, habits its <b>sun</b>, check-ins and reviews its <b>food</b>.', 'It never wilts. After a break it waits for you.', 'Find all twelve in <b>Year</b>, and seals, pots and themes in <b>Garden</b>.', 'Prefer it plain? Turn it off in <b>Settings</b>.'])}`,
+   ${await half('habits', 'Habits', ['Start with a ready idea or tap <b>New habit</b>.', 'Choose every day, set days or a few times a week.', 'Tap a day to mark it.', 'You have four <b>gentle days</b> a month. Take one when you need a pause. Miss a day, and one steps in by itself.'])}
+   ${await half('greenhouse', 'Year and Garden', ['Each month has its own flower. Tasks are its <b>water</b>, habits its <b>sun</b>, check-ins and reviews its <b>food</b>.', 'It never wilts. After a break it waits for you.', 'Find all twelve in <b>Year</b>. Levels, seals and days in a row live in <b>Garden</b>.', 'Prefer it plain? Turn it off in <b>Settings</b>, under <b>Flowers and coins</b>.'])}`,
+  `<h1>Your flower room</h1>
+   ${await half('today', 'The room', ['It is at the top of <b>Today</b>. Drag sideways to look around.', 'Every dot opens a part of the planner: the desk your tasks, the shelf your books.', 'Tap <b>Style</b> to choose one of five bedrooms.', 'Open the mirror to change hair, clothes and glasses.'])}
+   ${await half('shop', 'Coins and the little shop', ['Finished tasks, habits, rituals and chores bring <b>coins</b>.', 'Tap <b>Shop</b> on the room to spend them on lamps, furniture, clothes or a cat.', 'Coins are never taken away when you miss a day.', 'Nothing in the shop costs real money.'])}`,
   `<h1>Money and big plans</h1>
    ${await half('money', 'Money', ['Tap <b>Add</b> and type the amount. Choose a category and save.', 'Set a <b>spending plan</b> for the month.', 'Add subscriptions once and they count by themselves.', 'Open <b>Savings</b> to make a jar for a trip or a rainy day.'])}
    ${await half('goals', 'Goals', ['Add a goal and open it.', 'Give each quarter a <b>milestone</b> and cut it into <b>steps</b>.', 'Give a step a month and it shows up in Month.', 'See <b>Vision</b>, <b>Wheel</b> and <b>Reviews</b> for the bigger picture.'])}`,
   `<h1>A little time for you</h1>
-   ${await half('wellbeing', 'Wellbeing', ['Check in once a day. The charts draw themselves.', 'Write down <b>three good things</b>.', 'Too much in your head? Put it in <b>Brain dump</b>.'])}
+   ${await half('wellbeing', 'Wellbeing', ['Check in once a day. The charts draw themselves.', 'Write down <b>three good things</b>.', 'Note what drained you and what filled you.'])}
+   ${await half('care', 'Self care', ['Small rituals for the evening: slow coffee, a candle, a walk.', 'Set one aside for today and tick it when it is done.', 'Change them, or add your own.'])}`,
+  `<h1>Home and books</h1>
+   ${await half('home', 'Home', ['Add a task to a room, or start with a <b>ready-made list</b>: weekly reset, guests in an hour, spring clean, before a trip, moving home.', 'Untick what you do not need before you add it.', 'When a room is done, <b>Start again</b> opens it for the next round.'])}
    ${await half('library', 'Library', ['Add a book under <b>Want to read</b>.', 'Move the slider while you read.', 'Finished books stand on your shelf. Choose the colour of the spine.', 'Films and series go to <b>Watchlist</b>, everything else to <b>Notes</b>.'])}`,
+  `<h1>From this year to later</h1>
+   ${await half('summary', 'Your year in one picture', ['Open <b>Year</b> and tap <b>Your year in one picture</b>: twelve flowers, books, habits and good things.', 'It grows with every day. In December, Today invites you to look back.', 'Tap <b>Save the picture</b> to keep or share it. Your savings stay out of it unless you switch them on.'], '50% 38%')}
+   ${await half('letters', 'Letters', ['Write to yourself and choose the day the letter may be opened.', 'Until then it stays sealed. On its day it waits for you on <b>Today</b>.'])}`,
   `<h1>Keep your pages safe</h1><p class="lead">Everything you write stays on your device. It is not sent anywhere, so nobody can bring it back for you.</p>
-   ${steps('Save a backup once a month', ['Open <b>Settings</b> and find <b>Backup</b>.', 'Tap <b>Save a backup</b> and keep the file in your cloud folder or email.', 'On a new device, open the planner, tap <b>Restore a backup</b> and choose the file.'])}
+   ${steps('Save a backup once a month', ['Open <b>Settings</b> and tap <b>Backup</b>.', 'Tap <b>Save a backup</b> and keep the file in your cloud folder or email.', 'On a new device, open the planner, tap <b>Restore a backup</b> and choose the file.'])}
    <section><h2>Good to know</h2><p>Phone and tablet do not sync. Choose one as your main planner, or carry a backup file across.</p><p style="margin-top:6px">Clearing browser data also clears the planner. Save a backup before you do.</p><p style="margin-top:6px">Private windows forget everything when they close.</p></section>
    ${flower(6, 'right:12mm;bottom:15mm;width:38mm')}${flower(1, 'left:14mm;bottom:15mm;width:36mm')}${flower(5, 'left:55mm;bottom:15mm;width:37mm')}`,
   `<h1>Small questions</h1><p class="lead">Your first page can be one line. The rest will come.</p>
    <section>${ask('When can I start?', 'Today. You can plan ahead at any time, and the first flower starts to grow on 1 January 2027.')}
    ${ask('Can I open it in GoodNotes?', 'No. The planner is a small app in your browser, so you type and tap instead of writing with a pencil.')}
    ${ask('My pages are empty. What happened?', 'Most often the planner was opened in another browser or from another icon. Go back to the first one, or restore your backup.')}
+   ${ask('Can I change the colours?', 'Yes. Open <b>Settings</b>, then <b>Theme</b>: eleven looks from the start, three more to earn, or a colour of your own.')}
    ${ask('Can I print it?', 'Yes. Month and Week have a Print button, and each fits on one sheet.')}
-   ${ask('Is it too much for me?', 'Hide any section in Settings. You can bring it back later with everything you wrote.')}
+   ${ask('Is it too much for me?', 'Hide any part under <b>Settings</b>, <b>Sections</b>. You can bring it back later with everything you wrote.')}
    ${ask('Something does not work.', 'Send me a message on Etsy. Say which device and browser you use, and I will help.')}</section>
    <p style="margin-top:10px;font-size:11.5px;color:var(--text-muted)">For your personal use. Please do not share or resell the link. The money pages are for personal tracking and not financial advice. The wellbeing pages are a personal journal and not medical advice.</p>`,
-].map((body, i) => `<div class="sheet">${address ? '' : '<p class="draft">DRAFT, the link is not set yet</p>'}${body}<p class="foot"><span>2027 Planner</span><span>${i + 1} of 10</span></p></div>`).join('')}</body></html>`;
+].map((body, i, all) => `<div class="sheet">${address ? '' : '<p class="draft">DRAFT, the link is not set yet</p>'}${body}<p class="foot"><span>2027 Planner</span><span>${i + 1} of ${all.length}</span></p></div>`).join('')}</body></html>`;
 
 await page.setContent(html, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);

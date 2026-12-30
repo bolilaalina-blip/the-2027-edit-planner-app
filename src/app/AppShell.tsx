@@ -1,8 +1,10 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
+import { Icon } from '@/components/Icon';
 import { Picture } from '@/components/Picture';
 import { Sheet } from '@/components/Sheet';
 import { BOTTOM_IDS, SECTIONS, sectionById, sectionForPath } from '@/data/sections';
+import { AddButton } from '@/features/add/AddButton';
 import { Cover } from '@/features/cover/Cover';
 import { BloomDay } from '@/features/garden/BloomDay';
 import { Moments } from '@/features/garden/Moments';
@@ -48,6 +50,7 @@ export function AppShell() {
         <nav aria-label="Sections" className="hidden bg-side text-on-side [--ink:var(--on-side)] [--tone:var(--on-side)] lg:block">
           <div className="sticky top-0 flex h-dvh flex-col overflow-y-auto px-3.5 py-5">
             <button type="button" onClick={() => setCover(true)} aria-label="2027, back to the cover" className="mb-3 min-h-11 px-4 text-left font-display text-2xl font-medium">2027</button>
+            <NavLink to="/search" className={({ isActive }) => `mb-2 flex min-h-11 items-center gap-3 rounded-full border border-on-side/35 px-4 ${isActive ? 'bg-pill font-medium text-on-pill' : 'hover:bg-on-side/12'}`}><Icon name="search" size={20} />Search</NavLink>
             <ul className="flex flex-1 flex-col gap-1">
               {visible.map((s) => (
                 <li key={s.id} className="last:mt-auto">
@@ -77,6 +80,7 @@ export function AppShell() {
       </nav>
 
       <Sheet open={more} onClose={() => setMore(false)} title="More">
+        <NavLink to="/search" onClick={() => setMore(false)} className="mb-2.5 flex min-h-13 items-center gap-3 rounded-full border border-control px-4 text-muted aria-[current=page]:bg-soft aria-[current=page]:text-ink"><Icon name="search" size={20} />Search everything</NavLink>
         <ul className="grid grid-cols-2 gap-2.5">
           {extra.map((s) => (
             <li key={s.id} className="last:odd:col-span-2">
@@ -86,6 +90,7 @@ export function AppShell() {
         </ul>
       </Sheet>
 
+      <AddButton hidden={blocked} />
       {!onboarded && <Onboarding hidden={cover} />}
       {cover && <Cover onOpened={() => setCover(false)} />}
       {!blocked && <BloomDay />}

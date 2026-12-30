@@ -16,7 +16,7 @@ const EVEN = ['Water, sun and food, all in good measure. Keep the same easy pace
 /** The week that Sunday closes. On other days, the one before. */
 export const reportMonday = (today: ISODate) => addDays(weekDates(today, 'mon')[0]!, weekday(today) === 6 ? 0 : -7);
 
-export function Report({ monday }: { monday: ISODate }) {
+export function Report({ monday, level = false }: { monday: ISODate; level?: boolean }) {
   const data = useStore((s) => s.data);
   const dates = weekDates(monday, 'mon').filter(inYear);
   const b = openBook(data, dates.at(-1)!);
@@ -40,7 +40,7 @@ export function Report({ monday }: { monday: ISODate }) {
         ))}
       </ul>
       <p className="mt-3 max-w-[56ch]">{tip}</p>
-      <p className="mt-2 text-sm text-muted">{next ? `${levelName(levelFor(xp))}, on the way to ${next.name}.` : 'Bloom Keeper. The whole garden is yours.'}</p>
+      {level && <p className="mt-2 text-sm text-muted">{next ? `${levelName(levelFor(xp))}, on the way to ${next.name}.` : 'Bloom Keeper. The whole garden is yours.'}</p>}
     </Card>
   );
 }

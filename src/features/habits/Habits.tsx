@@ -1,14 +1,15 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { PageTitle } from '@/components/PageTitle';
 import { Button, Card, IconButton, Segmented } from '@/components/ui';
 import { HABIT_TEMPLATES } from '@/data/habitTemplates';
 import { HabitPicture, toggleHabit } from '@/features/today/HabitTiles';
-import { FIRST_DAY, LAST_DAY, MONTHS, WEEKDAYS, addDays, clampToYear, formatShort, inYear, leadingBlanks, monthKey, parts, toISO, weekDates, type ISODate } from '@/lib/dates';
-import { newId, type Habit } from '@/lib/model';
-import { completion, gentleUsed, monthRange, streaks } from '@/lib/stats';
+import { FIRST_DAY, LAST_DAY, MONTHS, WEEKDAYS, addDays, clampToYear, formatShort, inYear, leadingBlanks, parts, toISO, weekDates, type ISODate } from '@/lib/dates';
+import { newId, type AppData, type Habit } from '@/lib/model';
+import { dayStreak, kindDays, openBook } from '@/lib/play';
+import { completion, monthRange } from '@/lib/stats';
 import { habitsOn } from '@/lib/tasks';
-import { dayIn, update, useData } from '@/state/store';
+import { dayIn, update, useData, useStore } from '@/state/store';
 import { toast, useDeviceToday } from '@/state/ui';
 import { HabitSheet } from './HabitSheet';
 
@@ -18,6 +19,11 @@ export default function Habits() {
   const device = useDeviceToday();
   const today = clampToYear(device);
   const all = useData((d) => d.habits);
+  const data = useStore((s) => s.data);
+  const { days, garden } = data;
+  // Read again only when a day or the ledger changes
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const kind = useMemo(() => { const b = openBook(data, today); return { days: kindDays(b), left: dayStreak(b).gentleLeft }; }, [days, garden, today]);
   const [view, setView] = useState<'week' | 'month'>('week');
   const [at, setAt] = useState(today);
   const start = useData((d) => d.settings.weekStart);
@@ -37,7 +43,7 @@ export default function Habits() {
       <PageTitle line="Small steps count.">Habits</PageTitle>
       {active.length > 0 && (
         <>
-          <GentleDay today={today} started={device >= FIRST_DAY} />
+          <GentleDay today={today} left={kind.left} started={device >= FIRST_DAY} />
           <div className="mt-5 mb-4 flex flex-wrap items-end justify-between gap-3">
             <div className="flex items-center gap-1">
               <IconButton label={`Previous ${view}`} icon="left" disabled={first === FIRST_DAY} onClick={() => go(-1)} className="-ml-3" />
@@ -47,7 +53,7 @@ export default function Habits() {
             <div className="w-full sm:w-56 [&_legend]:sr-only"><Segmented label="Show" value={view} onChange={setView} options={[{ id: 'week', label: 'Week' }, { id: 'month', label: 'Month' }]} /></div>
           </div>
           <ul className="grid items-start gap-4 md:grid-cols-2 lg:gap-5">
-            {active.map((h) => <li key={h.id}><HabitCard h={h} dates={dates} view={view} today={today} device={device} onEdit={() => setEditing(h)} /></li>)}
+            {active.map((h) => <li key={h.id}><HabitCard h={h} days={kind.days} dates={dates} view={view} today={today} device={device} onEdit={() => setEditing(h)} /></li>)}
           </ul>
         </>
       )}
@@ -88,12 +94,10 @@ export default function Habits() {
   );
 }
 
-function GentleDay({ today, started }: { today: ISODate; started: boolean }) {
-  const days = useData((d) => d.days);
-  const limit = useData((d) => d.settings.gentleDays);
-  const on = days[today]?.gentle === true;
-  const left = limit - gentleUsed(days, monthKey(today));
-  const text = on ? 'Today is a gentle day. Your streaks are safe.' : left > 0 ? `Need a pause? ${left === 1 ? 'One gentle day' : 'Two gentle days'} left this month. Your streaks stay.` : 'Your gentle days for this month are used. Next month brings new ones.';
+/** One kind of pause: taken here, or by itself when a day is missed. */
+function GentleDay({ today, left, started }: { today: ISODate; left: number; started: boolean }) {
+  const on = useData((d) => d.days[today]?.gentle === true);
+  const text = on ? 'Today is a gentle day. Nothing is missed.' : left > 0 ? `Need a pause? You have ${left} gentle ${left === 1 ? 'day' : 'days'} left this month. Miss a day, and one steps in by itself.` : 'Your gentle days for this month are used. Next month brings new ones.';
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-card bg-soft px-4 py-2.5">
       <p className="min-w-0 flex-[1_1_220px]">{text}</p>
@@ -102,10 +106,8 @@ function GentleDay({ today, started }: { today: ISODate; started: boolean }) {
   );
 }
 
-function HabitCard({ h, dates, view, today, device, onEdit }: { h: Habit; dates: ISODate[]; view: 'week' | 'month'; today: ISODate; device: ISODate; onEdit: () => void }) {
-  const days = useData((d) => d.days);
+function HabitCard({ h, days, dates, view, today, device, onEdit }: { h: Habit; days: AppData['days']; dates: ISODate[]; view: 'week' | 'month'; today: ISODate; device: ISODate; onEdit: () => void }) {
   const start = useData((d) => d.settings.weekStart);
-  const s = streaks(h, days, today);
   const { m } = parts(dates.find(inYear)!);
   const week = weekDates(view === 'week' ? dates[0]! : today, start);
   const share = [
@@ -114,7 +116,6 @@ function HabitCard({ h, dates, view, today, device, onEdit }: { h: Habit; dates:
     { label: 'Year', v: completion(h, days, FIRST_DAY, LAST_DAY, today) },
   ];
   const heads = start === 'mon' ? WEEKDAYS : [WEEKDAYS[6]!, ...WEEKDAYS.slice(0, 6)];
-  const plural = (n: number) => `${n} ${s.unit}${n === 1 ? '' : 's'}`;
   return (
     <article className="rounded-card bg-paper p-2.5 shadow-card md:p-4" style={{ '--h': `var(--h-${h.color})` } as React.CSSProperties}>
       <div className="flex items-start gap-3 px-1">
@@ -140,7 +141,6 @@ function HabitCard({ h, dates, view, today, device, onEdit }: { h: Habit; dates:
           );
         })}
       </div>
-      <p className="mt-2 px-1">{s.now ? <><strong className="font-semibold">{plural(s.now)}</strong> in a row</> : s.best ? 'Ready when you are' : 'A fresh start'}{s.best > s.now && <span className="text-muted">, best {plural(s.best)}</span>}</p>
       <dl className="mt-2 grid grid-cols-3 gap-3 px-1">
         {share.map((x) => (
           <div key={x.label}>

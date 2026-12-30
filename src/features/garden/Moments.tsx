@@ -1,20 +1,15 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { MonthBloom } from '@/components/garden/MonthBloom';
-import { LevelBadge, Seal } from '@/components/garden/Seal';
+import { Seal } from '@/components/garden/Seal';
 import { IconButton } from '@/components/ui';
-import { badgeById } from '@/data/badges';
 import { decorById } from '@/data/decor';
 import { MONTHS } from '@/lib/dates';
-import { levelName } from '@/lib/play';
 import { nextMoment, useUi, type Moment } from '@/state/ui';
 
 const gift = (id: string | undefined) => (id && decorById(id) ? `${decorById(id)!.name} is yours.` : '');
 function tell(m: Moment) {
   switch (m.kind) {
-    case 'badge': { const b = badgeById(m.id)!; return { art: <Seal badge={b} size={72} animate />, over: 'A new seal', title: b.name, line: b.hint, to: '/garden/seals' }; }
-    case 'badges': return { art: <Seal badge={badgeById(m.ids[0]!)!} size={72} animate />, over: 'New seals', title: `${m.ids.length} at once`, line: m.ids.map((id) => badgeById(id)!.name).slice(0, 3).join(', '), to: '/garden/seals' };
-    case 'level': return { art: <LevelBadge level={m.level} size={76} animate />, over: `Level ${m.level}`, title: levelName(m.level), line: 'Something new to unpack.', to: '/garden/collection' };
     case 'challenge': return { art: <Seal badge={{ shape: 'ribbon', color: 'teal', mark: 'goals' }} size={72} animate />, over: 'This week’s challenge', title: 'You did it', line: gift(m.gift), to: '/garden/collection' };
     case 'golden': return { art: <div className="w-14 [&_svg]:h-auto [&_svg]:w-full"><MonthBloom month={m.month} stage={5} still label="" /></div>, over: MONTHS[Number(m.month.slice(5)) - 1]!, title: 'A Golden Bloom', line: 'Water, sun and food, almost every day.', to: '/year' };
   }

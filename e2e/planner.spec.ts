@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { open, saved, visit, year } from './helpers';
+import { open, saved, visit, year, unfold } from './helpers';
 
 test('a task is written, done and kept', async ({ context }) => {
   const page = await open(context);
@@ -14,10 +14,12 @@ test('a task is written, done and kept', async ({ context }) => {
 
 test('a backup brings everything to another device', async ({ context, browser }) => {
   const page = await open(context, { path: 'settings' });
+  await unfold(page, 'Backup');
   const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save a backup' }).click()]);
   const text = readFileSync(await file.path(), 'utf8');
   const other = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const there = await open(other, { data: { settings: { onboarded: true } }, path: 'settings' });
+  await unfold(there, 'Backup');
   await there.getByLabel('Backup file').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(text) });
   await there.getByRole('dialog').getByRole('button', { name: 'Restore' }).click();
   await visit(there, 'library');

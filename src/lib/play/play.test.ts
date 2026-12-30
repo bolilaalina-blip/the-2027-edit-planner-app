@@ -9,7 +9,7 @@ import { addDays, weekday, type ISODate } from '../dates';
 import { award, care } from '../growth';
 import type { AppData } from '../model';
 import { active, at, change, dayOf, live, planner, range } from './life';
-import { dayStreak, levelFor, nextGift, openBook, playOn, settle, swapQuest, tickQuest, xpOf } from './index';
+import { dayStreak, kindDays, levelFor, nextGift, openBook, playOn, settle, swapQuest, tickQuest, xpOf } from './index';
 
 const T = '2027-03-10'; // a Wednesday
 
@@ -78,22 +78,26 @@ describe('daily quests', () => {
 describe('streaks with mercy', () => {
   const s = (dates: ISODate[], today: ISODate, d?: AppData) => dayStreak(openBook(active(dates, d), today));
   const m = (...n: number[]) => n.map((x) => `2027-03-${String(x).padStart(2, '0')}`);
-  it('uses two rest days a month by itself', () => {
-    expect(s(m(1, 2, 4, 5, 7, 8), '2027-03-08')).toEqual({ now: 6, best: 6, restLeft: 0 });
-    expect(s(m(1, 2, 4, 5, 7, 9), '2027-03-09')).toEqual({ now: 1, best: 5, restLeft: 0 });
+  it('uses four gentle days a month by itself', () => {
+    expect(s(m(1, 2, 4, 5, 7, 8, 10, 12), '2027-03-12')).toMatchObject({ now: 8, best: 8, gentleLeft: 0, missed: m(3, 6, 9, 11) });
+    expect(s(m(1, 2, 4, 5, 7, 8, 10, 12, 14), '2027-03-14')).toMatchObject({ now: 1, best: 8, gentleLeft: 0 });
   });
   it('gives the days back when a pause was too long anyway', () => {
-    expect(s(m(1, 2, 3), '2027-03-07')).toEqual({ now: 0, best: 3, restLeft: 2 });
-    expect(s(m(1, 2, 3, 9), '2027-03-09')).toEqual({ now: 1, best: 3, restLeft: 2 });
+    expect(s(m(1, 2, 3), '2027-03-09')).toMatchObject({ now: 0, best: 3, gentleLeft: 4, missed: [] });
+    expect(s(m(1, 2, 3, 9), '2027-03-09')).toMatchObject({ now: 1, best: 3, gentleLeft: 4 });
   });
-  it('does not break on an open today and starts each month with new rest days', () => {
+  it('does not break on an open today and starts each month with new gentle days', () => {
     expect(s(m(1, 2), '2027-03-03').now).toBe(2);
-    expect(s(['2027-03-28', '2027-03-31', '2027-04-03'], '2027-04-03')).toEqual({ now: 3, best: 3, restLeft: 0 });
+    expect(s(['2027-03-27', '2027-04-02', '2027-04-06'], '2027-04-06')).toMatchObject({ now: 3, best: 3, gentleLeft: 0 });
   });
-  it('lets gentle days pass for free', () => {
-    const d = planner();
-    for (const x of m(2, 3, 4)) dayOf(d, x).gentle = true;
-    expect(s(m(1, 5), '2027-03-05', d)).toEqual({ now: 2, best: 2, restLeft: 2 });
+  it('counts the days taken by hand among the same four', () => {
+    const paused = () => { const d = planner(); for (const x of m(2, 3)) dayOf(d, x).gentle = true; return d; };
+    expect(s(m(1, 4, 7), '2027-03-07', paused())).toMatchObject({ now: 3, best: 3, gentleLeft: 0, missed: m(5, 6) });
+    expect(s(m(1, 4, 8), '2027-03-08', paused())).toMatchObject({ now: 1, best: 2 });
+  });
+  it('pauses the habits on a missed day as well', () => {
+    const d = active(m(1, 2, 4));
+    expect(Object.keys(kindDays(openBook(d, '2027-03-04'))).filter((x) => kindDays(openBook(d, '2027-03-04'))[x]!.gentle)).toEqual(m(3));
   });
 });
 

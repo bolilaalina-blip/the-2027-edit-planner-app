@@ -3,7 +3,7 @@ import type { IconName } from '@/components/Icon';
 import { diffDays, parts, weekDates } from '@/lib/dates';
 import { leftOf } from '@/lib/money';
 import type { Habit } from '@/lib/model';
-import { dayStreak, written, type Book } from '@/lib/play/book';
+import { dayStreak, kindDays, written, type Book } from '@/lib/play/book';
 import { streaks } from '@/lib/stats';
 import { habitsOn } from '@/lib/tasks';
 
@@ -25,6 +25,7 @@ export function factsOf(b: Book) {
   const { d } = b;
   const days = Object.values(d.days);
   const months = Object.keys(d.garden.stages);
+  const kind = kindDays(b);
   const all = b.active.flatMap((x) => b.made(x, 'top', 'task', 'habit', 'checkin', 'review').map((m) => ({ source: m.source, date: x, m })));
   const of = (...s: string[]) => all.filter((m) => s.includes(m.source));
   const datesOf = (list: typeof all) => new Set(list.map((m) => m.date)).size;
@@ -40,7 +41,7 @@ export function factsOf(b: Book) {
     balancedInWeek: Math.max(0, ...Object.values(perWeek)),
     stamps: of('habit').length,
     sweeps: b.active.filter((x) => { const due = habitsOn(d.habits, x).filter((h) => !h.perWeek); return due.length > 1 && due.every((h) => b.day(x).habits.includes(h.id)); }).length,
-    habitStreak: Math.max(0, ...d.habits.map((h) => { const s = streaks(h, d.days, b.today); return s.unit === 'week' ? s.best * 7 : s.best; })),
+    habitStreak: Math.max(0, ...d.habits.map((h) => { const s = streaks(h, kind, b.today); return s.unit === 'week' ? s.best * 7 : s.best; })),
     fullTops: b.active.filter((x) => b.made(x, 'top').length >= 3).length,
     tasks: of('top', 'task').length,
     mornings: datesOf(of('top', 'task').filter((m) => m.m.hour < PLAY.hours.noon)),

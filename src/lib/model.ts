@@ -57,8 +57,19 @@ const settings = obj({
   /** Levels, quests, seals and the rest of the garden games. */
   gamification: def(bool, () => true),
   sounds: def(bool, () => false),
-  /** How many gentle days a month may have. */
+  /** Not used any more: every month has the same number, see PLAY.gentlePerMonth. Kept for older backups. */
   gentleDays: def(oneOf(1, 2), () => 2 as const),
+  /** What goes into the file for the phone's own calendar, see lib/ics.ts. */
+  reminders: def(obj({
+    dates: def(bool, () => true),
+    /** Days ahead for dates. */
+    before: def(oneOf(0, 1, 7), () => 1 as const),
+    tasks: def(bool, () => true),
+    letters: def(bool, () => true),
+    charges: def(bool, () => false),
+    /** A daily minute for the planner. */
+    daily: opt(time),
+  }), () => ({ dates: true, before: 1 as const, tasks: true, letters: true, charges: false })),
   onboarded: def(bool, () => false),
   /** Device date of the first launch; scales the first month's target. Can be before 2027. */
   startedOn: def(match(/^\d{4}-\d\d-\d\d$/, 'a date'), () => '2027-01-01'),
@@ -94,7 +105,7 @@ const month = obj({
 const task = obj({
   id: str,
   text: str,
-  /** null = Later / Brain dump */
+  /** null = Later */
   date: nullable(date),
   time: opt(time),
   priority: oneOf(0, 1, 2),

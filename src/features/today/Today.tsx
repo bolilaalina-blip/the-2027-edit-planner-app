@@ -73,7 +73,7 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
       </div>
       {!isToday && <Link to="/today" className="-mt-3 mb-3 inline-flex min-h-11 items-center font-semibold text-accent hover:underline">Back to today</Link>}
       {isToday && deviceDate < FIRST_DAY && <p className="mb-5 rounded-control bg-soft px-4 py-3">Your year opens in {diffDays(deviceDate, FIRST_DAY)} {diffDays(deviceDate, FIRST_DAY) === 1 ? 'day' : 'days'}. Until then, plan ahead and take your time.</p>}
-      {isToday && deviceDate > LAST_DAY && <p className="mb-5 rounded-control bg-soft px-4 py-3">Your 2027 is complete. Look back whenever you like.</p>}
+      {isToday && deviceDate > LAST_DAY && <p className="mb-5 rounded-control bg-soft px-4 py-3">Your 2027 is complete. <Link to="/year/summary" className="font-semibold underline underline-offset-4">Look back whenever you like.</Link></p>}
 
       {isToday && !settings.hidden.includes('letters') && <LetterCard />}
       {isToday && settings.room && <RoomCard date={date} />}
@@ -102,7 +102,7 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
 
         <div className="grid grid-cols-1 gap-5 lg:gap-6">
           {isToday && <BackupReminder today={deviceDate} />}
-          {isToday && deviceDate >= '2027-12-01' && !settings.hidden.includes('goals') && <Link to="/goals/reviews/year" className="flex items-center gap-3 rounded-card bg-soft p-4 hover:brightness-97"><span className="min-w-0 flex-1"><span className="block font-display text-[21px]">Look back at 2027</span><span className="block text-[15px]">Eight gentle questions for the end of the year.</span></span><Icon name="right" size={20} /></Link>}
+          {isToday && deviceDate >= '2027-12-01' && !settings.hidden.includes('year') && <Link to="/year/summary" className="flex items-center gap-3 rounded-card bg-soft p-4 hover:brightness-97"><span className="min-w-0 flex-1"><span className="block font-display text-[21px]">Look back at 2027</span><span className="block text-[15px]">Twelve flowers and everything you grew, in one picture.</span></span><Icon name="right" size={20} /></Link>}
           {isToday && playOn(settings) && <><SundayReport today={deviceDate} /><QuestCard today={deviceDate} /></>}
           {!settings.hidden.includes('habits') && <HabitTiles date={date} />}
           {!settings.hidden.includes('wellbeing') && <CheckInCard date={date} />}

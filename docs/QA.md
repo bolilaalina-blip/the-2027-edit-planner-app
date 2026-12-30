@@ -1,5 +1,23 @@
 # QA checklist
 
+## Edition 1.1, step 8: the opening
+
+Checked on 30 December 2026 in Chromium. `npm test`: 124 of 124. `npm run e2e`: 75 of 75.
+
+| Check | Result |
+|---|---|
+| First visit: words on petals, 2027, the flower, the name and the button | Plays once on a device; Skip is there from the first moment |
+| Every new day on Today: a greeting and one more petal in colour | About five seconds, leaves by itself; a tap or Escape ends it |
+| Less movement asked for by the device | A still flower on the first visit, nothing on other days |
+| No WebGL | The row of flowers from the first edition, and the button |
+| Screens from 320 px to 1440 px, a phone on its side | Name and button are always in view |
+| Looks: Cream, Lagoon, Citrus, Midnight | The ground is always deep, the petals take the colours of the look |
+| Work for the script in one frame | About 0.2 ms, measured without the drawing itself |
+| The room in 3D | Is built only after the opening has left |
+| Edition 1.0 with a full demo year, then this build | All entries identical |
+
+- [ ] How smooth it is on a real phone. A slow one gets a softer picture by itself.
+
 ## Edition 1.1, step 7: 21 more things for the room
 
 Checked on 30 December 2026 in Chromium. `npm test`: 118 of 118. `npm run e2e`: 69 of 69.

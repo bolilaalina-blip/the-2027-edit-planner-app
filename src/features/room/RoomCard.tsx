@@ -6,6 +6,7 @@ import { Button } from '@/components/ui';
 import { dreamOf } from '@/data/dreams';
 import { purse } from '@/lib/coins';
 import type { ISODate } from '@/lib/dates';
+import { calm } from '@/lib/motion';
 import { playOn } from '@/lib/play';
 import { useData } from '@/state/store';
 import { perform, useUi } from '@/state/ui';
@@ -22,7 +23,6 @@ let greeted = false;
 
 const PLACE: Record<SpotId, PictureName> = { planter: 'habits', board: 'goals', desk: 'notes', shelf: 'library', armchair: 'candle', mirror: 'mirror', jar: 'money', letter: 'letter' };
 const SKY = { day: 'from-soft/70 to-paper', dusk: 'from-[#e9b9a4] to-paper', night: 'from-[#2a3052] to-[#6d6484]' };
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
  * The room is a second menu. Every thing in it also has a real button, so it works with a keyboard, with a screen reader,
@@ -72,7 +72,9 @@ export function RoomCard({ date }: { date: ISODate }) {
 
   useEffect(() => {
     let gone = false;
-    void import('./scene').then(({ createRoom }) => {
+    // The room is loaded behind the opening, but built after it: two pictures at once are too much for a phone
+    const clear = new Promise<void>((done) => { if (!useUi.getState().cover) return done(); const stop = useUi.subscribe((u) => { if (!u.cover) { stop(); done(); } }); });
+    void Promise.all([import('./scene'), clear]).then(([{ createRoom }]) => {
       if (gone || !canvas.current) return;
       const el = canvas.current;
       room.current = createRoom(el, styleNow.current, saved.current.me, ids, calm(), saved.current.state, {

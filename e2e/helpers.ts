@@ -19,12 +19,14 @@ export const year = (settings: Slices = {}): Slices => ({
 });
 
 /** Opens the planner on a given day, with these entries in it from the start. */
-export async function open(context: BrowserContext, { on = '2027-03-10T09:30:00', data = year(), path = '' }: { on?: string; data?: Slices | null; path?: string } = {}): Promise<Page> {
+export async function open(context: BrowserContext, { on = '2027-03-10T09:30:00', data = year(), path = '', opened = on.slice(0, 10) }: { on?: string; data?: Slices | null; path?: string; opened?: string | null } = {}): Promise<Page> {
   if (data) await context.addInitScript((patch) => {
     if (location.protocol === 'about:' || localStorage.getItem('test')) return;
     localStorage.setItem('test', '1');
     localStorage.setItem('edit2027:pending', JSON.stringify({ version: 2, patch }));
   }, data);
+  // The opening has already been seen today, unless a test is about it
+  if (data && opened) await context.addInitScript((day) => { if (location.protocol !== 'about:') localStorage.setItem('edit2027:opened', day); }, opened);
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(on));
   await page.goto(`./#/${path}`);

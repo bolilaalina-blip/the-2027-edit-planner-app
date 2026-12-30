@@ -83,6 +83,8 @@ export function formatLong(date: ISODate) {
   return `${WEEKDAYS[weekday(date)]}, ${d} ${MONTHS[m - 1]} ${y}`;
 }
 
+/** The first words of the day. */
+export const greeting = (h: number) => (h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening');
 export const inYear = (date: ISODate) => date >= FIRST_DAY && date <= LAST_DAY;
 export const clampToYear = (date: ISODate) => (date < FIRST_DAY ? FIRST_DAY : date > LAST_DAY ? LAST_DAY : date);
 export const isRealDate = (s: string) => /^2027-\d\d-\d\d$/.test(s) && addDays(s, 0) === s;

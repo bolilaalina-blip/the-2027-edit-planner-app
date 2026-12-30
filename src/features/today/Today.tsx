@@ -9,7 +9,7 @@ import { Button, Card, Lines, QuickAdd } from '@/components/ui';
 import { holidayOn } from '@/data/holidays';
 import { EventSheet, kindOf } from '@/features/events/EventSheet';
 import { TaskList, addTask } from '@/features/tasks/TaskList';
-import { FIRST_DAY, LAST_DAY, MONTHS, WEEKDAYS, addDays, clampToYear, dayOfYear, diffDays, formatShort, formatTime, isRealDate, isoWeek, parts, weekday, type ISODate } from '@/lib/dates';
+import { FIRST_DAY, LAST_DAY, MONTHS, WEEKDAYS, addDays, clampToYear, dayOfYear, diffDays, formatShort, formatTime, isRealDate, isoWeek, parts, weekday, type ISODate, greeting } from '@/lib/dates';
 import type { CalendarEvent } from '@/lib/model';
 import { eventsOn, openBefore, tasksOn } from '@/lib/tasks';
 import { dayIn, update, useData } from '@/state/store';
@@ -25,7 +25,6 @@ import { HabitTiles } from './HabitTiles';
 import { Schedule } from './Schedule';
 import { TopThree } from './TopThree';
 
-const greeting = (h: number) => (h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening');
 
 export default function Today() {
   const { date: param } = useParams();
@@ -78,7 +77,7 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
       {isToday && !settings.hidden.includes('letters') && <LetterCard />}
       {isToday && settings.room && <RoomCard date={date} />}
       <div className="grid items-start gap-5 md:grid-cols-2 lg:gap-6">
-        <div className="grid gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 gap-5 lg:gap-6">
           {settings.bloom && <FlowerCard date={date} />}
           {(here.length > 0 || holiday) && (
             <ul aria-label="On this day" className="grid gap-2">
@@ -100,7 +99,7 @@ function DayPage({ date, today, deviceDate }: { date: ISODate; today: ISODate; d
           <Schedule date={date} />
         </div>
 
-        <div className="grid gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 gap-5 lg:gap-6">
           {isToday && <BackupReminder today={deviceDate} />}
           {isToday && deviceDate >= '2027-12-01' && !settings.hidden.includes('goals') && <Link to="/goals/reviews/year" className="flex items-center gap-3 rounded-card bg-soft p-4 hover:brightness-97"><span className="min-w-0 flex-1"><span className="block font-display text-[21px]">Look back at 2027</span><span className="block text-[15px]">Eight gentle questions for the end of the year.</span></span><Icon name="right" size={20} /></Link>}
           {isToday && playOn(settings) && <><SundayReport today={deviceDate} /><QuestCard today={deviceDate} /></>}

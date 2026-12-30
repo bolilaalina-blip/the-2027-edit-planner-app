@@ -5,8 +5,11 @@ import { deviceToday } from '@/lib/dates';
 
 export type Moment = { kind: 'badge' | 'challenge'; id: string; gift?: string } | { kind: 'badges'; ids: string[] } | { kind: 'level'; level: number } | { kind: 'golden'; month: string };
 
+export type CoverKind = 'story' | 'daily';
+
 interface Ui {
-  coverOpen: boolean;
+  /** The opening: the whole story, or the short one of every day. */
+  cover: CoverKind | null;
   /** Month key of the postcard on screen. */
   postcard: string | null;
   /** Seals, levels and other good news, shown one at a time. */
@@ -15,11 +18,11 @@ interface Ui {
   act: Act | null;
   toast: { text: string; undo?: () => void; label?: string; id: number } | null;
 }
-export const useUi = create<Ui>()(() => ({ coverOpen: false, postcard: null, moments: [], act: null, toast: null }));
+export const useUi = create<Ui>()(() => ({ cover: null, postcard: null, moments: [], act: null, toast: null }));
 export const tellMoments = (list: Moment[]) => useUi.setState((s) => ({ moments: [...s.moments, ...list] }));
 export const perform = (act: Act | null) => useUi.setState({ act });
 export const nextMoment = () => useUi.setState((s) => ({ moments: s.moments.slice(1) }));
-export const setCover = (coverOpen: boolean) => useUi.setState({ coverOpen });
+export const setCover = (cover: CoverKind | null) => useUi.setState({ cover });
 export const showPostcard = (postcard: string | null) => useUi.setState({ postcard });
 
 let n = 0;

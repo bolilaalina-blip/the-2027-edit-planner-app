@@ -15,10 +15,10 @@ import { setCover, useUi } from '@/state/ui';
 const NOTES = { ...sectionById('library'), id: 'notes', path: '/library/notes', label: 'Notes', icon: 'notes' as const };
 export function AppShell() {
   const { pathname } = useLocation();
-  const coverOpen = useUi((s) => s.coverOpen);
+  const cover = useUi((s) => s.cover);
   const settings = useData((d) => d.settings);
   const { onboarded, hidden } = settings;
-  const blocked = coverOpen || !onboarded;
+  const blocked = !!cover || !onboarded;
   const visible = SECTIONS.filter((s) => !(hidden as string[]).includes(s.id) && (s.id !== 'garden' || playOn(settings)));
   const bottom = visible.filter((s) => BOTTOM_IDS.includes(s.id));
   const extra = [...visible.filter((s) => !BOTTOM_IDS.includes(s.id) && s.id !== 'settings'), ...(hidden.includes('library') ? [] : [NOTES]), sectionById('settings')];
@@ -46,7 +46,7 @@ export function AppShell() {
 
         <nav aria-label="Sections" className="hidden bg-side text-on-side [--ink:var(--on-side)] [--tone:var(--on-side)] lg:block">
           <div className="sticky top-0 flex h-dvh flex-col overflow-y-auto px-3.5 py-5">
-            <button type="button" onClick={() => setCover(true)} aria-label="The 2027 Edit, back to the cover" className="mb-3 min-h-11 px-4 text-left font-display text-2xl font-medium">The 2027 Edit</button>
+            <button type="button" onClick={() => setCover('story')} aria-label="The 2027 Edit, back to the cover" className="mb-3 min-h-11 px-4 text-left font-display text-2xl font-medium">The 2027 Edit</button>
             <ul className="flex flex-1 flex-col gap-1">
               {visible.map((s) => (
                 <li key={s.id} className="last:mt-auto">
@@ -85,8 +85,8 @@ export function AppShell() {
         </ul>
       </Sheet>
 
-      {!onboarded && <Onboarding hidden={coverOpen} />}
-      {coverOpen && <Cover onOpened={() => setCover(false)} />}
+      {!onboarded && <Onboarding hidden={!!cover} />}
+      {cover && <Cover kind={cover} onOpened={() => setCover(null)} />}
       {!blocked && <BloomDay />}
       {!blocked && <Moments />}
       <Toast />

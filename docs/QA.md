@@ -1,5 +1,20 @@
 # QA checklist
 
+## Edition 1.1, step 7: 21 more things for the room
+
+Checked on 30 December 2026 in Chromium. `npm test`: 118 of 118. `npm run e2e`: 69 of 69.
+
+| Check | Result |
+|---|---|
+| Edition 1.0 with a full demo year, then this build at the same address | All entries identical; only new, empty parts are added |
+| A backup file from edition 1.0 restored here | Same as above |
+| 21 new things: small things, lights, furniture, a bunny and two goldfish | Each looked at in the room; all five styles checked by day, three by night |
+| Everything that fits, in the room at once | The figure finds a way from every place to every other |
+| Things for one place (now also the wall over the mirror, the window, the vase, two corners, the foot of the bed, the stool, the music corner and the space over the bed) | The new one comes in, the old one is put away and can be brought back |
+| Chandelier in the japanese and boho rooms | Takes the place of the lamp over the bed; the lamp is back when it is put away |
+
+- [ ] The speed of a full room on a real phone.
+
 ## Edition 1.1, step 6: a fuller shop and a new goal flower
 
 Checked on 30 December 2026 in Chromium. `npm test`: 117 of 117. `npm run e2e`: 67 of 67.

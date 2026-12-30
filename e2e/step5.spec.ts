@@ -158,8 +158,12 @@ test('a petal opens with a step', async ({ context }) => {
   await expect(flower).not.toHaveAttribute('data-petals', '0');
 });
 
-test('everything from the shop fits into the room at once', async ({ context }) => {
-  const all = ['tulips', 'butterflies', 'lanterns', 'mushroom', 'neon', 'discoball', 'wisteria', 'blossoms', 'arclamp', 'pouf', 'cloudrug', 'bench', 'canopy', 'gramophone', 'heartchair', 'ginger', 'cat', 'dog'];
+const FULL = {
+  'the first shelf': ['tulips', 'butterflies', 'lanterns', 'mushroom', 'neon', 'discoball', 'wisteria', 'blossoms', 'arclamp', 'pouf', 'cloudrug', 'bench', 'canopy', 'gramophone', 'heartchair', 'ginger', 'cat', 'dog'],
+  'the newer things': ['sunflowers', 'cacti', 'butterflies', 'pumpkins', 'houselamp', 'teddy', 'moonphases', 'neonmoon', 'records', 'paperstars', 'monstera', 'strawberry', 'arclamp', 'trunk', 'gardenrug', 'chandelier', 'telly', 'eggchair', 'bunny', 'ginger', 'cat', 'dog'],
+  'glass, brass and fish': ['goldfish', 'sunmirror', 'telescope', 'snowglobe', 'chandelier'],
+};
+for (const [name, all] of Object.entries(FULL)) test(`a full room opens: ${name}`, async ({ context }) => {
   const page = await open(context, { data: { ...year(), nest: { ...rich(6), bought: Object.fromEntries(all.map((id) => [id, 1])) } } });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

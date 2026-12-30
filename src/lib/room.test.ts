@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { THINGS } from '@/data/shop';
 import { actForHabit, actForHome, actForRitual, actForTask } from './acts';
 import { careOn, setMoment } from './care';
 import { bring, buy, coinsOn, earn, purse, shown, takeBack } from './coins';
@@ -43,6 +44,11 @@ describe('coins', () => {
     expect([purse(d.nest), shown(d.nest, 'peonies')]).toEqual([0, true]);
     d.nest.away.push('peonies');
     expect(shown(d.nest, 'peonies')).toBe(false);
+  });
+  it('everything for one place has a neighbour there, and no price is out of order', () => {
+    for (const t of THINGS) if (t.spot) expect(THINGS.filter((o) => o.spot === t.spot).length, t.id).toBeGreaterThan(1);
+    for (const shelf of ['decor', 'furniture', 'pets']) { const prices = THINGS.filter((t) => t.shelf === shelf).map((t) => t.price); expect(prices).toEqual([...prices].sort((a, b) => a - b)); }
+    expect(new Set(THINGS.map((t) => t.id)).size).toBe(THINGS.length);
   });
   it('two things for one place take turns, and both stay mine', () => {
     const d = emptyData();

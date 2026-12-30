@@ -160,7 +160,7 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, me: Me, 
     shades.color.set(e ? e.shade : '#ffffff');
     evening.remove(...lampGlow);
     const low = style === 'japanese';
-    lampGlow = glows([[low ? [-0.42, 0.56, -2.6] : [-0.48, 1.0, -2.6], 1.9], ...(low || style === 'boho' ? [[[-1.15, 3.05, -1.55], 2.4] as [[number, number, number], number]] : []), ...state.things.flatMap((id) => GLOWS[id] ?? [])]);
+    lampGlow = glows([[low ? [-0.42, 0.56, -2.6] : [-0.48, 1.0, -2.6], 1.9], ...((low || style === 'boho') && !state.things.includes('chandelier') ? [[[-1.15, 3.05, -1.55], 2.4] as [[number, number, number], number]] : []), ...state.things.flatMap((id) => GLOWS[id] ?? [])]);
     if (e) evening.add(...lampGlow);
     halo.opacity = hour === 'night' ? 0.62 : 0.42;
   };
@@ -357,13 +357,14 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, me: Me, 
         continue;
       }
       const made = thing(id, style);
-      const name = (thingById(id)?.spot ?? (id === 'butterflies' ? 'planter' : id === 'neon' ? 'mirror' : ''));
+      const name = (thingById(id)?.spot ?? (id === 'butterflies' || id === 'bunny' ? 'planter' : ''));
       put(bought, made.solid, at, { turn, name });
       if (made.lamp) put(bought, made.lamp, at, { turn, mat: shades, shadow: false });
       if (made.sheer) put(bought, made.sheer, at, { turn, mat: sheer, shadow: false });
     }
     pieces.rug.visible = !inPlace('rug');
     pieces.armchair.visible = !inPlace('armchair');
+    for (const m of [pieces.over, ...glowing.filter((g) => g.name === 'over')]) m.visible = !state.things.includes('chandelier');
     person.setStyle(style, inPlace('armchair'));
     person.setThings([...dreams.map((_, i): [number, number] => [PLACES_FREE[i]![0], PLACES_FREE[i]![1]]), ...state.things.flatMap((id) => FEET[id] ?? [])]);
   };

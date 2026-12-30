@@ -3,6 +3,7 @@ import type { ThingId } from '@/data/shop';
 import type { RoomStyle } from '@/lib/model';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LOOKS, type Look } from './looks';
+import { FINDS } from './finds';
 import { MORE } from './more';
 import { Clay, type Vec } from './shapes';
 
@@ -38,12 +39,33 @@ export const PLACE_OF = (id: ThingId, style: RoomStyle): Place => {
     heartchair: { at: [2.12, 0, 0.3], turn: -0.62 },
     ginger: { at: [-1.14, low ? 0.6 : 0.76, -1.78], turn: 0.7 },
     dog: { at: [-0.4, 0.02, 1.08], turn: 0.6 },
+    sunflowers: { at: [1.02, low ? 0.573 : 1.073, -2.72], turn: 0 },
+    cacti: low ? { at: [0.04, 0.573, -2.3], turn: Q } : { at: [-2.86, 1.105, -1.15], turn: 0 }, // paper windows have no sill
+    teddy: { at: [-2.3, low ? 0.6 : 0.76, -1.92], turn: 0.55 },
+    moonphases: { at: [0.8, 3.5, -2.97], turn: 0 },
+    sunmirror: { at: [-2.95, 2.85, 2.42], turn: Q },
+    neonmoon: { at: [-2.93, 2.8, 2.42], turn: Q },
+    snowglobe: { at: [2.58, 2.83, -2.7], turn: 0.5 },
+    houselamp: { at: [2.58, 2.83, -2.7], turn: 0.5 },
+    paperstars: { at: [-2.84, 3.36, -1.15], turn: 0 },
+    monstera: { at: [-2.62, 0, 0.2], turn: 0 },
+    records: { at: [0.9, 0, 2.76], turn: 0.5 },
+    pumpkins: { at: [2.52, 0, 2.6], turn: 0.7 },
+    trunk: { at: [-1.72, 0, 0.22], turn: 0 },
+    strawberry: { at: [1.28, 0, 1.92], turn: 0 },
+    gardenrug: { at: [0.35, 0, 0.62], turn: 0 },
+    eggchair: { at: [2.12, 0, 0.3], turn: -0.62 },
+    telly: { at: [2.56, 0, -2.04], turn: 0.4 },
+    telescope: { at: [2.5, 0, -2.0], turn: 0 },
+    chandelier: { at: [-1.72, 0, -2.2], turn: 0 },
+    goldfish: { at: [2.58, 2.83, -2.7], turn: 0.6 },
+    bunny: { at: [-2.4, 0, 2.08], turn: 0.9 },
   } satisfies Record<ThingId, Omit<Place, 'foot'>>)[id];
 };
 /** The figure walks around these. */
-export const FEET: Partial<Record<ThingId, [number, number][]>> = { pouf: [[1.28, 1.92]], cat: [[-0.9, 1.36]], lanterns: [[2.6, 2.62]], dog: [[-0.4, 1.08]], bench: [[-2.2, 0.16], [-1.72, 0.16], [-1.24, 0.16]], discoball: [[0.95, 2.84]], arclamp: [[2.8, -1.5]] };
+export const FEET: Partial<Record<ThingId, [number, number][]>> = { pouf: [[1.28, 1.92]], cat: [[-0.9, 1.36]], lanterns: [[2.6, 2.62]], dog: [[-0.4, 1.08]], bench: [[-2.2, 0.16], [-1.72, 0.16], [-1.24, 0.16]], discoball: [[0.95, 2.84]], arclamp: [[2.8, -1.5]], strawberry: [[1.28, 1.92]], records: [[0.9, 2.76]], pumpkins: [[2.52, 2.6]], trunk: [[-2.2, 0.16], [-1.72, 0.16], [-1.24, 0.16]], bunny: [[-2.4, 2.08]] };
 /** Lights that switch on in the evening: where, and how wide the glow is. */
-export const GLOWS: Partial<Record<ThingId, [Vec, number][]>> = { lanterns: [[[2.6, 0.32, 2.62], 1.5]], moonlamp: [[[2.58, 3.0, -2.7], 1.7]], mushroom: [[[2.58, 3.02, -2.7], 1.5]], arclamp: [[[2.2, 1.8, -0.12], 1.7]], neon: [[[-2.8, 2.78, 2.42], 1.1]] };
+export const GLOWS: Partial<Record<ThingId, [Vec, number][]>> = { lanterns: [[[2.6, 0.32, 2.62], 1.5]], moonlamp: [[[2.58, 3.0, -2.7], 1.7]], mushroom: [[[2.58, 3.02, -2.7], 1.5]], arclamp: [[[2.2, 1.8, -0.12], 1.7]], neon: [[[-2.8, 2.78, 2.42], 1.1]], neonmoon: [[[-2.8, 2.8, 2.42], 1.1]], houselamp: [[[2.58, 2.98, -2.7], 1.4]], paperstars: [[[-2.7, 2.95, -1.75], 1.1], [[-2.7, 2.95, -0.5], 1.1]], telly: [[[2.6, 0.8, -1.8], 0.8]], chandelier: [[[-1.72, 3.0, -2.2], 2.2]] };
 
 const peony = (c: Clay, [x, y, z]: Vec, r: number, light: string, deep: string) => {
   c.ball(r * 0.62, deep, [x, y, z], { detail: 2 });
@@ -183,6 +205,7 @@ const BUILD: Record<ThingId, (P: Look, lamp: Clay) => Clay | Made> = {
     return { solid: mergeGeometries([catBody(true, GINGER), head])! };
   },
   ...MORE,
+  ...FINDS,
 };
 const coneOf = (r: number, h: number) => { const c = new Clay().tube(0.02, r, h, '#fff', [0, 0, 0], { sides: 4, turn: [0, Math.PI / 4, 0] }).fire(); c.deleteAttribute('color'); return c; };
 function petalHorn() {

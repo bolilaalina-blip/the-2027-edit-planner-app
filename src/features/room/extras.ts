@@ -73,11 +73,12 @@ function scroll(c: Clay, P: Look) {
   for (let i = 0; i < 3; i++) c.box(0.004, 0.065, 0.035, P.metal, [x + 0.012, y - 0.16 - i * 0.09, z - 0.02], { r: 0, turn: [i * 0.5, 0, 0] });
 }
 
-export function finish(style: string, c: Clay, lamp: Clay, P: Look) {
+/** The lamp over the bed is apart, so that another one can take its place. */
+export function finish(style: string, c: Clay, lamp: Clay, P: Look, over: { solid: Clay; lamp: Clay }) {
   if (style === 'academia') { gallery(c, P); c.ball(0.17, '#7d8f86', [2.02, 3.04, -2.7], { detail: 3 }).ring(0.2, 0.012, P.metal, [2.02, 3.04, -2.7], [0.3, 0.6, 0]).rod([2.02, 2.72, -2.7], [2.02, 2.87, -2.7], 0.02, P.metal).tube(0.09, 0.11, 0.03, P.wood2, [2.02, 2.66, -2.7]); candles(c, lamp, P); }
   if (style === 'cozy') { stringLights(c, lamp, P); snapshots(c, P); trailing(c, P, [-2.72, 3.4, -2.35], 3, 1.5, [0, 0, 0.3]); trailing(c, P, [-2.72, 3.4, 0.02], 3, 1.25, [0, 0, 0.3]); candles(c, lamp, P); }
-  if (style === 'japanese') { pendant(c, lamp, P, true); scroll(c, P); }
-  if (style === 'boho') { macrame(c, P); pendant(c, lamp, P, false); trailing(c, P, [-2.72, 3.38, -2.3], 3, 1.1, [0, 0, 0.3]); hanging(c, P); }
+  if (style === 'japanese') { pendant(over.solid, over.lamp, P, true); scroll(c, P); }
+  if (style === 'boho') { macrame(c, P); pendant(over.solid, over.lamp, P, false); trailing(c, P, [-2.72, 3.38, -2.3], 3, 1.1, [0, 0, 0.3]); hanging(c, P); }
 }
 function candles(c: Clay, lamp: Clay, P: Look) { for (const [x, z, h] of [[-0.6, -2.42, 0.13], [-0.7, -2.5, 0.2]] as const) { c.tube(0.028, 0.028, h, P.ivory, [x, 0.66 + h / 2, z]).tube(0.045, 0.045, 0.015, P.metal, [x, 0.665, z]); lamp.ball(0.017, '#ffcf73', [x, 0.695 + h, z], { size: [0.8, 1.7, 0.8], detail: 1 }); } }
 /** A pot in a cotton hanger by the prints. */

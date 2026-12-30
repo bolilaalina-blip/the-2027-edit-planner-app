@@ -1,4 +1,4 @@
-import { CircleGeometry, Color, type BufferGeometry } from 'three';
+import { CircleGeometry, Color, BufferGeometry } from 'three';
 import type { RoomStyle } from '@/lib/model';
 import { blossoms, branch, carvedHead, finish, leafy, rattanHead, trailing } from './extras';
 import { LOOKS, type Look } from './looks';
@@ -382,13 +382,15 @@ function rest({ P, light }: Kit) {
   return c;
 }
 
-const PIECES = { shell, window: window_, bed, desk, board, shelf, armchair, jar, lid, planter, rug, rest };
+const PIECES = { shell, window: window_, bed, desk, board, shelf, armchair, jar, lid, planter, rug, rest, over: () => new Clay() };
 export type Piece = keyof typeof PIECES;
 
 const make = (style: RoomStyle) => {
   const kit: Kit = { P: LOOKS[style], light: { mirror: new Clay(), lamp: new Clay() } };
-  const solid = Object.fromEntries(Object.entries(PIECES).map(([k, build]) => { const c = build(kit); if (k === 'rest') finish(style, c, kit.light.lamp, kit.P); return [k, c.fire()]; })) as Record<Piece, BufferGeometry>;
-  return { solid, light: { mirror: kit.light.mirror.fire(), lamp: kit.light.lamp.fire() } };
+  const over = { solid: new Clay(), lamp: new Clay() };
+  const fire = (c: Clay) => (c.empty ? new BufferGeometry() : c.fire());
+  const solid = Object.fromEntries(Object.entries(PIECES).map(([k, build]) => { const c = build(kit); if (k === 'rest') finish(style, c, kit.light.lamp, kit.P, over); return [k, fire(k === 'over' ? over.solid : c)]; })) as Record<Piece, BufferGeometry>;
+  return { solid, light: { mirror: kit.light.mirror.fire(), lamp: kit.light.lamp.fire(), over: fire(over.lamp) } };
 };
 const made: Partial<Record<RoomStyle, ReturnType<typeof make>>> = {};
 /** Built once per style and kept, so coming back to Today is instant. */

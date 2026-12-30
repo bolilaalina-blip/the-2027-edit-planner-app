@@ -22,9 +22,9 @@ export const SHAPES = ['neutral', 'girl', 'boy'] as const;
 export const HAIRS = ['bob', 'long', 'waves', 'pony', 'bun', 'braids', 'curls', 'afro', 'pixie', 'crop', 'buzz', 'scarf'] as const;
 export const HAIR_COLORS = ['brown', 'black', 'chestnut', 'auburn', 'copper', 'blonde', 'platinum', 'silver', 'plum', 'rose'] as const;
 export const EYE_COLORS = ['brown', 'dark', 'hazel', 'green', 'blue', 'grey'] as const;
-export const OUTFITS = ['shirt', 'suit', 'trench', 'tweed', 'leather', 'knit', 'skirt', 'dress', 'preppy', 'linen', 'active', 'pyjamas', 'robe', 'denim', 'fur', 'gown'] as const;
+export const OUTFITS = ['shirt', 'suit', 'trench', 'tweed', 'leather', 'knit', 'skirt', 'dress', 'preppy', 'linen', 'active', 'pyjamas', 'robe', 'denim', 'fur', 'gown', 'ballet', 'varsity', 'cherry', 'meadow', 'jumpsuit', 'western', 'redcoat', 'tuxedo', 'sequin', 'tulle'] as const;
 /** These come from the shop. All the others are open to everyone from the start. */
-export const SHOP_OUTFITS = ['robe', 'denim', 'fur', 'gown'] as const satisfies (typeof OUTFITS)[number][];
+export const SHOP_OUTFITS = ['robe', 'denim', 'fur', 'gown', 'ballet', 'varsity', 'cherry', 'meadow', 'jumpsuit', 'western', 'redcoat', 'tuxedo', 'sequin', 'tulle'] as const satisfies (typeof OUTFITS)[number][];
 export const GLASSES = ['none', 'round', 'square', 'cat'] as const;
 /** The figure in the room. Everything goes with everything. */
 const me = obj({

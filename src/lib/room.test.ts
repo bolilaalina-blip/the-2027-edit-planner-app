@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { actForHabit, actForHome, actForRitual, actForTask } from './acts';
 import { careOn, setMoment } from './care';
-import { buy, coinsOn, earn, purse, shown, takeBack } from './coins';
+import { bring, buy, coinsOn, earn, purse, shown, takeBack } from './coins';
 import { shining, tickHome } from './home';
 import { arrived, opened, waiting } from './letters';
 import { emptyData } from './model';
@@ -43,6 +43,16 @@ describe('coins', () => {
     expect([purse(d.nest), shown(d.nest, 'peonies')]).toEqual([0, true]);
     d.nest.away.push('peonies');
     expect(shown(d.nest, 'peonies')).toBe(false);
+  });
+  it('two things for one place take turns, and both stay mine', () => {
+    const d = emptyData();
+    for (let day = 10; day < 20; day++) for (let i = 0; i < 12; i++) earn(d, `task:${day}-${i}`, `2027-03-${day}`);
+    for (const id of ['peonies', 'canopy', 'tulips']) buy(d, id, 30);
+    const seen = () => ['peonies', 'tulips', 'canopy'].map((id) => shown(d.nest, id));
+    expect(seen()).toEqual([false, true, true]);
+    bring(d, 'peonies');
+    expect(seen()).toEqual([true, false, true]);
+    expect(Object.keys(d.nest.bought)).toHaveLength(3);
   });
 });
 

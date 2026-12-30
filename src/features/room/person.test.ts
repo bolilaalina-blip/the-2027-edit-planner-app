@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GLASSES, HAIRS, OUTFITS, SHAPES, type Me } from '@/lib/model';
 import { route } from './moves';
+import { FEET } from './things';
 import { personShape } from './person';
 
 const me: Me = { shape: 'neutral', skin: 3, hair: 'bob', hairColor: 'brown', eyes: 'brown', outfit: 'shirt', glasses: 'none' };
@@ -23,8 +24,8 @@ describe('the figure', () => {
 });
 
 describe('the way through the room', () => {
-  const spots = { rug: [0.4, 0.86], mirror: [-1.72, 2.62], desk: [0.06, -1.62], flowers: [-2.02, 0.34], chair: [1.67, 0.93] } as Record<string, [number, number]>;
-  const things: [number, number][] = [[-1.45, 1.35], [0.62, -0.42], [-0.6, 0.36], [2.5, -0.95], [1.62, -1.32]];
+  const spots = { rug: [0.4, 0.86], mirror: [-1.72, 2.62], desk: [0.06, -1.62], flowers: [-1.8, 0.82], chair: [1.67, 0.93] } as Record<string, [number, number]>;
+  const things: [number, number][] = [[-1.45, 1.35], [0.62, -0.42], [-0.6, 0.36], [2.5, -0.95], [1.62, -1.32], ...Object.values(FEET).flat()];
   for (const [a, from] of Object.entries(spots)) for (const [b, to] of Object.entries(spots)) if (a !== b) it(`leads from the ${a} to the ${b} without crossing the bed, even in a full room`, () => {
     const way = route(from, to, things);
     expect(way[0]).toEqual(from);

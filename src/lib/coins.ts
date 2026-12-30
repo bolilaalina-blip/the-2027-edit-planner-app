@@ -1,3 +1,4 @@
+import { THINGS, thingById } from '@/data/shop';
 import type { ISODate } from './dates';
 import type { AppData, Nest } from './model';
 
@@ -34,8 +35,15 @@ export const purse = (n: Nest) => Math.max(0, Object.values(n.coins).reduce((sum
 
 export const has = (n: Nest, id: string) => id in n.bought;
 export const shown = (n: Nest, id: string) => has(n, id) && !n.away.includes(id);
+/** Brings a thing back into the room. Whatever stands in its place is put away, not lost. */
+export function bring(d: AppData, id: string) {
+  const spot = thingById(id)?.spot;
+  const others = spot ? THINGS.filter((t) => t.spot === spot && t.id !== id && shown(d.nest, t.id)).map((t) => t.id) : [];
+  d.nest.away = [...d.nest.away.filter((x) => x !== id), ...others];
+}
 export function buy(d: AppData, id: string, price: number) {
   if (has(d.nest, id) || purse(d.nest) < price) return false;
   d.nest.bought[id] = price;
+  bring(d, id);
   return true;
 }

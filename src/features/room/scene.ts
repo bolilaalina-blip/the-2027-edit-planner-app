@@ -1,5 +1,5 @@
 import { AdditiveBlending, AmbientLight, BufferGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, Float32BufferAttribute, Group, HemisphereLight, LatheGeometry, Mesh, MeshBasicMaterial, MeshLambertMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, Points, PointsMaterial, Raycaster, Scene, Spherical, Sprite, SpriteMaterial, SRGBColorSpace, Texture, Vector2, Vector3, WebGLRenderer, type Material } from 'three';
-import type { ThingId } from '@/data/shop';
+import { thingById, type ThingId } from '@/data/shop';
 import type { Act } from '@/lib/acts';
 import type { DreamId, HabitColor, Me, RoomId, RoomStyle } from '@/lib/model';
 import type { Hour, Weather } from '@/lib/weather';
@@ -12,7 +12,7 @@ import { outside } from './outside';
 import { Clay } from './shapes';
 import { booksOn, envelope, flame, flameAt, flowerPlace, habitFlower, lights, MOST_BOOKS, MOST_CANDLES, MOST_FLOWERS, newBook, SHINE, stageOf, TRAY, tray } from './signs';
 import type { SpotId } from './spots';
-import { CAT_HEAD, CAT_TAIL, catBody, catHead, catTail, GLOWS, ON_FLOOR, PLACE_OF, thing } from './things';
+import { CAT_HEAD, CAT_TAIL, catBody, catHead, catTail, GLOWS, FEET, PLACE_OF, thing } from './things';
 
 /** Where the camera stands: what it looks at, how far away, turned sideways and up (radians). */
 interface View { at: [number, number, number]; far: number; side: number; up: number }
@@ -341,7 +341,7 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, me: Me, 
     cat = null;
     const dreams = state.dreams.slice(-PLACES_FREE.length);
     dreams.forEach((id, i) => { const [x, z, turn] = PLACES_FREE[i]!; put(things, dreamShape(id), [x, 0, z], { turn, name: 'jar' }); });
-    const has = (id: ThingId) => state.things.includes(id);
+    const inPlace = (spot: string) => state.things.some((id) => thingById(id)?.spot === spot);
     for (const id of state.things) {
       const { at, turn } = PLACE_OF(id, style);
       if (id === 'cat') {
@@ -357,15 +357,15 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, me: Me, 
         continue;
       }
       const made = thing(id, style);
-      const name = ({ shellchair: 'armchair', peonies: 'desk', moonlamp: 'shelf' } as Partial<Record<ThingId, SpotId>>)[id] ?? '';
+      const name = (thingById(id)?.spot ?? (id === 'butterflies' ? 'planter' : id === 'neon' ? 'mirror' : ''));
       put(bought, made.solid, at, { turn, name });
       if (made.lamp) put(bought, made.lamp, at, { turn, mat: shades, shadow: false });
       if (made.sheer) put(bought, made.sheer, at, { turn, mat: sheer, shadow: false });
     }
-    pieces.rug.visible = !has('daisyrug');
-    pieces.armchair.visible = !has('shellchair');
-    person.setStyle(style, has('shellchair'));
-    person.setThings([...dreams.map((_, i): [number, number] => [PLACES_FREE[i]![0], PLACES_FREE[i]![1]]), ...ON_FLOOR.filter(has).map((id): [number, number] => { const { at } = PLACE_OF(id, style); return [at[0], at[2]]; })]);
+    pieces.rug.visible = !inPlace('rug');
+    pieces.armchair.visible = !inPlace('armchair');
+    person.setStyle(style, inPlace('armchair'));
+    person.setThings([...dreams.map((_, i): [number, number] => [PLACES_FREE[i]![0], PLACES_FREE[i]![1]]), ...state.things.flatMap((id) => FEET[id] ?? [])]);
   };
   const setGarden = (before?: RoomState) => {
     garden.clear();

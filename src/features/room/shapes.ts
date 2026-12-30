@@ -62,6 +62,7 @@ export class Clay {
   leaf(at: Vec, turn: Vec, long: number, color: Paint, wide = 0.42) {
     return this.ball(long / 2, color, at, { size: [wide, 1, 0.1], turn, detail: 1 });
   }
+  get empty() { return !this.list.length; }
   fire() {
     const g = mergeGeometries(this.list)!;
     for (const x of this.list) x.dispose();

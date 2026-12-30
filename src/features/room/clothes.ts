@@ -380,5 +380,174 @@ export function dress(b: Body, me: Me, torso: Ring[], skin: string): Bare {
       shoes('#c9a05a', { heel: 0.05, tip: 0.7, open: true, chunky: 0.006 }); straps(GOLD);
       return { arms: 2.056, legs: 0.6, chest: 1.8 };
     }
+    case 'ballet': {
+      // A wrap cardigan, a short tulle skirt and leg warmers
+      const c = '#e0b3ae';
+      const r = around(0.012);
+      b.wrap({ rings: around(0.006), neck: cut(torso, 1.9, 0.08, 0.6), hem: 1.55, tint: '#f7ece4', weigh: trunk });
+      b.wrap({ rings: r, neck: cut(r, 1.76, 0.08, 1.1), hem: 1.53, tint: rib(c, 60), weigh: trunk, sides: 60 });
+      b.limb(slice(torso, 1.62, 1.53, 0.017), shade(c, 0.9), trunk, 40);
+      b.hard('spine', (k) => { const p: Vec = [-0.1, 1.575, on(torso, 1.575, 0.1) + 0.024]; for (const [dx, dy] of [[-0.035, 0.018], [0.03, 0.022]] as const) k.ball(0.026, shade(c, 0.94), [p[0] + dx, p[1] + dy, p[2]], { size: [1.25, 0.75, 0.4], turn: [0, -0.4, dx > 0 ? 0.4 : -0.4], detail: 2 }); k.rod(p, [-0.12, 1.42, p[2] + 0.02], 0.008, shade(c, 0.94), 0.01, 6).rod(p, [-0.075, 1.4, p[2] + 0.035], 0.008, shade(c, 0.94), 0.01, 6).ball(0.013, c, p, { detail: 1 }); });
+      sleeve(rib(c, 20), 1.25, { w: 0.008, cuff: shade(c, 0.92), band: 0.05 });
+      const veil: Tint = (x, y, z) => blend('#fbf1ea', '#e6c6bf', 0.35 + 0.35 * Math.sin(Math.atan2(x, z) * 15) + 0.2 * smooth(1.4, 1.0, y));
+      skirt(veil, 1.0, { flare: 0.17, folds: 15, deep: 0.05 });
+      skirt(veil, 0.94, { flare: 0.12, folds: 13, deep: 0.05, by: 0.006 });
+      earrings('pearl');
+      shoes('#e6bdb6', { tip: 0.1, open: true, chunky: 0.008, sole: '#c9a090' }); straps('#e6bdb6');
+      for (const [k, s_] of LEFT) b.limb(move(slice(LEG, 0.58, 0.13, 0.02).map(([y, a, d, x, z]): Ring => [y, a + Math.sin(y * 60) * 0.004, d + Math.sin(y * 60) * 0.004, x, z]), s_ * 0.1), rib('#f1e4d8', 22), joint(`leg${k}`, `shin${k}`, Y.shin), 22);
+      return { arms: 1.3, legs: 1.05, chest: 1.76 };
+    }
+    case 'varsity': {
+      const [c, cream] = ['#7a2238', '#f3eadb'];
+      const r = around(0.034, { box: 0.75 });
+      const gap = (y: number) => 0.16 + 0.05 * smooth(1.8, 1.55, y);
+      b.wrap({ rings: around(0.008), neck: (a) => Math.min(top - 0.04, cut(torso, 1.99, 0.075, 0.5)(a)), hem: 1.5, tint: '#f7f3ec', weigh: trunk });
+      b.wrap({ rings: r, neck: top - 0.004, hem: 1.52, tint: c, weigh: trunk, gap, sides: 56 });
+      const band: Tint = (_x, y) => (Math.abs(y - 1.505) < 0.011 ? cream : c);
+      b.wrap({ rings: around(0.03, { box: 0.6 }), neck: 1.54, hem: 1.47, tint: band, weigh: trunk, gap, sides: 56, rows: 8, thick: 0.018 });
+      collar(c, { high: 0.03, out: 0.002, gap: 0.5 });
+      both((s_) => {
+        const at = (y: number) => s_ * Math.sin(gap(y)) * ringAt(r, y)[1];
+        buttons(r, [1.98, 1.88, 1.78, 1.68, 1.58].map((y) => [at(y) + s_ * 0.016, y]), cream, 0.0095);
+      });
+      // A felt letter on the chest
+      b.patch(r, 1, [[1.93, 0.07, 0.135], [1.83, 0.07, 0.135]], cream, trunk, 0.007); b.patch(r, 1, [[1.915, 0.092, 0.122], [1.896, 0.092, 0.122]], c, trunk, 0.011); b.patch(r, 1, [[1.873, 0.092, 0.122], [1.848, 0.092, 0.122]], c, trunk, 0.011);
+      sleeve(cream, 1.27, { w: 0.032, pad: 0.55, cuff: c, band: 0.055 });
+      trousers('#6b84a0', 0.05, (y) => mix(0.098, 0.1, smooth(1.0, 0.3, y)), { seam: true });
+      necklace(1.98); earrings('hoop');
+      shoes('#f6f1ea', { chunky: 0.03, sole: '#e3d6c6' });
+      for (const [k, s_] of LEFT) b.hard(`foot${k}`, (q) => q.box(0.088, 0.02, 0.05, c, [s_ * 0.1, 0.075, -0.045], { r: 0.006 }));
+      return { arms: 1.33, legs: 0.2, chest: 1.95 };
+    }
+    case 'cherry': {
+      // A fifties cut: puffed sleeves, a small collar, a full skirt
+      const c = '#b8283c';
+      const r = around(0.01);
+      b.wrap({ rings: r, neck: cut(r, 1.98, 0.075, 0.8), hem: 1.52, tint: c, weigh: trunk });
+      both((s_) => b.patch(r, s_, [[top + 0.004, 0.03, 0.078], [top - 0.03, 0.022, 0.124], [top - 0.07, 0.012, 0.122], [top - 0.1, 0.012, 0.075], [top - 0.112, 0.014, 0.03]], '#fff8ee', trunk, 0.012));
+      collar('#fff8ee', { high: 0.012, out: 0.014, gap: 0.6 });
+      buttons(r, [1.92, 1.84, 1.76, 1.68].map((y) => [0, y]), '#fff8ee', 0.0088);
+      for (const [k, s_] of LEFT) b.limb(move([[2.06, 0.05, 0.055], [2.045, 0.076, 0.082], [2.0, 0.097, 0.1], [1.94, 0.1, 0.103], [1.89, 0.085, 0.088], [1.865, 0.066, 0.068], [1.85, 0.064, 0.066]], s_ * shoulder), (x, y, z) => blend(c, '#8c1829', 0.35 * Math.max(0, Math.sin(Math.atan2(x - s_ * shoulder, z) * 9)) * smooth(2.04, 1.87, y)), joint(`arm${k}`, `fore${k}`, Y.fore, 0.06), 28);
+      skirt((x, y, z) => blend(c, '#8c1829', 0.4 * Math.max(0, Math.sin(Math.atan2(x, z) * 9 + 0.5 + Math.PI)) * smooth(1.45, 1.1, y)), 0.72, { flare: 0.2, folds: 9, deep: 0.055 });
+      belt(1.55, '#fff8ee', { high: 0.034 });
+      earrings('pearl');
+      shoes('#b8283c', { heel: 0.045, tip: 0.3, open: true, chunky: 0.008, block: true }); straps('#b8283c');
+      return { arms: 1.86, legs: 0.9, chest: 1.95 };
+    }
+    case 'meadow': {
+      // Cotton in three tiers, each a little fuller than the last
+      const c = '#93a88c';
+      const cotton = (k: number): Tint => (x, y, z) => blend(k % 2 ? blend(c, '#ffffff', 0.12) : c, '#6b8066', 0.32 * Math.max(0, Math.sin(Math.atan2(x, z) * 13 + k)) + 0.1 * Math.sin(y * 9));
+      const r = around(0.011);
+      b.wrap({ rings: r, neck: cut(r, 1.9, 0.1, 0.35), hem: 1.52, tint: (x, y, z) => blend(c, '#6b8066', 0.3 * Math.max(0, Math.sin(Math.atan2(x, z) * 26)) * smooth(1.86, 1.8, y)), weigh: trunk, sides: 78, rows: 14 });
+      const line = slice(torso, 1.57, 1.32, 0.012); const hip = line.at(-1)!;
+      const tier = (from: number, to: number, a: number, e: number, k: number) => { const rings: Ring[] = from > 1.4 ? [...line, [to, hip[1] + e, hip[2] + e * 1.15, 0, hip[4]]] : [[from + 0.02, hip[1] + a - 0.03, hip[2] + a - 0.03, 0, hip[4]], [from - 0.03, hip[1] + a, hip[2] + a, 0, hip[4]], [to, hip[1] + e, hip[2] + e * 1.12, 0, hip[4]]]; b.wrap({ rings, neck: from, hem: to, tint: cotton(k), weigh: long, sides: 60, rows: 9, thick: 0.01, fold: (q, y) => Math.sin(q * 13 + k) * 0.035 * smooth(from, to, y) }); };
+      tier(1.56, 1.08, 0, 0.05, 0); tier(1.1, 0.68, 0.055, 0.12, 1); tier(0.7, 0.24, 0.125, 0.2, 2);
+      for (const [k, s_] of LEFT) { const x = s_ * shoulder; const w = joint(`arm${k}`, `fore${k}`, Y.fore, 0.06); b.limb(move([[2.055, 0.05, 0.055], [2.04, 0.074, 0.08], [1.96, 0.088, 0.092], [1.8, 0.09, 0.094], [1.62, 0.098, 0.1], [1.5, 0.09, 0.092], [1.46, 0.056, 0.058], [1.42, 0.054, 0.056], [1.405, 0.074, 0.076], [1.4, 0.07, 0.072]], x), (px, _y, z) => blend(c, '#6b8066', 0.3 * Math.max(0, Math.sin(Math.atan2(px - x, z) * 8))), w, 26); }
+      necklace(1.96); earrings('hoop');
+      shoes('#8a5a36', { heel: 0.03, tip: 0.3, shaft: 0.3, chunky: 0.012, block: true });
+      return { arms: 1.44, legs: 0.6, chest: 1.86 };
+    }
+    case 'jumpsuit': {
+      const c = '#262125';
+      const r = around(0.01);
+      b.wrap({ rings: r, neck: (a) => { const v = cut(r, 1.74, 0.1, 1)(a); return Math.abs(a) > 2.2 ? mix(v, 1.9, smooth(2.2, 2.7, Math.abs(a))) : v; }, hem: 1.52, tint: satin(c), weigh: trunk, rows: 26 });
+      trousers(c, 0.035, (y) => mix(0.1, 0.142, smooth(1.2, 0.2, y)), { tint: satin(c), rise: 1.6 });
+      belt(1.56, GOLD, { high: 0.04 });
+      necklace(1.86, GOLD, 0.0036); necklace(1.98, GOLD, 0.0026); earrings('hoop');
+      shoes(GOLD, { heel: 0.05, tip: 0.8, open: true, chunky: 0.006 });
+      return { arms: 2.056, legs: 0.2, chest: 1.68 };
+    }
+    case 'western': {
+      // Suede with long fringe, a denim skirt and embroidered boots
+      const [c, dark] = ['#b07a4c', '#8d5c36'];
+      const suede = tweed(c, '#8d5c36');
+      const r = around(0.026, { box: 0.5 });
+      const gap = (y: number) => 0.3 + 0.16 * smooth(1.8, 1.55, y);
+      b.wrap({ rings: around(0.007), neck: cut(torso, 1.97, 0.085, 0.5), hem: 1.5, tint: '#fbf5ea', weigh: trunk });
+      b.wrap({ rings: r, neck: cut(r, 1.98, 0.08, 0.8), hem: 1.5, tint: suede, weigh: trunk, gap, sides: 52 });
+      collar(dark, { high: 0.03, out: 0.026, gap: 0.7 });
+      both((s_) => {
+        // Fringe over the chest and round the back
+        chest((k) => { for (let i = 0; i < 9; i++) { const x = s_ * (0.092 + i * 0.0105); const y = 1.885 - i * 0.0035; k.rod([x, y, on(r, y, x) + 0.006], [x + s_ * 0.003, y - 0.115 - (i % 3) * 0.008, on(r, y - 0.1, x) + 0.012], 0.0036, i % 2 ? c : dark, 0.0022, 4); } });
+        const q = s_ > 0 ? 'L' : 'R';
+        for (let i = 0; i < 12; i++) { const y = 1.93 - i * 0.052; b.hard(y > Y.fore ? `arm${q}` : `fore${q}`, (k) => k.rod([s_ * (shoulder + 0.055), y, -0.012], [s_ * (shoulder + 0.075), y - 0.1, -0.03], 0.0042, i % 2 ? c : dark, 0.0024, 4)); }
+      });
+      const p = around(0.03, { box: 0.5 });
+      both((s_) => b.patch(p, s_, [[1.9, 0.084, 0.178], [1.875, 0.084, 0.182]], dark, trunk, 0.002));
+      sleeve(suede, 1.28, { w: 0.02, pad: 0.4 });
+      skirt((x, y, z) => { const a = Math.atan2(x, z); return Math.abs(Math.abs(a) - 0.9) < 0.05 || y < 1.0 ? '#8ba1b8' : '#5d7894'; }, 0.96, { flare: 0.03, folds: 4, deep: 0.008 });
+      belt(1.55, dark, { high: 0.042 });
+      necklace(1.9, '#d8d3cf'); earrings('hoop');
+      shoes('#c08a58', { heel: 0.04, tip: 0.9, shaft: 0.5, chunky: 0.01, block: true, sole: '#5a3a24' });
+      for (const [k, s_] of LEFT) b.hard(`shin${k}`, (g) => { for (const [dy, w] of [[0.42, 0.02], [0.36, 0.026], [0.3, 0.02]] as const) for (const e of [-1, 1]) g.box(w, 0.008, 0.006, '#f1dfc4', [s_ * 0.1 + e * 0.013, dy, ringAt(LEG, dy)[2] + (ringAt(LEG, dy)[4] ?? 0) + 0.013], { r: 0, turn: [0, 0, e * 0.7] }); });
+      return { arms: 1.34, legs: 1.0, chest: 1.93 };
+    }
+    case 'redcoat': {
+      const c = '#a3253a'; const dark = shade(c, 0.8);
+      const r = around(0.034, { down: 0.5, flare: 0.1 }).map(([y, a, d, x, z]): Ring => { const t = smooth(1.72, 1.6, y) * smooth(1.44, 1.54, y); return [y, a - 0.014 * t, d - 0.014 * t, x, z]; });
+      b.wrap({ rings: around(0.008), neck: top, hem: 1.55, tint: '#f7efe4', weigh: trunk });
+      b.limb([[2.215, 0.056, 0.059, 0, -0.006], [2.17, 0.062, 0.065, 0, -0.011], [2.1, 0.08, 0.075, 0, -0.012]], rib('#f7efe4', 30), (_x, y) => { const t = smooth(2.1, 2.2, y); return [['neck', t], ['chest', 1 - t]]; }, 30);
+      b.wrap({ rings: r, neck: cut(r, 1.78, 0.075, 1.1), hem: 0.5, tint: (x, y, z) => blend(c, dark, 0.55 * Math.max(0, Math.sin(Math.atan2(x, z) * 8 + Math.PI)) * smooth(1.45, 0.8, y)), weigh: long, gap: (y) => 0.02 + 0.2 * smooth(1.3, 0.5, y), rows: 32, sides: 56, fold: (a, y) => Math.sin(a * 8) * 0.03 * smooth(1.5, 0.7, y) });
+      lapels(r, dark, 1.78, 0.09, 0.016);
+      collar(dark, { high: 0.05, out: 0.04, gap: 0.6 });
+      buttons(r, [[0.052, 1.72], [-0.052, 1.72], [0.06, 1.42], [-0.06, 1.42], [0.068, 1.3], [-0.068, 1.3]], GOLD, 0.0125);
+      belt(1.57, dark, { by: 0.034, high: 0.046 });
+      sleeve(c, 1.27, { w: 0.028, pad: 0.6, cuff: dark, band: 0.07 });
+      trousers('#241f22', 0.1, slim(0.006));
+      earrings('pearl');
+      shoes('#2a1e1d', { heel: 0.045, tip: 0.6, shaft: 0.54, chunky: 0.012, block: true });
+      return { arms: 1.34, legs: 0.2, chest: 0 };
+    }
+    case 'tuxedo': {
+      // Black velvet with satin lapels
+      const c = '#2b2530';
+      const velvet: Tint = (x, _y, z) => blend(c, '#6a5d74', 0.5 * Math.max(0, Math.cos(Math.atan2(x, z) - 0.7)) ** 6);
+      const r = around(0.026, { box: 0.5, down: 1.24, flare: 0.008 });
+      b.wrap({ rings: around(0.007), neck: cut(torso, 2.05, 0.062, 0.6), hem: 1.55, tint: '#fbf7f0', weigh: trunk });
+      both((s_) => b.patch(around(0.007), s_, [[top + 0.006, 0.012, 0.062], [top - 0.02, 0.008, 0.07], [top - 0.05, 0.03, 0.062]], '#ffffff', trunk, 0.01));
+      collar('#ffffff', { high: 0.036, out: 0.0, gap: 0.55 });
+      buttons(around(0.007), [1.95, 1.88, 1.81, 1.74].map((y) => [0, y]), '#1c181c', 0.0065, 0.003);
+      b.wrap({ rings: r, neck: cut(r, 1.64, 0.085, 1.05), hem: 1.25, tint: velvet, weigh: long, rows: 24 });
+      lapels(r, satin('#3a3240'), 1.64, 0.055, 0.013);
+      buttons(r, [[0.0, 1.6]], '#1c181c', 0.012);
+      b.patch(r, 1, [[1.86, 0.098, 0.142], [1.845, 0.096, 0.142]], '#fbf7f0', trunk, 0.014);
+      const y0 = top - 0.03; const f = on(torso, y0) + 0.028;
+      chest((k) => both((s_) => void k.ball(0.03, '#8a1f3c', [s_ * 0.03, y0, f], { size: [1.15, 0.72, 0.4], detail: 2 })));
+      chest((k) => k.ball(0.0125, '#6e1830', [0, y0, f + 0.006], { detail: 1 }));
+      sleeve(velvet, 1.28, { w: 0.02, pad: 0.6 });
+      for (const [k, s_] of LEFT) b.limb(move([[1.29, 0.035, 0.038], [1.268, 0.042, 0.045], [1.258, 0.042, 0.045], [1.25, 0.034, 0.036]], s_ * shoulder), '#fbf7f0', joint(`arm${k}`, `fore${k}`, Y.fore, 0.06), 18);
+      trousers('#2b2530', 0.07, (y) => mix(0.092, 0.078, smooth(1.1, 0.3, y)), { crease: true });
+      earrings('pearl');
+      shoes('#1f1a1e', { tip: 0.5, chunky: 0.014, sole: '#141014' });
+      return { arms: 1.34, legs: 0.2, chest: 1.98 };
+    }
+    case 'sequin': {
+      const c = '#c99a55';
+      const spark: Tint = (x, y, z) => { const n = Math.abs(Math.sin(Math.round(Math.atan2(x, z) * 16) * 127.1 + Math.round(y * 52) * 311.7) * 43758.5) % 1; return n > 0.82 ? '#fff3d2' : blend(c, n > 0.45 ? '#e8c684' : '#8f6630', 0.25 + n * 0.5); };
+      const r = around(0.01);
+      b.wrap({ rings: r, neck: cut(r, 1.97, 0.11, 0.35), hem: 1.52, tint: spark, weigh: trunk, sides: 64, rows: 28 });
+      sleeve(spark, 1.27, { w: 0.008, pad: 0.7 });
+      const line = slice(torso, 1.56, 1.32, 0.011); const last = line.at(-1)!;
+      b.wrap({ rings: [...line, [0.9, last[1] + 0.006, last[2] + 0.01, 0, last[4]]], neck: 1.56, hem: 0.93, tint: spark, weigh: long, sides: 64, rows: 30, thick: 0.008 });
+      earrings('hoop');
+      shoes('#2a2024', { heel: 0.05, tip: 0.7, open: true, chunky: 0.006 }); straps('#2a2024');
+      return { arms: 1.33, legs: 1.02, chest: 1.93 };
+    }
+    case 'tulle': {
+      // Three clouds of tulle under a satin bodice
+      const c = '#d9a3ab';
+      const r = around(0.009);
+      const heart = (a: number) => 1.945 + 0.022 * Math.exp(-(((Math.abs(a) - 0.5) / 0.28) ** 2)) - 0.04 * smooth(1.1, 2.4, Math.abs(a));
+      b.wrap({ rings: r, neck: heart, hem: 1.52, tint: satin(c), weigh: trunk });
+      chest((k) => both((s_) => { for (let i = 0; i < 5; i++) { const t = i / 4; const p: Vec = [s_ * mix(0.125, 0.105, t), mix(1.95, 2.078, t), mix(on(torso, 1.95, 0.125) + 0.004, 0.02, t)]; k.ball(0.02 - Math.abs(t - 0.5) * 0.008, i % 2 ? '#f2cdd0' : '#e6b3b9', p, { detail: 1, size: [1, 1, 0.7] }); } k.rod([s_ * 0.105, 2.078, 0.02], [s_ * 0.09, 1.9, -0.1], 0.005, '#e6b3b9', 0.005, 5); }));
+      const net = (k: number): Tint => (x, y, z) => { const a = Math.atan2(x, z); return blend(blend('#d9a3ab', '#f8e2e0', smooth(1.4, 0.5, y)), '#c4858f', 0.22 + 0.22 * Math.sin(a * 17 + k)); };
+      skirt(net(0), 0.3, { flare: 0.3, folds: 17, deep: 0.05, by: 0.016, rise: 1.56 });
+      skirt(net(2), 0.52, { flare: 0.29, folds: 14, deep: 0.06, by: 0.026, rise: 1.555 });
+      belt(1.555, '#f2cdd0', { high: 0.04, by: 0.028 });
+      necklace(2.01, PEARL, 0.0075, true); earrings('pearl');
+      shoes('#e6bdb6', { heel: 0.05, tip: 0.7, open: true, chunky: 0.006 }); straps('#e6bdb6');
+      return { arms: 2.056, legs: 0.7, chest: 1.8 };
+    }
   }
 }

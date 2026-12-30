@@ -1,5 +1,21 @@
 # QA checklist
 
+## Edition 1.1, step 6: a fuller shop and a new goal flower
+
+Checked on 30 December 2026 in Chromium. `npm test`: 117 of 117. `npm run e2e`: 67 of 67.
+
+| Check | Result |
+|---|---|
+| Edition 1.0 with a full demo year, then this build at the same address | All entries identical; only new, empty parts are added |
+| A backup file from edition 1.0 restored here | Same as above |
+| 16 new things for the room, 10 new outfits | Each looked at in the room; all five styles checked by day, three by night |
+| Everything that fits, in the room at once | Nothing overlaps, and the figure finds a way from every place to every other |
+| Two things for one place (desk, shelf, rug, armchair) | The new one comes in, the old one is put away and can be brought back |
+| The figure in every outfit | Under 40,000 triangles |
+| Goal flower | A bud at first, one petal for each step, full bloom at the end; each goal keeps its own colour and shape; checked on light and dark |
+
+- [ ] The speed of a full room on a real phone.
+
 ## Edition 1.1, step 5: evenings, letters, coins and the little shop
 
 Checked on 30 December 2026 in Chromium. `npm test`: 116 of 116. `npm run e2e`: 66 of 66.

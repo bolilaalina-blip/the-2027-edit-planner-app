@@ -261,7 +261,7 @@ export function createPerson(first: Me, style: RoomStyle, matte: Material, still
         out: [slide([side[0], 0, side[1]], Math.PI, STAND, 620)],
       };
     },
-    water: () => standing([-2.02, 0.34, -0.62], (s) => ({ ...STAND, lean: [0.05, 0, 0], back: [0.14, 0.12 + Math.sin(s * 1.5) * 0.16, 0], head: [0.26, Math.sin(s * 1.5) * 0.1, 0], handR: [-0.08 + Math.sin(s * 1.5) * 0.13, 1.62, 0.42], elbowR: [-0.9, -0.6, -0.4], handL: [0.24, 1.33, 0.08] }), () => { can.visible = true; }, (s) => {
+    water: () => standing([-1.8, 0.82, -1.18], (s) => ({ ...STAND, lean: [0.05, 0, 0], back: [0.14, 0.12 + Math.sin(s * 1.5) * 0.16, 0], head: [0.26, Math.sin(s * 1.5) * 0.1, 0], handR: [-0.08 + Math.sin(s * 1.5) * 0.13, 1.62, 0.42], elbowR: [-0.9, -0.6, -0.4], handL: [0.24, 1.33, 0.08] }), () => { can.visible = true; }, (s) => {
       const tilt = clamp((s - 0.45) * 2.2) * clamp((LAST / 1000 - 0.25 - s) * 3);
       palm('R', can.position);
       can.rotation.set(tilt * 0.62, Math.sin(s * 1.5) * 0.16, 0);

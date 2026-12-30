@@ -46,7 +46,7 @@ export function useRoomState(date: ISODate): RoomState {
       shine: see('home') ? shining(home.tasks) : [],
       books: see('library') ? books.filter((b) => b.status === 'finished').sort((a, b) => (a.finishedOn ?? '').localeCompare(b.finishedOn ?? '')).map((b) => b.color) : [],
       photos: pictures,
-      things: THINGS.filter((t) => shown(nest, t.id)).map((t) => t.id),
+      things: THINGS.filter((t, i) => shown(nest, t.id) && !(t.spot && THINGS.some((o, k) => k > i && o.spot === t.spot && shown(nest, o.id)))).map((t) => t.id),
       letter: see('letters') && arrived(letters, today).length > 0,
     };
   }, [hour, weather, today, hidden, days, habits, care, home, money, books, pictures, letters, nest]);

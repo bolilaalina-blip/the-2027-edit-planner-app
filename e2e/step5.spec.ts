@@ -69,10 +69,15 @@ test('things from the shop stay in the room, can be put away and are never lost'
   await expect(room(page).getByRole('radio', { name: 'Kimono robe' })).toHaveCount(0);
   await page.keyboard.press('Escape');
   await shop(page).click();
+  await sheet(page).getByRole('button', { name: 'Company' }).click();
   await expect(sheet(page).getByText(/to go/).first()).toBeVisible();
+  await sheet(page).getByRole('button', { name: 'Little things' }).click();
   await sheet(page).getByRole('button', { name: /Get it for .*Peonies/ }).click();
   await sheet(page).getByRole('button', { name: /Put away.*Peonies/ }).click();
+  await sheet(page).getByRole('button', { name: /Bring back.*Peonies/ }).click();
+  await sheet(page).getByRole('button', { name: /Get it for .*Tulips/ }).click(); // the same place on the desk
   await expect(sheet(page).getByRole('button', { name: /Bring back.*Peonies/ })).toBeVisible();
+  await expect(sheet(page).getByRole('button', { name: /Put away.*Tulips/ })).toBeVisible();
   await sheet(page).getByRole('button', { name: 'To wear' }).click();
   await sheet(page).getByRole('button', { name: /Get it for .*Kimono robe/ }).click();
   await expect(sheet(page).getByRole('button', { name: /On you now.*Kimono robe/ })).toBeDisabled();
@@ -103,7 +108,8 @@ for (const [width, theme] of [[360, 'cream'], [1280, 'midnight']] as const) test
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), what).toBe(true);
   };
   await shop(page).click();
-  await check('room things');
+  await check('little things');
+  for (const shelf of ['Furniture', 'Company']) { await sheet(page).getByRole('button', { name: shelf, exact: true }).click(); await check(shelf); }
   await sheet(page).getByRole('button', { name: 'To wear' }).click();
   await check('clothes');
   await sheet(page).getByRole('button', { name: 'Back to the room' }).click();
@@ -150,4 +156,15 @@ test('a petal opens with a step', async ({ context }) => {
   await expect(flower).toHaveAttribute('data-petals', '0');
   await page.getByRole('checkbox', { name: 'Buy shoes' }).click();
   await expect(flower).not.toHaveAttribute('data-petals', '0');
+});
+
+test('everything from the shop fits into the room at once', async ({ context }) => {
+  const all = ['tulips', 'butterflies', 'lanterns', 'mushroom', 'neon', 'discoball', 'wisteria', 'blossoms', 'arclamp', 'pouf', 'cloudrug', 'bench', 'canopy', 'gramophone', 'heartchair', 'ginger', 'cat', 'dog'];
+  const page = await open(context, { data: { ...year(), nest: { ...rich(6), bought: Object.fromEntries(all.map((id) => [id, 1])) } } });
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await expect(canvas(page)).toHaveAttribute('data-hour', 'day');
+  await room(page).getByRole('button', { name: 'Mirror: My look' }).click();
+  await expect(room(page).getByRole('radio', { name: 'Outfit', exact: true })).toBeVisible();
+  expect(errors).toEqual([]);
 });

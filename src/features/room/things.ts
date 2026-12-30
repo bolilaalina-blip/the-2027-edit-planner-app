@@ -1,12 +1,14 @@
-import { BufferAttribute, BufferGeometry, Color, type Color as Tone } from 'three';
+import { BufferAttribute, BufferGeometry, Color, Euler, Matrix4, Quaternion, Vector3, type Color as Tone } from 'three';
 import type { ThingId } from '@/data/shop';
 import type { RoomStyle } from '@/lib/model';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LOOKS, type Look } from './looks';
+import { MORE } from './more';
 import { Clay, type Vec } from './shapes';
 
 /** What coins bring into the room. `lamp` is for the parts that shine by themselves, `sheer` for thin cloth. */
 const Q = Math.PI / 2;
-interface Made { solid: BufferGeometry; lamp?: BufferGeometry; sheer?: BufferGeometry }
+export interface Made { solid: BufferGeometry; lamp?: BufferGeometry; sheer?: BufferGeometry }
 interface Place { at: Vec; turn: number; /** Takes room on the floor. */ foot?: boolean }
 export const PLACE_OF = (id: ThingId, style: RoomStyle): Place => {
   const low = style === 'japanese';
@@ -19,13 +21,29 @@ export const PLACE_OF = (id: ThingId, style: RoomStyle): Place => {
     canopy: { at: [-1.72, 0, -2.42], turn: 0 },
     gramophone: { at: [2.58, 0, -2.08], turn: 0.35 },
     shellchair: { at: [2.12, 0, 0.3], turn: -0.62 },
-    cat: { at: [-0.72, 0, 1.42], turn: 0.9 },
+    cat: { at: [-0.9, 0, 1.36], turn: 0.9 },
+    tulips: { at: [1.02, low ? 0.573 : 1.073, -2.72], turn: 0 },
+    lavender: { at: [1.02, low ? 0.573 : 1.073, -2.72], turn: 0 },
+    butterflies: { at: [-2.4, 0, 1.15], turn: 0 },
+    mushroom: { at: [2.58, 2.83, -2.7], turn: 0 },
+    neon: { at: [-2.93, 2.78, 2.42], turn: Q },
+    discoball: { at: [0.95, 0, 2.84], turn: 0.4 },
+    wisteria: { at: [-2.84, 3.36, -1.15], turn: 0 },
+    blossoms: { at: [-2.62, 0, 0.2], turn: 0 },
+    arclamp: { at: [2.8, 0, -1.5], turn: 0 },
+    checkrug: { at: [0.35, 0, 0.62], turn: 0 },
+    cloudrug: { at: [0.35, 0, 0.62], turn: 0 },
+    bench: { at: [-1.72, 0, 0.22], turn: 0 },
+    peacock: { at: [2.12, 0, 0.3], turn: -0.62 },
+    heartchair: { at: [2.12, 0, 0.3], turn: -0.62 },
+    ginger: { at: [-1.14, low ? 0.6 : 0.76, -1.78], turn: 0.7 },
+    dog: { at: [-0.4, 0.02, 1.08], turn: 0.6 },
   } satisfies Record<ThingId, Omit<Place, 'foot'>>)[id];
 };
 /** The figure walks around these. */
-export const ON_FLOOR: ThingId[] = ['pouf', 'cat', 'lanterns'];
+export const FEET: Partial<Record<ThingId, [number, number][]>> = { pouf: [[1.28, 1.92]], cat: [[-0.9, 1.36]], lanterns: [[2.6, 2.62]], dog: [[-0.4, 1.08]], bench: [[-2.2, 0.16], [-1.72, 0.16], [-1.24, 0.16]], discoball: [[0.95, 2.84]], arclamp: [[2.8, -1.5]] };
 /** Lights that switch on in the evening: where, and how wide the glow is. */
-export const GLOWS: Partial<Record<ThingId, [Vec, number][]>> = { lanterns: [[[2.6, 0.32, 2.62], 1.5]], moonlamp: [[[2.58, 3.0, -2.7], 1.7]] };
+export const GLOWS: Partial<Record<ThingId, [Vec, number][]>> = { lanterns: [[[2.6, 0.32, 2.62], 1.5]], moonlamp: [[[2.58, 3.0, -2.7], 1.7]], mushroom: [[[2.58, 3.02, -2.7], 1.5]], arclamp: [[[2.2, 1.8, -0.12], 1.7]], neon: [[[-2.8, 2.78, 2.42], 1.1]] };
 
 const peony = (c: Clay, [x, y, z]: Vec, r: number, light: string, deep: string) => {
   c.ball(r * 0.62, deep, [x, y, z], { detail: 2 });
@@ -33,11 +51,14 @@ const peony = (c: Clay, [x, y, z]: Vec, r: number, light: string, deep: string) 
 };
 
 /** Ears, a nose and a slow tail. The head and the tail are apart, so they can move. */
-const FUR = '#a19a9c';
-const fur = (x: number, y: number, z: number, c: Tone) => { const n = Math.abs(Math.sin(x * 517 + y * 911 + z * 733) * 43758.5) % 1; c.set(FUR).lerp(new Color(z > 0.1 && y < 0.3 ? '#f1eae4' : '#7f787c'), z > 0.1 && y < 0.3 ? 0.55 : 0.12 + n * 0.12 + 0.3 * Math.max(0, Math.sin(y * 42)) ** 4); };
+export interface Coat { base: string; dark: string; light: string }
+const GREY: Coat = { base: '#a19a9c', dark: '#7f787c', light: '#f1eae4' };
+const GINGER: Coat = { base: '#cf8a50', dark: '#a9602f', light: '#f8e8d4' };
+const furOf = ({ base, dark, light }: Coat) => (x: number, y: number, z: number, c: Tone) => { const n = Math.abs(Math.sin(x * 517 + y * 911 + z * 733) * 43758.5) % 1; c.set(base).lerp(new Color(z > 0.1 && y < 0.3 ? light : dark), z > 0.1 && y < 0.3 ? 0.55 : 0.12 + n * 0.12 + 0.3 * Math.max(0, Math.sin(y * 42)) ** 4); };
 export const CAT_HEAD: { sit: Vec; curl: Vec } = { sit: [0, 0.47, 0.09], curl: [0.17, 0.13, 0.13] };
 export const CAT_TAIL: Vec = [0.02, 0.05, -0.16];
-export function catBody(asleep: boolean) {
+export function catBody(asleep: boolean, coat = GREY) {
+  const [fur, FUR] = [furOf(coat), coat.base];
   const c = new Clay();
   if (asleep) {
     c.ball(0.27, fur, [0, 0.12, 0], { size: [1.12, 0.52, 0.94], detail: 4 }).ball(0.16, fur, [-0.12, 0.14, -0.02], { size: [1, 0.8, 1], detail: 3 });
@@ -49,7 +70,8 @@ export function catBody(asleep: boolean) {
   for (const s of [-1, 1]) c.ball(0.1, fur, [s * 0.12, 0.1, 0.0], { size: [0.62, 0.95, 1.2], detail: 3 }).tube(0.036, 0.034, 0.26, fur, [s * 0.052, 0.14, 0.12], { sides: 12 }).ball(0.042, '#f1eae4', [s * 0.052, 0.03, 0.14], { size: [0.95, 0.72, 1.3], detail: 2 }).ball(0.045, '#f1eae4', [s * 0.13, 0.03, 0.1], { size: [0.85, 0.66, 1.4], detail: 2 });
   return c.fire();
 }
-export function catHead(asleep: boolean) {
+export function catHead(asleep: boolean, coat = GREY) {
+  const [fur, FUR] = [furOf(coat), coat.base];
   const c = new Clay();
   c.ball(0.125, fur, [0, 0.07, 0], { size: [1.08, 0.92, 0.98], detail: 4 }).ball(0.052, '#f1eae4', [0, 0.035, 0.1], { size: [1.15, 0.72, 0.75], detail: 2 }).ball(0.013, '#c98a8a', [0, 0.055, 0.139], { size: [1.2, 0.8, 0.7], detail: 1 });
   for (const s of [-1, 1]) {
@@ -60,7 +82,7 @@ export function catHead(asleep: boolean) {
   }
   return c.fire();
 }
-export function catTail() { const c = new Clay(); let last: Vec = [0, 0, 0]; for (let i = 1; i <= 12; i++) { const t = i / 12; const p: Vec = [Math.sin(t * 2.5) * 0.27, 0.01 + t * t * 0.03, -Math.sin(t * 1.9) * 0.09 + t * 0.12]; c.rod(last, p, 0.037 - t * 0.008, FUR, 0.036 - t * 0.008, 9).ball(0.036 - t * 0.008, i > 10 ? '#7f787c' : FUR, p, { detail: 1 }); last = p; } return c.fire(); }
+export function catTail() { const FUR = GREY.base; const c = new Clay(); let last: Vec = [0, 0, 0]; for (let i = 1; i <= 12; i++) { const t = i / 12; const p: Vec = [Math.sin(t * 2.5) * 0.27, 0.01 + t * t * 0.03, -Math.sin(t * 1.9) * 0.09 + t * 0.12]; c.rod(last, p, 0.037 - t * 0.008, FUR, 0.036 - t * 0.008, 9).ball(0.036 - t * 0.008, i > 10 ? '#7f787c' : FUR, p, { detail: 1 }); last = p; } return c.fire(); }
 
 /** Falls from a ring under the ceiling and opens towards the reader. */
 function veil() {
@@ -155,6 +177,12 @@ const BUILD: Record<ThingId, (P: Look, lamp: Clay) => Clay | Made> = {
     return c;
   },
   cat() { return { solid: catBody(false) }; },
+  ginger() {
+    const head = catHead(true, GINGER);
+    head.applyMatrix4(new Matrix4().compose(new Vector3(...CAT_HEAD.curl), new Quaternion().setFromEuler(new Euler(0.5, 0.5, 0)), new Vector3(1, 1, 1)));
+    return { solid: mergeGeometries([catBody(true, GINGER), head])! };
+  },
+  ...MORE,
 };
 const coneOf = (r: number, h: number) => { const c = new Clay().tube(0.02, r, h, '#fff', [0, 0, 0], { sides: 4, turn: [0, Math.PI / 4, 0] }).fire(); c.deleteAttribute('color'); return c; };
 function petalHorn() {
@@ -173,6 +201,6 @@ const made = new Map<string, Made>();
 /** Built once per style and kept. */
 export function thing(id: ThingId, style: RoomStyle): Made {
   const k = `${id} ${style}`;
-  if (!made.has(k)) { const lamp = new Clay(); const c = BUILD[id](LOOKS[style], lamp); made.set(k, c instanceof Clay ? { solid: c.fire(), ...((id === 'lanterns' || id === 'moonlamp') && { lamp: lamp.fire() }) } : c); }
+  if (!made.has(k)) { const lamp = new Clay(); const c = BUILD[id](LOOKS[style], lamp); made.set(k, c instanceof Clay ? { solid: c.fire(), ...(!lamp.empty && { lamp: lamp.fire() }) } : c); }
   return made.get(k)!;
 }

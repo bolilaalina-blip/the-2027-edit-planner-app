@@ -8,10 +8,11 @@ import { Sheet } from '@/components/Sheet';
 import { Button, Field, QuickAdd, Select } from '@/components/ui';
 import { ROOMS } from '@/data/rooms';
 import { deviceToday } from '@/lib/dates';
+import { actForHome } from '@/lib/acts';
 import { countOf, startAgain, tickHome } from '@/lib/home';
 import { newId, type HomeTask, type RoomId } from '@/lib/model';
 import { update, useData } from '@/state/store';
-import { toast } from '@/state/ui';
+import { perform, toast } from '@/state/ui';
 
 const add = (text: string, area: RoomId) => update((d) => { d.home.tasks.push({ id: newId(), area, text, createdAt: Date.now() }); });
 
@@ -46,7 +47,7 @@ function Room({ room, tasks, onOpen }: { room: (typeof ROOMS)[number]; tasks: Ho
         {all > 0 && <p className="shrink-0"><span className="font-display text-xl">{done}</span><span className="text-muted">/{all}<span className="sr-only"> done</span></span></p>}
       </div>
       {all > 0 && <Progress label={`${room.name}: done`} value={done} max={all} />}
-      {all > 0 && <ul className="mt-1 divide-y divide-dashed divide-line">{tasks.map((t) => <CheckLine key={t.id} text={t.text} done={!!t.doneOn} onToggle={(v) => update((d) => tickHome(d, t.id, v, deviceToday()))} onOpen={() => onOpen(t)} />)}</ul>}
+      {all > 0 && <ul className="mt-1 divide-y divide-dashed divide-line">{tasks.map((t) => <CheckLine key={t.id} text={t.text} done={!!t.doneOn} onToggle={(v) => { update((d) => tickHome(d, t.id, v, deviceToday())); if (v) perform(actForHome(t.text)); }} onOpen={() => onOpen(t)} />)}</ul>}
       <QuickAdd label={`Add to ${room.name.toLowerCase()}`} hint={all ? 'Add a task' : room.hint} onAdd={(text) => add(text, room.id)} />
       {all > 0 && done === all && <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 rounded-control bg-soft py-1 pr-1 pl-3.5"><p>All lovely in here.</p><Button variant="quiet" className="px-3.5 text-[15px] text-ink!" onClick={again}><Icon name="repeat" size={16} />Start again<span className="sr-only">: {room.name}</span></Button></div>}
     </section>

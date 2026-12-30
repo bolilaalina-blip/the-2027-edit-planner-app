@@ -6,10 +6,12 @@ import { SectionTitle } from '@/components/PageTitle';
 import { Button } from '@/components/ui';
 import { HabitSheet } from '@/features/habits/HabitSheet';
 import { deviceToday, type ISODate } from '@/lib/dates';
+import { actForHabit } from '@/lib/acts';
+import { earn, takeBack } from '@/lib/coins';
 import { award } from '@/lib/growth';
 import type { Habit } from '@/lib/model';
 import { dueWeight, habitsOn } from '@/lib/tasks';
-import { dayIn, update, useData } from '@/state/store';
+import { dayIn, update, useData, useStore } from '@/state/store';
 import { perform } from '@/state/ui';
 
 const NONE: string[] = [];
@@ -21,11 +23,12 @@ export function toggleHabit(id: string, date: ISODate, done: boolean) {
   update((d) => {
     const day = dayIn(d, date);
     day.habits = day.habits.filter((x) => x !== id);
-    if (!done) return;
+    if (!done) { takeBack(d, `habit:${id}:${date}`); return; }
+    earn(d, `habit:${id}:${date}`, deviceToday());
     day.habits.push(id);
     award(d, { source: 'habit', id, date, due: dueWeight(habitsOn(d.habits, date)) }, deviceToday());
   });
-  if (done) perform('water');
+  if (done) perform(actForHabit(useStore.getState().data.habits.find((h) => h.id === id)));
 }
 
 export function HabitTiles({ date }: { date: ISODate }) {

@@ -13,6 +13,7 @@ export const year = (settings: Slices = {}): Slices => ({
   months: { '2027-03': { goal: 'Move slowly', results: [], wins: '', lessons: '', changing: '' } },
   goals: [{ id: 'g1', title: 'Run ten', why: '', createdAt: 1, milestones: [{ id: 'm1', text: 'Run five', quarter: 1, createdAt: 1, steps: [{ id: 's1', text: 'Buy shoes', month: 3, createdAt: 1 }] }] }],
   care: { rituals: [{ id: 'coffee', name: 'Slow coffee', icon: 'cup' }, { id: 'bath', name: 'A bath with the door locked', note: 'Lavender salts and no phone', icon: 'bath' }, { id: 'walk', name: 'A walk', icon: 'walk' }], days: { '2027-03-10': { chosen: ['bath'], done: ['walk'] } } },
+  letters: [{ id: 'l1', text: 'I hope you kept the morning walks.', writtenOn: '2026-12-30', opensOn: '2027-01-30', openedOn: '2027-01-30' }, { id: 'l2', text: 'A secret for the summer.', writtenOn: '2027-03-01', opensOn: '2027-07-01' }],
   home: { tasks: [{ id: 'h1', area: 'kitchen', text: 'Descale the kettle', doneOn: '2027-03-10', createdAt: 1 }, { id: 'h2', area: 'living', text: 'Wash the big blanket and hang it outside while the sun is there', createdAt: 2 }] },
   library: { bookGoal: 12, books: [{ id: 'b1', title: 'The Salt House', author: 'Ada Holm', status: 'finished', percent: 100, rating: 4, review: 'Quiet.', finishedOn: '2027-02-02', color: 'teal', createdAt: 1 }], watch: [], notes: [{ id: 'n1', title: 'Gift ideas', text: 'A green teapot', tags: ['people'], pinned: true, createdAt: 1, updatedAt: 1 }] },
 });
@@ -32,7 +33,7 @@ export async function open(context: BrowserContext, { on = '2027-03-10T09:30:00'
 /** Saving waits a moment for the next change. */
 export const saved = (page: Page) => page.waitForTimeout(800);
 
-export const PAGES = ['today', 'week', 'month', 'year', 'year/stamps', 'year/calendar', 'habits', 'wellbeing', 'self-care', 'home', 'garden', 'garden/seals', 'garden/collection', 'money', 'money/savings', 'money/year', 'goals', 'goals/goal/g1', 'goals/vision', 'goals/wheel', 'goals/reviews', 'goals/reviews/year', 'library', 'library/watchlist', 'library/notes', 'library/notes/n1', 'settings', 'kit'];
+export const PAGES = ['today', 'week', 'month', 'year', 'year/stamps', 'year/calendar', 'habits', 'wellbeing', 'self-care', 'home', 'letters', 'garden', 'garden/seals', 'garden/collection', 'money', 'money/savings', 'money/year', 'goals', 'goals/goal/g1', 'goals/vision', 'goals/wheel', 'goals/reviews', 'goals/reviews/year', 'library', 'library/watchlist', 'library/notes', 'library/notes/n1', 'settings', 'kit'];
 export async function visit(page: Page, path: string) {
   await page.evaluate((p) => { location.hash = `#/${p}`; }, path);
   await page.waitForFunction((p) => location.hash === `#/${p}`, path);

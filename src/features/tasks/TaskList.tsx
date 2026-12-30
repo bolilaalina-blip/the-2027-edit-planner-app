@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { CheckLine } from '@/components/Check';
 import { Icon } from '@/components/Icon';
 import { deviceToday, formatShort, formatTime, type ISODate } from '@/lib/dates';
+import { actForTask } from '@/lib/acts';
+import { earn, takeBack, type CoinKey } from '@/lib/coins';
 import { award } from '@/lib/growth';
 import { newId, type Task } from '@/lib/model';
 import { isDone } from '@/lib/tasks';
@@ -14,15 +16,19 @@ export function addTask(text: string, date: ISODate | null) {
 }
 
 export function toggleTask(id: string, date: ISODate, done: boolean) {
+  let text = '';
   update((d) => {
     const t = d.tasks.find((x) => x.id === id);
     if (!t) return;
+    text = t.text;
+    const coin: CoinKey = t.repeat ? `task:${id}:${date}` : `task:${id}`;
     t.doneOn = t.repeat ? t.doneOn.filter((x) => x !== date) : [];
-    if (!done) return;
+    if (!done) { takeBack(d, coin); return; }
+    earn(d, coin, deviceToday());
     t.doneOn.push(date);
     award(d, { source: 'task', id, date, text: t.text, createdAt: t.createdAt }, deviceToday());
   });
-  if (done) perform('desk');
+  if (done) perform(actForTask(text));
 }
 
 const PRIORITY = ['', 'Important', 'Must do'];

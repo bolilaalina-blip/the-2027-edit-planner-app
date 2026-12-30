@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { Sheet } from '@/components/Sheet';
 import { Button, Field } from '@/components/ui';
 import { FIRST_DAY, LAST_DAY, clampToYear, deviceToday, isRealDate, type ISODate } from '@/lib/dates';
+import { earn, takeBack } from '@/lib/coins';
 import { addToJar, fillOf, formatMoney, markPassed, parseMoney, savedIn, typed } from '@/lib/money';
 import { newId, type Jar } from '@/lib/model';
 import { play } from '@/lib/sound';
 import { update, useData, useStore } from '@/state/store';
-import { toast } from '@/state/ui';
+import { perform, toast } from '@/state/ui';
 import { Amount } from './Amount';
 
 const SAY = { 0.25: 'A quarter of the way', 0.5: 'Halfway there', 0.75: 'Three quarters in', 1: '' } as const;
@@ -20,14 +21,17 @@ function move(jar: Jar, cents: number, date: ISODate) {
     if (!j) return;
     const before = fillOf(j);
     was.full = addToJar(d, j.id, cents, date, id);
+    if (cents > 0) earn(d, `jar:${id}`, deviceToday());
     was.mark = j.target ? markPassed(before, fillOf(j)) : null;
   });
+  if (cents > 0) perform('coin');
   const { full, mark } = was;
   if (useStore.getState().data.settings.sounds && cents > 0) play(mark ? 'chime' : 'coin');
   toast(full ? `${jar.name} is full. It is in your Hall of Wins.` : mark === 1 ? `${jar.name} is full again` : mark ? SAY[mark] : cents > 0 ? 'In the jar' : 'Taken out', () => update((d) => {
     const x = d.money.jars.find((y) => y.id === jar.id);
     if (!x) return;
     x.adds = x.adds.filter((a) => a.id !== id);
+    takeBack(d, `jar:${id}`);
     if (full) { delete x.doneOn; d.vision.wins = d.vision.wins.filter((w) => w.id !== jar.id); }
   }));
 }

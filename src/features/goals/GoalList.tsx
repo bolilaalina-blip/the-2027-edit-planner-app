@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router';
 import { Progress } from '@/components/garden/Progress';
+import { GoalFlower } from './GoalFlower';
 import { Icon } from '@/components/Icon';
 import { Card, IconButton, QuickAdd } from '@/components/ui';
 import { areaName } from '@/data/reviews';
@@ -23,10 +24,11 @@ export function GoalList() {
         {goals.map((g) => {
           const p = progress(g);
           return (
-            <Link key={g.id} to={`/goals/goal/${g.id}`} className="block rounded-card bg-paper p-4 shadow-card hover:bg-soft/40 md:p-5">
+            <Link key={g.id} to={`/goals/goal/${g.id}`} className="flex items-center gap-4 rounded-card bg-paper p-4 shadow-card hover:bg-soft/40 md:p-5">
+              <GoalFlower goal={g} size={76} /><span className="block min-w-0 flex-1">
               <span className="flex items-start justify-between gap-3"><span className="min-w-0"><span className="block font-display text-[21px] leading-tight break-words">{g.title}</span>{g.area && <span className="text-sm text-muted">{areaName(g.area)}</span>}</span><Icon name={g.doneOn ? 'star' : 'right'} size={20} /></span>
               <span className="mt-3 block"><Progress label={g.title} value={Math.round(p.share * 100)} max={100} /></span>
-              <span className="mt-2 block text-[15px] text-muted">{g.doneOn ? 'Complete' : p.all ? `${p.done} of ${p.all} ${p.all === 1 ? 'step' : 'steps'}` : 'Ready for its first milestone'}</span>
+              <span className="mt-2 block text-[15px] text-muted">{g.doneOn ? 'Complete' : p.all ? `${p.done} of ${p.all} ${p.all === 1 ? 'step' : 'steps'}` : 'Ready for its first milestone'}</span></span>
             </Link>
           );
         })}

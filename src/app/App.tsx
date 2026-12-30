@@ -15,6 +15,7 @@ const Money = lazy(() => import('@/features/money/Money'));
 const Goals = lazy(() => import('@/features/goals/Goals'));
 const SelfCare = lazy(() => import('@/features/care/SelfCare'));
 const Home = lazy(() => import('@/features/home/Home'));
+const Letters = lazy(() => import('@/features/letters/Letters'));
 const Library = lazy(() => import('@/features/library/Library'));
 const Kit = lazy(() => import('@/features/kit/Kit'));
 
@@ -41,6 +42,7 @@ export function App() {
           <Route path="/wellbeing" element={<Wellbeing />} />
           <Route path="/self-care" element={<SelfCare />} />
           <Route path="/home" element={<Home />} />
+          <Route path="/letters" element={<Letters />} />
           <Route path="/garden/:view?" element={<Garden />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/kit" element={<Kit />} />

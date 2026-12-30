@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { create } from 'zustand';
-import type { Act } from '@/features/room/moves';
+import type { Act } from '@/lib/acts';
 import { deviceToday } from '@/lib/dates';
 
 export type Moment = { kind: 'badge' | 'challenge'; id: string; gift?: string } | { kind: 'badges'; ids: string[] } | { kind: 'level'; level: number } | { kind: 'golden'; month: string };

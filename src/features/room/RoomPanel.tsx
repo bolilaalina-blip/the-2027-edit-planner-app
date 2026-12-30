@@ -6,12 +6,16 @@ import { Icon } from '@/components/Icon';
 import { Picture } from '@/components/Picture';
 import { Button, QuickAdd } from '@/components/ui';
 import { dreamOf } from '@/data/dreams';
+import { VisionPhotos } from '@/features/goals/VisionPhotos';
+import { LetterSheet, longDate } from '@/features/letters/LetterSheet';
 import { JarMoney } from '@/features/money/MoneyMoves';
 import { TaskList, addTask } from '@/features/tasks/TaskList';
 import { toggleHabit } from '@/features/today/HabitTiles';
+import { actForRitual } from '@/lib/acts';
 import { careOn, momentOf, setMoment } from '@/lib/care';
 import { deviceToday, type ISODate } from '@/lib/dates';
-import type { Jar } from '@/lib/model';
+import { arrived, waiting } from '@/lib/letters';
+import type { Jar, Letter } from '@/lib/model';
 import { formatMoney, savedIn } from '@/lib/money';
 import { habitsOn, tasksOn } from '@/lib/tasks';
 import { update, useData } from '@/state/store';
@@ -76,8 +80,7 @@ function Savings() {
 function Vision() {
   const { words, intention } = useData((d) => d.vision);
   const own = words.filter((w) => w.trim());
-  if (!own.length && !intention.trim()) return <Empty>Three words for 2027 and what you are making room for.</Empty>;
-  return <>{own.length > 0 && <p className="font-display text-[25px] leading-tight break-words text-accent">{own.join(', ')}</p>}{intention.trim() && <p className="mt-1.5 line-clamp-5 break-words">{intention}</p>}</>;
+  return <>{!own.length && !intention.trim() && <Empty>Three words for 2027 and what you are making room for.</Empty>}{own.length > 0 && <p className="font-display text-[25px] leading-tight break-words text-accent">{own.join(', ')}</p>}{intention.trim() && <p className="mt-1.5 line-clamp-5 break-words">{intention}</p>}<div className="mt-3"><VisionPhotos small /></div></>;
 }
 
 function Care() {
@@ -85,10 +88,25 @@ function Care() {
   const today = deviceToday();
   const day = careOn(care, today);
   if (!care.rituals.length) return <Empty>Your tray is empty. Add something you love.</Empty>;
-  return <ul className={LIST}>{care.rituals.slice(0, 6).map((r) => <CheckLine key={r.id} text={r.name} done={momentOf(day, r.id) === 'done'} onToggle={(v) => { update((d) => setMoment(d, r.id, today, v ? 'done' : 'idle')); if (v) perform('cup'); }} />)}</ul>;
+  return <ul className={LIST}>{care.rituals.slice(0, 6).map((r) => <CheckLine key={r.id} text={r.name} done={momentOf(day, r.id) === 'done'} onToggle={(v) => { update((d) => setMoment(d, r.id, today, v ? 'done' : 'idle')); if (v) perform(actForRitual(r)); }} />)}</ul>;
 }
 
-const INSIDE: Record<SpotId, (p: { date: ISODate; onFace: (close: boolean) => void }) => ReactNode> = { mirror: Mirror, planter: Habits, desk: Tasks, shelf: Books, jar: Savings, board: Vision, armchair: Care };
+function Mail() {
+  const letters = useData((d) => d.letters);
+  const today = deviceToday();
+  const [reading, setReading] = useState<Letter | null>(null);
+  const [due, sleeping] = [arrived(letters, today), waiting(letters, today)];
+  return (
+    <>
+      {due.length > 0 ? <><p>A letter from you has arrived. You sealed it on {longDate(due[0]!.writtenOn)}.</p><Button className="mt-3" onClick={() => setReading(due[0]!)}>Open it</Button></>
+        : sleeping.length ? <p>{sleeping.length === 1 ? 'One letter is' : `${sleeping.length} letters are`} on the way. The next one opens on {longDate(sleeping[0]!.opensOn)}.</p>
+          : <Empty>Write to the you of a later day. It stays sealed until then.</Empty>}
+      {reading && <LetterSheet letter={reading} onClose={() => setReading(null)} />}
+    </>
+  );
+}
+
+const INSIDE: Record<SpotId, (p: { date: ISODate; onFace: (close: boolean) => void }) => ReactNode> = { mirror: Mirror, planter: Habits, desk: Tasks, shelf: Books, jar: Savings, board: Vision, armchair: Care, letter: Mail };
 
 export function RoomPanel({ spot, date, onFace }: { spot: (typeof SPOTS)[number]; date: ISODate; onFace: (close: boolean) => void }) {
   const Inside = INSIDE[spot.id];
@@ -96,7 +114,7 @@ export function RoomPanel({ spot, date, onFace }: { spot: (typeof SPOTS)[number]
     <div key={spot.id} className="anim-page">
       <h2 className="mb-1 font-display text-[23px]">{spot.name}</h2>
       <Inside date={date} onFace={onFace} />
-      {spot.path && <Link to={spot.path} className="mt-2 -ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-full px-1 font-semibold text-accent hover:underline">{spot.id === 'desk' ? 'See the whole week' : `Open ${spot.name.toLowerCase()}`}<Icon name="right" size={18} /></Link>}
+      {spot.path && <Link to={spot.path} className="mt-2 -ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-full px-1 font-semibold text-accent hover:underline">{spot.id === 'desk' ? 'See the whole week' : spot.id === 'letter' ? 'Write a letter' : `Open ${spot.name.toLowerCase()}`}<Icon name="right" size={18} /></Link>}
     </div>
   );
 }

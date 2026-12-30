@@ -8,7 +8,7 @@ const no3D = () => { HTMLCanvasElement.prototype.getContext = (() => null) as ne
 
 test('every thing in the room opens its part of the planner', async ({ context }) => {
   const page = await open(context);
-  for (const [name, heading, link] of [['Flower box: Habits', 'Habits', '#/habits'], ['Wall board: Vision board', 'Vision board', '#/goals/vision'], ['Desk: Today’s tasks', 'Today’s tasks', '#/week'], ['Bookshelf: Books', 'Books', '#/library'], ['Armchair: Self care', 'Self care', '#/self-care'], ['Savings jar: Savings', 'Savings', '#/money/savings']] as const) {
+  for (const [name, heading, link] of [['Flower box: Habits', 'Habits', '#/habits'], ['Wall board: Vision board', 'Vision board', '#/goals/vision'], ['Desk: Today’s tasks', 'Today’s tasks', '#/week'], ['Bookshelf: Books', 'Books', '#/library'], ['Armchair: Self care', 'Self care', '#/self-care'], ['Savings jar: Savings', 'Savings', '#/money/savings'], ['Envelope: Letters', 'Letters', '#/letters']] as const) {
     await dot(page, name).click();
     await expect(room(page).getByRole('heading', { name: heading })).toBeVisible();
     await expect(room(page).getByRole('link')).toHaveAttribute('href', link);

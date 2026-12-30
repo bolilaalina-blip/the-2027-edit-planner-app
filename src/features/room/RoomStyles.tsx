@@ -2,17 +2,22 @@ import { useId } from 'react';
 import type { RoomStyle } from '@/lib/model';
 import { update, useData } from '@/state/store';
 import academia from './stills/academia.webp';
+import academiaN from './stills/academia-night.webp';
 import boho from './stills/boho.webp';
+import bohoN from './stills/boho-night.webp';
 import cozy from './stills/cozy.webp';
+import cozyN from './stills/cozy-night.webp';
 import japanese from './stills/japanese.webp';
+import japaneseN from './stills/japanese-night.webp';
 import paris from './stills/paris.webp';
+import parisN from './stills/paris-night.webp';
 
-export const ROOMS: { id: RoomStyle; label: string; note: string; still: string }[] = [
-  { id: 'paris', label: 'Paris', note: 'Panelled walls and plum velvet', still: paris },
-  { id: 'academia', label: 'Dark academia', note: 'Leather, gold frames and old books', still: academia },
-  { id: 'cozy', label: 'Cozy', note: 'String lights and soft wool', still: cozy },
-  { id: 'japanese', label: 'Japanese', note: 'Tatami, paper screens and blossom', still: japanese },
-  { id: 'boho', label: 'Boho chic', note: 'Rattan, terracotta and plants', still: boho },
+export const ROOMS: { id: RoomStyle; label: string; note: string; still: string; night: string }[] = [
+  { id: 'paris', label: 'Paris', note: 'Panelled walls and plum velvet', still: paris, night: parisN },
+  { id: 'academia', label: 'Dark academia', note: 'Leather, gold frames and old books', still: academia, night: academiaN },
+  { id: 'cozy', label: 'Cozy', note: 'String lights and soft wool', still: cozy, night: cozyN },
+  { id: 'japanese', label: 'Japanese', note: 'Tatami, paper screens and blossom', still: japanese, night: japaneseN },
+  { id: 'boho', label: 'Boho chic', note: 'Rattan, terracotta and plants', still: boho, night: bohoN },
 ];
 export const roomOf = (id: RoomStyle) => ROOMS.find((r) => r.id === id)!;
 

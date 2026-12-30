@@ -27,6 +27,7 @@ export const monthIn = (d: AppData, key: string) => (d.months[key] ??= emptyMont
 
 const dirty = new Set<SliceName>();
 let timer: ReturnType<typeof setTimeout> | undefined;
+let changed = -Infinity;
 let fromOtherTab = false;
 const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('edit2027');
 
@@ -87,7 +88,10 @@ export async function start() {
     tending = setTimeout(tend, 250);
     for (const n of SLICE_NAMES) if (s.data[n] !== prev.data[n]) dirty.add(n);
     clearTimeout(timer);
-    timer = setTimeout(flush, 300);
+    // A single entry is saved at once: the page may be closed, or busy with the room, a moment later. Typing is saved in pauses.
+    const calm = performance.now() - changed > 400;
+    changed = performance.now();
+    if (calm) queueMicrotask(flush); else timer = setTimeout(flush, 300);
   });
 
   let seen = deviceToday();

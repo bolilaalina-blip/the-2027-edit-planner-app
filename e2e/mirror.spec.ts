@@ -56,7 +56,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) test(`ticking 
   const canvas = room(page).locator('canvas');
   await dot(page, 'Flower box: Habits').click();
   await room(page).getByRole('checkbox', { name: 'Walk outside' }).click();
-  await expect(canvas).toHaveAttribute('data-act', 'water', { timeout: 15_000 });
+  await expect(canvas).toHaveAttribute('data-act', 'sport', { timeout: 15_000 });
   await page.keyboard.press('Escape');
   await dot(page, 'Desk: Today’s tasks').click();
   await room(page).getByRole('checkbox', { name: 'Send the invoice' }).click();
@@ -74,7 +74,7 @@ test('what is ticked on another page is played on the way back', async ({ contex
   const box = page.locator('[role=checkbox][aria-label="Walk outside"][aria-checked=false]').first();
   await box.click();
   await page.goto('#/today');
-  await expect(room(page).locator('canvas')).toHaveAttribute('data-act', 'water', { timeout: 15_000 });
+  await expect(room(page).locator('canvas')).toHaveAttribute('data-act', 'sport', { timeout: 15_000 });
 });
 
 test('without 3D there is no mirror', async ({ context }) => {

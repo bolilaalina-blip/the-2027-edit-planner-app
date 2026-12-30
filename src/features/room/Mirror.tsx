@@ -2,7 +2,8 @@ import { useEffect, useId, useState, type ReactNode } from 'react';
 import { Icon } from '@/components/Icon';
 import { Button, Field, Segmented } from '@/components/ui';
 import { EYE_TONES, GLASSES_NAMES, HAIR_NAMES, HAIR_TONES, OUTFIT_NAMES, SHAPE_NAMES, SKINS } from '@/data/me';
-import { EYE_COLORS, GLASSES, HAIR_COLORS, HAIRS, OUTFITS, SHAPES, type Me } from '@/lib/model';
+import { has } from '@/lib/coins';
+import { EYE_COLORS, GLASSES, HAIR_COLORS, HAIRS, OUTFITS, SHAPES, SHOP_OUTFITS, type Me } from '@/lib/model';
 import { update, useData } from '@/state/store';
 
 type Tab = 'me' | 'hair' | 'face' | 'outfit';
@@ -41,16 +42,19 @@ function Tones<T extends string | number>({ label, list, value, onPick }: { labe
   );
 }
 
-/** Everything about the figure in the room. All of it is open to everyone. */
+/** Everything about the figure in the room. Only a few outfits wait in the shop. */
 export function Mirror({ onFace }: { onFace: (close: boolean) => void }) {
   const me = useData((d) => d.settings.me);
   const name = useData((d) => d.settings.name);
+  const nest = useData((d) => d.nest);
+  // What is in the wardrobe: everything but the clothes that still hang in the shop
+  const wardrobe = OUTFITS.filter((o) => o === me.outfit || !(SHOP_OUTFITS as readonly string[]).includes(o) || has(nest, o));
   const [tab, setTab] = useState<Tab>('me');
   const near = tab === 'hair' || tab === 'face';
   // Only when it changes: the room is already looking at the whole figure when the mirror opens
   const [was, setWas] = useState(false);
   useEffect(() => { if (near !== was) { setWas(near); onFace(near); } }, [near, was, onFace]);
-  const surprise = () => set({ hair: any(HAIRS), hairColor: any(HAIR_COLORS), eyes: any(EYE_COLORS), outfit: any(OUTFITS), glasses: Math.random() < 0.6 ? 'none' : any(GLASSES) });
+  const surprise = () => set({ hair: any(HAIRS), hairColor: any(HAIR_COLORS), eyes: any(EYE_COLORS), outfit: any(wardrobe), glasses: Math.random() < 0.6 ? 'none' : any(GLASSES) });
   return (
     <div>
       <div className="[&_legend]:sr-only"><Segmented label="What to change" value={tab} options={TABS} onChange={setTab} /></div>
@@ -74,7 +78,7 @@ export function Mirror({ onFace }: { onFace: (close: boolean) => void }) {
           <Words label="Glasses" list={GLASSES} names={GLASSES_NAMES} value={me.glasses} onPick={(glasses) => set({ glasses })} />
         </>
       )}
-      {tab === 'outfit' && <Words label="Outfit" list={OUTFITS} names={OUTFIT_NAMES} value={me.outfit} onPick={(outfit) => set({ outfit })} />}
+      {tab === 'outfit' && <Words label="Outfit" list={wardrobe} names={OUTFIT_NAMES} value={me.outfit} onPick={(outfit) => set({ outfit })} />}
       <p className="mt-4 text-sm text-muted">Everything goes with everything. Drag sideways to turn around.</p>
     </div>
   );

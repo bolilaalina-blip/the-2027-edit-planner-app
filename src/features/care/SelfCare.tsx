@@ -4,6 +4,7 @@ import { Picture } from '@/components/Picture';
 import { PageTitle, SectionTitle } from '@/components/PageTitle';
 import { Button, IconButton } from '@/components/ui';
 import { careOn, chooseRitual, momentOf, momentsInWeek, setMoment, type Moment } from '@/lib/care';
+import { actForRitual } from '@/lib/acts';
 import type { ISODate } from '@/lib/dates';
 import type { Ritual } from '@/lib/model';
 import { update, useData, useStore } from '@/state/store';
@@ -65,7 +66,7 @@ const NEXT: Record<Moment, Moment> = { idle: 'chosen', chosen: 'done', done: 'id
 function Card({ r, moment, today, glow, onEdit }: { r: Ritual; moment: Moment; today: ISODate; glow: number; onEdit: () => void }) {
   const go = () => {
     update((d) => setMoment(d, r.id, today, NEXT[moment]));
-    if (moment === 'chosen') perform('cup');
+    if (moment === 'chosen') perform(actForRitual(r));
     if (moment === 'chosen') toast(`${r.name}: enjoyed`, () => update((d) => setMoment(d, r.id, today, 'chosen')));
   };
   return (

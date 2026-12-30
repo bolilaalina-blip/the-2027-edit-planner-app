@@ -11,6 +11,7 @@ import { monthsOf, progress, quarterOf } from '@/lib/goals';
 import { newId, type AreaId, type Goal, type Milestone, type Quarter, type Step } from '@/lib/model';
 import { update, useData } from '@/state/store';
 import { toast } from '@/state/ui';
+import { GoalFlower } from './GoalFlower';
 import { addAction, toggleGoal, toggleMilestone, toggleStep } from './actions';
 
 const QUARTERS: { q: Quarter; line: string }[] = [{ q: 1, line: 'January to March' }, { q: 2, line: 'April to June' }, { q: 3, line: 'July to September' }, { q: 4, line: 'October to December' }];
@@ -32,9 +33,9 @@ export function GoalPage({ goal: g }: { goal: Goal }) {
       <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-6">
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 md:order-2 lg:gap-6">
           <Card>
-            <p className="font-display text-[34px] leading-tight">{Math.round(p.share * 100)}%</p>
+            <div className="flex items-center gap-4"><GoalFlower goal={g} size={104} /><p className="font-display text-[34px] leading-tight">{Math.round(p.share * 100)}%</p></div>
             <div className="my-2"><Progress label="Progress" value={Math.round(p.share * 100)} max={100} /></div>
-            <p className="mb-3 text-[15px] text-muted">{g.doneOn ? `Complete since ${formatShort(g.doneOn).slice(4)}.` : p.all ? `${p.done} of ${p.all} ${p.all === 1 ? 'step' : 'steps'} done.` : 'It moves with every step you tick.'}</p>
+            <p className="mb-3 text-[15px] text-muted">{g.doneOn ? `Complete since ${formatShort(g.doneOn).slice(4)}.` : p.all ? `${p.done} of ${p.all} ${p.all === 1 ? 'step' : 'steps'} done.` : 'A petal opens with every step you tick.'}</p>
             <Button variant={g.doneOn || p.share < 1 ? 'outline' : 'primary'} onClick={() => toggleGoal(g.id, !g.doneOn)}>{g.doneOn ? 'Open it again' : 'Mark as complete'}</Button>
           </Card>
           <Card title="Why it matters"><Lines hideLabel label="Why it matters" rows={3} value={g.why} placeholder="For the days when it feels far away" onChange={(e) => edit((x) => { x.why = e.target.value; })} /></Card>

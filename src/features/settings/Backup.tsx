@@ -75,6 +75,7 @@ export function BackupPanel() {
     const { name, theme, tint, weekStart, currency, timeFormat, holidays, hidden, bloom, room, roomStyle, me, gamification, sounds, gentleDays, onboarded } = data.settings;
     const next = emptyData();
     Object.assign(next.settings, { name, theme, ...(tint && { tint }), weekStart, currency, timeFormat, holidays, hidden, bloom, room, roomStyle, me, gamification, sounds, gentleDays, onboarded, startedOn: deviceToday() });
+    next.nest = data.nest;
     await replaceData(next);
     setAsking(false);
     refresh();
@@ -92,7 +93,7 @@ export function BackupPanel() {
       <div className="mt-5 border-t border-dashed border-line pt-4"><Button variant="danger" onClick={() => setAsking(true)}>Reset the year</Button></div>
       {asking && (
         <Sheet open onClose={() => setAsking(false)} title="Reset the year?">
-          <p>This clears {describe(data)} and all notes. Your name, theme and settings stay.</p>
+          <p>This clears {describe(data)} and all notes. Your name, theme, settings and the things in your room stay.</p>
           <p className="mt-2 text-muted">You can undo it in Settings until the next reset or restore.</p>
           <div className="mt-5 flex flex-wrap gap-2.5">
             <Button variant="danger" onClick={() => void reset()}>Reset the year</Button>

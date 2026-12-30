@@ -1,3 +1,4 @@
+import { VisionPhotos } from './VisionPhotos';
 import { Card, Lines } from '@/components/ui';
 import { type Vision } from '@/lib/model';
 import { update, useData } from '@/state/store';
@@ -15,6 +16,7 @@ export function VisionPage() {
           ))}
         </div>
       </section>
+      <Card title="My pictures" className="md:col-span-2"><VisionPhotos /></Card>
       <Card title="My intention"><Lines hideLabel label="My intention for the year" rows={4} value={v.intention} placeholder="This year I am making room for" onChange={(e) => write((x) => { x.intention = e.target.value; })} /></Card>
       <Card title="My manifesto">
         <p className="mb-1 text-[15px] text-muted">A line you wrote yourself, for the wall of this year.</p>

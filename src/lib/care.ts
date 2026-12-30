@@ -1,4 +1,5 @@
 import { addDays, type ISODate } from './dates';
+import { earn, takeBack } from './coins';
 import type { AppData, Care } from './model';
 
 type Day = Care['days'][string];
@@ -14,6 +15,7 @@ export function setMoment(d: AppData, id: string, date: ISODate, to: Moment) {
   day.chosen = day.chosen.filter((x) => x !== id);
   day.done = day.done.filter((x) => x !== id);
   if (to !== 'idle') day[to].push(id);
+  if (to === 'done') earn(d, `care:${id}:${date}`, date); else takeBack(d, `care:${id}:${date}`);
   if (!day.chosen.length && !day.done.length) delete d.care.days[date];
 }
 

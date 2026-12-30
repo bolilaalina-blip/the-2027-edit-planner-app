@@ -24,9 +24,11 @@ export function trailing(c: Clay, P: Look, at: Vec, strands: number, long: numbe
 }
 
 /** Small bulbs in loose swags along both walls. */
-function stringLights(c: Clay, lamp: Clay, P: Look) {
+const swag = (side: number, s: number, t: number): Vec => { const a = -2.9 + (s + t) * 1.45; const y = 3.4 - Math.sin(t * Math.PI) * 0.26; return side ? [-2.93, y, a] : [a, y, -2.93]; };
+export const BULBS: Vec[] = [0, 1].flatMap((side) => [0, 1, 2, 3].flatMap((s) => Array.from({ length: 8 }, (_, i) => swag(side, s, (i + 0.5) / 8))));
+export function stringLights(c: Clay, lamp: Clay, P: Look) {
   for (const side of [0, 1]) for (let s = 0; s < 4; s++) {
-    const point = (t: number): Vec => { const a = -2.9 + (s + t) * 1.45; const y = 3.4 - Math.sin(t * Math.PI) * 0.26; return side ? [-2.93, y, a] : [a, y, -2.93]; };
+    const point = (t: number) => swag(side, s, t);
     for (let i = 0; i < 8; i++) { c.rod(point(i / 8), point((i + 1) / 8), 0.006, P.dark, 0.006, 4); const [x, y, z] = point((i + 0.5) / 8); lamp.ball(0.034, '#ffe9b8', [x, y - 0.035, z], { detail: 1 }); }
     c.ball(0.02, P.metal, point(0), { detail: 1 });
   }

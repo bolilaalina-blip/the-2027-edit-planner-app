@@ -61,6 +61,9 @@
 @keyframes lid { from { opacity: 0; transform: translateY(-14px); } }
 @keyframes coin { from { translate: 0 var(--fall, -90px); } 88% { opacity: 1; } to { opacity: 0; } }
 @keyframes spark { 0% { transform: translate(60px, 88px) rotate(var(--a)) translateY(-20px) scale(0.3); } 30% { opacity: 1; } 100% { transform: translate(60px, 88px) rotate(var(--a)) translateY(calc(var(--far) * -1)) scale(1.2); opacity: 0; } }
+@keyframes letter { 0%, 30% { transform: translateY(46px); } }
+@keyframes ink { from { opacity: 0; transform: translateY(10px); } }
+@keyframes petal { from { transform: scale(0.2); opacity: 0; } }
 @keyframes lift { to { transform: translateY(-100%); } }
 
 .anim-page { animation: page-in 200ms ease-out; }
@@ -74,6 +77,9 @@
 .anim-lid { animation: lid 260ms ease-out 620ms backwards; }
 .anim-coin { opacity: 0; animation: coin 600ms ease-in; }
 .anim-spark { opacity: 0; animation: spark 850ms ease-out; }
+.anim-letter { animation: letter 750ms cubic-bezier(0.3, 0.9, 0.4, 1); }
+.anim-ink { animation: ink 400ms ease-out 480ms backwards; }
+.anim-petal { transform-origin: 60px 50px; animation: petal 650ms cubic-bezier(0.25, 1.3, 0.4, 1); }
 .anim-lift { animation: lift 650ms cubic-bezier(0.6, 0, 0.3, 1) forwards; }
 
 @media (prefers-reduced-motion: reduce) {

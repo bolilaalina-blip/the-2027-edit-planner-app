@@ -1,21 +1,28 @@
 import { Check } from '@/components/Check';
 import { Card } from '@/components/ui';
 import { deviceToday, type ISODate } from '@/lib/dates';
+import { actForTask } from '@/lib/acts';
+import { earn, takeBack } from '@/lib/coins';
 import { award } from '@/lib/growth';
 import { playOn } from '@/lib/play';
 import { newId, type Day } from '@/lib/model';
 import { dayIn, update, useData } from '@/state/store';
+import { perform } from '@/state/ui';
 
 const HINTS = ['What matters most?', 'And then?', 'One more, if there is room'];
 const NONE: Day['top3'] = [];
 
 export function toggleTop(id: string, date: ISODate, done: boolean) {
+  let text = '';
   update((d) => {
     const p = dayIn(d, date).top3.find((x) => x.id === id);
     if (!p) return;
     p.done = done;
+    text = p.text;
+    if (done) earn(d, `task:${id}`, deviceToday()); else takeBack(d, `task:${id}`);
     if (done) award(d, { source: 'top', id, date, text: p.text, createdAt: p.createdAt }, deviceToday());
   });
+  if (done) perform(actForTask(text));
 }
 
 export function TopThree({ date, title }: { date: ISODate; title: string }) {

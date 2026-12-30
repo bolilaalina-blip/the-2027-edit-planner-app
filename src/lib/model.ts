@@ -12,16 +12,19 @@ export const ROOM_STYLES = ['paris', 'academia', 'cozy', 'japanese', 'boho'] as 
 export const DREAM_IDS = ['gift', 'suitcase', 'camera', 'laptop', 'bag', 'bicycle', 'house', 'guitar'] as const;
 export type DreamId = (typeof DREAM_IDS)[number];
 export type RoomStyle = (typeof ROOM_STYLES)[number];
-export const SECTION_IDS = ['week', 'month', 'year', 'habits', 'money', 'goals', 'wellbeing', 'care', 'home', 'library'] as const;
+export const SECTION_IDS = ['week', 'month', 'year', 'habits', 'money', 'goals', 'wellbeing', 'care', 'home', 'library', 'letters'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 export const HABIT_ICONS = ['drop', 'walk', 'book', 'sun', 'leaf', 'wellbeing', 'notes', 'moon'] as const;
 export const HABIT_COLORS = ['rose', 'coral', 'amber', 'green', 'teal', 'plum'] as const;
+export type HabitColor = (typeof HABIT_COLORS)[number];
 
 export const SHAPES = ['neutral', 'girl', 'boy'] as const;
 export const HAIRS = ['bob', 'long', 'waves', 'pony', 'bun', 'braids', 'curls', 'afro', 'pixie', 'crop', 'buzz', 'scarf'] as const;
 export const HAIR_COLORS = ['brown', 'black', 'chestnut', 'auburn', 'copper', 'blonde', 'platinum', 'silver', 'plum', 'rose'] as const;
 export const EYE_COLORS = ['brown', 'dark', 'hazel', 'green', 'blue', 'grey'] as const;
-export const OUTFITS = ['shirt', 'suit', 'trench', 'tweed', 'leather', 'knit', 'skirt', 'dress', 'preppy', 'linen', 'active', 'pyjamas'] as const;
+export const OUTFITS = ['shirt', 'suit', 'trench', 'tweed', 'leather', 'knit', 'skirt', 'dress', 'preppy', 'linen', 'active', 'pyjamas', 'robe', 'denim', 'fur', 'gown'] as const;
+/** These come from the shop. All the others are open to everyone from the start. */
+export const SHOP_OUTFITS = ['robe', 'denim', 'fur', 'gown'] as const satisfies (typeof OUTFITS)[number][];
 export const GLASSES = ['none', 'round', 'square', 'cat'] as const;
 /** The figure in the room. Everything goes with everything. */
 const me = obj({
@@ -209,6 +212,22 @@ const play = obj({
   wear: def(obj({ flowers: def(rec(MONTH, str), () => ({})), pots: def(rec(MONTH, str), () => ({})), frame: opt(str), ink: opt(str) }), () => ({ flowers: {}, pots: {} })),
 });
 
+/** Letters to a future self. Sealed until the day, and kept afterwards. */
+const deviceDate = match(DEVICE_DATE, 'a date');
+const letter = obj({ id: str, text: str, writtenOn: deviceDate, opensOn: deviceDate, openedOn: opt(deviceDate) });
+
+/** The reader's own pictures on the vision board, made small on the device before they are kept. */
+const photo = obj({ id: str, src: match(/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/, 'a picture'), createdAt: num });
+
+/** Coins and what they brought into the room. Coins are counted from the ticks of each day, so a tick taken back takes its coins along. */
+const nest = obj({
+  coins: def(rec(DEVICE_DATE, arr(str)), () => ({})),
+  /** What each thing cost on the day it was chosen. */
+  bought: def(rec(/^[a-z]+$/, num), () => ({})),
+  /** Things that wait in the cupboard. */
+  away: def(arr(str), () => []),
+});
+
 export const SLICES = {
   settings: def(settings, () => settings({}, '')),
   days: def(rec(DATE, day), () => ({})),
@@ -225,6 +244,9 @@ export const SLICES = {
   library: def(library, () => library({}, '')),
   care: def(care, () => care({}, '')),
   home: def(home, () => home({}, '')),
+  letters: def(arr(letter), () => []),
+  photos: def(arr(photo), () => []),
+  nest: def(nest, () => nest({}, '')),
 };
 export const appData = obj(SLICES);
 export type SliceName = keyof typeof SLICES;
@@ -259,6 +281,10 @@ export type Note = Infer<typeof note>;
 export type Care = Infer<typeof care>;
 export type Ritual = Infer<typeof ritual>;
 export type HomeTask = Infer<typeof home>['tasks'][number];
+
+export type Letter = Infer<typeof letter>;
+export type Photo = Infer<typeof photo>;
+export type Nest = Infer<typeof nest>;
 
 export const emptyData = (): AppData => appData({}, '');
 export const emptyDay = (): Day => day({}, '');

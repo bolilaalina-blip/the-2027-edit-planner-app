@@ -1,4 +1,4 @@
-import { createStore, get, getMany, set, setMany, type UseStore } from 'idb-keyval';
+import { createStore, get, getMany, promisifyRequest, set, type UseStore } from 'idb-keyval';
 import { SCHEMA_VERSION, SLICE_NAMES, emptyData, type AppData, type SliceName } from '../model';
 import { migrate } from './migrate';
 
@@ -42,7 +42,11 @@ function readPending(): { version: number; patch: Patch } | null {
 
 export async function save(patch: Patch) {
   const entries: [string, unknown][] = [[VERSION, SCHEMA_VERSION], ...Object.entries(patch)];
-  if (idb) await setMany(entries, idb);
+  if (idb) await idb('readwrite', (store) => {
+    for (const [k, v] of entries) store.put(v, k);
+    store.transaction.commit?.(); // finishes even while the page is busy drawing the room, or closing
+    return promisifyRequest(store.transaction);
+  });
   else for (const [k, v] of entries) localStorage.setItem(PREFIX + k, JSON.stringify(v));
   try {
     localStorage.removeItem(PENDING);

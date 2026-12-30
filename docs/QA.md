@@ -1,5 +1,24 @@
 # QA checklist
 
+## Edition 1.1, step 5: evenings, letters, coins and the little shop
+
+Checked on 30 December 2026 in Chromium. `npm test`: 116 of 116. `npm run e2e`: 66 of 66.
+
+| Check | Result |
+|---|---|
+| Edition 1.0 with a full demo year, then this build at the same address | All entries identical; only new, empty parts are added |
+| A backup file from edition 1.0 restored here | Same as above |
+| Letters, pictures, coins and things from the shop | Part of the backup; a reset of the year keeps the things in the room |
+| A letter | Sealed until its day, not readable before, opens on Today and on its page, kept afterwards. A draft survives closing the page |
+| Coins | Come with a tick, go with it, 60 a day at most, savings once a day. Without the game there are no coins and no shop |
+| Shop | Things can be put away and brought back; clothes appear at the mirror once they are there |
+| Day, dusk, night by the device clock; mood as weather | Follows at once; the still picture has its own night |
+| My own pictures | Made small on the device (720 px), six at most, hang on the board, can be taken down and undone |
+| An entry made while the room is still loading, then the browser closed at once | Kept 32 times out of 32. Before, about one in five was lost: a single entry is now saved at once, and the database no longer waits for the page |
+| Shop and letters at 360 and 1280 px, light and dark | No accessibility findings, all targets 44 px or more |
+
+- [ ] The speed of the room on a real phone, in the evening light too.
+
 ## Edition 1.1, step 4: the figure at the mirror, and its first three scenes
 
 Checked on 30 December 2026 in Chromium. `npm test`: 108 of 108. `npm run e2e`: 56 of 56.

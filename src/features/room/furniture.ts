@@ -10,8 +10,8 @@ import { Clay, arch, curve, type Vec } from './shapes';
  */
 const Q = Math.PI / 2;
 
-/** What a piece needs to be built: the look, and the things without shadows on them (view, mirror, lamp shades). */
-interface Kit { P: Look; light: { sky: Clay; mirror: Clay; lamp: Clay } }
+/** What a piece needs to be built: the look, and the things without shadows on them (mirror, lamp shades). */
+export interface Kit { P: Look; light: { mirror: Clay; lamp: Clay } }
 
 /** Darkens a wall gently towards the corner and the floor, as in a real room. */
 const plaster = (color: string, dark: string) => { const a = new Color(color); const b = new Color(dark); return (x: number, y: number, z: number, c: Color) => { const near = Math.max(0, 1 - (Math.max(x, z) + 3) / 1.6); const low = Math.max(0, 1 - y / 1.1); c.copy(a).lerp(b, near * near * 0.42 + low * 0.1); }; };
@@ -62,18 +62,14 @@ function shell({ P }: Kit) {
   return c;
 }
 
-function window_({ P, light }: Kit) {
+function window_({ P }: Kit) {
   const c = new Clay();
   const [y, z, w, h] = [2.22, -1.15, 1.5, 2.1];
   const frame = P.trim;
-  // The view: a pale morning with rooftops far away
-  const [top, low] = [new Color(P.view[0]), new Color(P.view[1])];
-  if (P.wallKind !== 'posts') light.sky.sheet(w, h, (_x, yy, _z, col) => col.copy(low).lerp(top, Math.min(1, Math.max(0, (yy - y + 0.55) / 1.5))), [-2.985, y, z], [0, Q, 0]);
   if (P.wallKind === 'posts') {
     // Shoji: paper screens on a fine wooden grid
     for (const s of [-1, 0, 1]) {
       const [a, ww] = [z + s * 0.94, 0.92];
-      light.sky.sheet(ww, 2.62, (_x, yy, _z, col) => col.copy(low).lerp(top, Math.min(1, yy / 3)), [-2.955, 1.5, a], [0, Q, 0]);
       for (const e of [-1, 1]) c.box(0.05, 2.7, 0.05, P.wood, [-2.94, 1.5, a + (e * ww) / 2], { r: 0.006 }).box(0.05, 0.06, ww, P.wood, [-2.94, 1.5 + e * 1.32, a], { r: 0.006 });
       for (let i = 1; i < 7; i++) c.box(0.022, 0.018, ww, P.wood, [-2.945, 0.18 + i * 0.377, a], { r: 0 });
       for (let i = 1; i < 4; i++) c.box(0.022, 2.6, 0.018, P.wood, [-2.945, 1.5, a - ww / 2 + (i * ww) / 4], { r: 0 });
@@ -81,7 +77,6 @@ function window_({ P, light }: Kit) {
     c.box(0.09, 0.09, 2.95, P.wood2, [-2.93, 2.88, z], { r: 0.008 }).box(0.09, 0.07, 2.95, P.wood2, [-2.93, 0.12, z], { r: 0.008 });
     return c;
   }
-  for (const [a, b, ww, col] of [[-0.55, 0.42, 0.42, '#c9c3bb'], [-0.12, 0.3, 0.46, '#bdb8b2'], [0.34, 0.5, 0.36, '#c5beb6'], [0.66, 0.34, 0.24, '#b7b2ad']] as const) light.sky.box(0.004, b, ww, col, [-2.98, y - h / 2 + b / 2, z + a], { r: 0 }).box(0.005, 0.1, ww + 0.03, '#8f9296', [-2.979, y - h / 2 + b + 0.04, z + a], { r: 0 }).box(0.005, 0.1, 0.05, '#a58f82', [-2.979, y - h / 2 + b + 0.13, z + a + ww * 0.28], { r: 0 });
   for (const s of [-1, 1]) c.box(0.08, h + 0.16, 0.09, frame, [-2.95, y, z + s * (w / 2 + 0.03)], { r: 0.012 }).box(0.08, 0.09, w + 0.14, frame, [-2.95, y + s * (h / 2 + 0.03), z], { r: 0.012 });
   c.box(0.05, h, 0.09, frame, [-2.955, y, z], { r: 0.01 });
   for (const b of [-0.32, 0.36]) c.box(0.035, 0.03, w, frame, [-2.96, y + b, z], { r: 0 });
@@ -169,22 +164,33 @@ function desk({ P }: Kit) {
   return c;
 }
 
+const BOARD: [number, number, number] = [0.8, 2.44, -2.924];
 function board({ P }: Kit) {
+  const [x, y] = BOARD;
+  return new Clay().box(1.74, 1.24, 0.045, P.metal, [x, y, -2.96], { r: 0.008 }).box(1.69, 1.19, 0.05, P.board, [x, y, -2.955], { r: 0.004 });
+}
+/** Places on the board: across, up, wide, high. A picture of the reader takes the place of the drawn one. */
+export const PINS: [number, number, number, number][] = [[-0.5, 0.2, 0.5, 0.56], [0.06, 0.24, 0.36, 0.48], [0.54, 0.16, 0.38, 0.62], [-0.5, -0.36, 0.5, 0.36], [0.08, -0.33, 0.42, 0.34], [0.56, -0.41, 0.3, 0.22]];
+export const pinAt = (i: number): Vec => [BOARD[0] + PINS[i]![0], BOARD[1] + PINS[i]![1], BOARD[2] + 0.009];
+/** White card and a pin, under a drawn picture or a photo. */
+export function pinned(style: RoomStyle, i: number, own: boolean) {
+  const P = LOOKS[style];
   const c = new Clay();
-  const [x, y] = [0.8, 2.44];
-  c.box(1.74, 1.24, 0.045, P.metal, [x, y, -2.96], { r: 0.008 }).box(1.69, 1.19, 0.05, P.board, [x, y, -2.955], { r: 0.004 });
-  const f = -2.924;
-  const card = (dx: number, dy: number, w: number, h: number, color: string, border = 0.03) => { if (border) c.box(w + border * 2, h + border * 2, 0.008, P.ivory, [x + dx, y + dy, f], { r: 0 }); c.box(w, h, 0.008, color, [x + dx, y + dy, f + 0.003], { r: 0 }); c.ball(0.014, P.metal, [x + dx, y + dy + h / 2 + border - 0.015, f + 0.012]); };
+  const [x, y, f] = BOARD;
   const z = f + 0.009;
-  // A coast, an archway, a still life, swatches, a card with lines
-  card(-0.5, 0.2, 0.5, 0.56, '#cfd6d3'); c.box(0.5, 0.2, 0.004, '#8b9b9c', [x - 0.5, y + 0.02, z], { r: 0 }).disc(0.055, '#ecd9b6', [x - 0.38, y + 0.33, z + 0.001], [0, 0, 0]).disc(0.17, '#6f7b72', [x - 0.6, y + 0.1, z + 0.002], [0, 0, 0], 20, Math.PI);
-  card(0.06, 0.24, 0.36, 0.48, '#d9b9a6'); c.box(0.17, 0.2, 0.004, P.ivory, [x + 0.06, y + 0.1, z], { r: 0 }).disc(0.085, P.ivory, [x + 0.06, y + 0.2, z], [0, 0, 0], 20, Math.PI).box(0.1, 0.17, 0.004, P.clay, [x + 0.06, y + 0.085, z + 0.002], { r: 0 }).disc(0.05, P.clay, [x + 0.06, y + 0.17, z + 0.003], [0, 0, 0], 20, Math.PI);
-  card(0.54, 0.16, 0.38, 0.62, P.main); c.box(0.07, 0.16, 0.004, P.blush, [x + 0.54, y - 0.03, z], { r: 0 }).disc(0.055, P.rose, [x + 0.54, y + 0.27, z + 0.001], [0, 0, 0]).disc(0.045, P.ivory, [x + 0.46, y + 0.2, z + 0.001], [0, 0, 0]).disc(0.04, P.soft, [x + 0.61, y + 0.18, z + 0.001], [0, 0, 0]);
-  for (const [a, b] of [[0, 0.27], [-0.08, 0.2], [0.07, 0.18]] as const) c.box(0.007, 0.16, 0.003, P.olive, [x + 0.54 + a / 2, y + (b + 0.05) / 2 - 0.0, z], { r: 0, turn: [0, 0, -a * 2.4] });
-  ([P.blush, P.soft, P.main, P.olive, P.sand] as const).forEach((col, i) => c.box(0.1, 0.17, 0.008, col, [x - 0.7 + i * 0.105, y - 0.4, f], { r: 0 }));
-  card(0.08, -0.33, 0.42, 0.3, P.ivory, 0); for (let i = 0; i < 4; i++) c.box(i === 3 ? 0.16 : 0.28, 0.01, 0.003, i ? P.sand : P.main, [x + (i === 3 ? 0.02 : 0.08), y - 0.25 - i * 0.05, z], { r: 0 });
-  card(0.56, -0.41, 0.3, 0.2, '#b9bfa8', 0.02); c.disc(0.07, P.moss, [x + 0.52, y - 0.51, z], [0, 0, 0], 18, Math.PI).disc(0.05, P.olive, [x + 0.62, y - 0.51, z + 0.001], [0, 0, 0], 18, Math.PI);
-  return c;
+  const [dx, dy, w, h] = PINS[i]!;
+  const card = (color: string, border = 0.03) => { if (border) c.box(w + border * 2, h + border * 2, 0.008, P.ivory, [x + dx, y + dy, f], { r: 0 }); c.box(w, h, 0.008, color, [x + dx, y + dy, f + 0.003], { r: 0 }); c.ball(0.014, P.metal, [x + dx, y + dy + h / 2 + border - 0.015, f + 0.016]); };
+  // A coast, an archway, a still life, swatches, a card with lines, hills
+  if (own) card(P.linen, 0.025);
+  else if (i === 0) { card('#cfd6d3'); c.box(0.5, 0.2, 0.004, '#8b9b9c', [x - 0.5, y + 0.02, z], { r: 0 }).disc(0.055, '#ecd9b6', [x - 0.38, y + 0.33, z + 0.001], [0, 0, 0]).disc(0.17, '#6f7b72', [x - 0.6, y + 0.1, z + 0.002], [0, 0, 0], 20, Math.PI); }
+  else if (i === 1) { card('#d9b9a6'); c.box(0.17, 0.2, 0.004, P.ivory, [x + 0.06, y + 0.1, z], { r: 0 }).disc(0.085, P.ivory, [x + 0.06, y + 0.2, z], [0, 0, 0], 20, Math.PI).box(0.1, 0.17, 0.004, P.clay, [x + 0.06, y + 0.085, z + 0.002], { r: 0 }).disc(0.05, P.clay, [x + 0.06, y + 0.17, z + 0.003], [0, 0, 0], 20, Math.PI); }
+  else if (i === 2) {
+    card(P.main); c.box(0.07, 0.16, 0.004, P.blush, [x + 0.54, y - 0.03, z], { r: 0 }).disc(0.055, P.rose, [x + 0.54, y + 0.27, z + 0.001], [0, 0, 0]).disc(0.045, P.ivory, [x + 0.46, y + 0.2, z + 0.001], [0, 0, 0]).disc(0.04, P.soft, [x + 0.61, y + 0.18, z + 0.001], [0, 0, 0]);
+    for (const [a, b] of [[0, 0.27], [-0.08, 0.2], [0.07, 0.18]] as const) c.box(0.007, 0.16, 0.003, P.olive, [x + 0.54 + a / 2, y + (b + 0.05) / 2, z], { r: 0, turn: [0, 0, -a * 2.4] });
+  } else if (i === 3) ([P.blush, P.soft, P.main, P.olive, P.sand] as const).forEach((col, k) => c.box(0.1, 0.17, 0.008, col, [x - 0.7 + k * 0.105, y - 0.4, f], { r: 0 }));
+  else if (i === 4) { c.box(0.42, 0.3, 0.008, P.ivory, [x + 0.08, y - 0.33, f], { r: 0 }).ball(0.014, P.metal, [x + 0.08, y - 0.195, f + 0.012]); for (let k = 0; k < 4; k++) c.box(k === 3 ? 0.16 : 0.28, 0.01, 0.003, k ? P.sand : P.main, [x + (k === 3 ? 0.02 : 0.08), y - 0.25 - k * 0.05, z], { r: 0 }); }
+  else { card('#b9bfa8', 0.02); c.disc(0.07, P.moss, [x + 0.52, y - 0.51, z], [0, 0, 0], 18, Math.PI).disc(0.05, P.olive, [x + 0.62, y - 0.51, z + 0.001], [0, 0, 0], 18, Math.PI); }
+  return c.fire();
 }
 
 function shelf({ P }: Kit) {
@@ -197,7 +203,7 @@ function shelf({ P }: Kit) {
   const { spines } = P;
   let n = 0;
   const row = (y: number, from: number, to: number) => { let a = x + from; while (a < x + to - 0.03) { const t = 0.042 + ((n * 7) % 5) * 0.009; const tall = 0.33 + ((n * 5) % 7) * 0.02; const col = spines[(n * 4) % 11]!; const deep = 0.27 + (n % 3) * 0.015; c.box(t, tall, deep, col, [a + t / 2, y + tall / 2, z + 0.06], { r: 0.005, fine: 1 }); if (n % 3) c.box(t * 0.7, 0.012, 0.004, n % 2 ? P.metal : P.sand, [a + t / 2, y + tall * 0.8, z + 0.062 + deep / 2], { r: 0 }); a += t + 0.004; n++; } };
-  row(0.2, -0.53, 0.53); row(0.8, -0.53, 0.08); row(1.4, -0.08, 0.53); row(2.0, -0.53, 0.02);
+  row(0.2, -0.53, 0.53); row(2.0, -0.53, 0.02);
   const stack = (sx: number, y: number, list: string[]) => list.forEach((col, i) => c.box(0.34 - i * 0.03, 0.045, 0.25, col, [sx, y + 0.024 + i * 0.047, z + 0.05], { r: 0.006, turn: [0, i * 0.08, 0] }));
   stack(x + 0.31, 0.8, [P.main, P.oat, P.slate, P.ivory]); stack(x - 0.32, 1.4, [P.ivory, P.soft]);
   c.pot([[0, 0], [0.05, 0], [0.085, 0.07], [0.05, 0.15], [0.03, 0.19], [0.038, 0.21]], P.clay, [x + 0.31, 0.99, z + 0.05]);
@@ -310,7 +316,8 @@ function planter({ P }: Kit) {
   return c;
 }
 
-function rug(c: Clay, P: Look) {
+function rug({ P }: Kit) {
+  const c = new Clay();
   const [rx, rz, rw, rd] = [0.35, 0.62, 3.0, 2.05];
   const [field, line, extra, edge] = P.rugs;
   const flat = (w: number, d: number, color: string, x: number, z: number, y = 0.032, turn = 0) => c.box(w, 0.002, d, color, [rx + x, y, rz + z], { r: 0, turn: [0, turn, 0] });
@@ -318,17 +325,17 @@ function rug(c: Clay, P: Look) {
     // Thick round wool: rings of soft tufts
     c.tube(1.2, 1.24, 0.05, extra, [rx, 0.026, rz], { sides: 44 });
     for (let ring = 0; ring < 9; ring++) { const n = Math.max(1, ring * 7); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + ring * 0.4; const q = ring * 0.146; c.ball(0.115, (i * 3 + ring) % 4 ? field : line, [rx + Math.cos(a) * q, 0.045, rz + Math.sin(a) * q], { size: [1, 0.42, 1], detail: 1 }); } }
-    return;
+    return c;
   }
   c.box(rw, 0.03, rd, field, [rx, 0.016, rz], { r: 0.01 });
   for (let i = 0; i < 34; i++) for (const s of [-1, 1]) c.box(0.09, 0.008, 0.014, edge, [rx + s * (rw / 2 + 0.04), 0.008, rz - rd / 2 + 0.05 + i * 0.059], { r: 0 });
-  if (P.rug === 'plain') { for (const s of [-1, 1]) for (const [d, w] of [[0.16, 0.05], [0.25, 0.012]] as const) flat(w, rd, d < 0.2 ? line : extra, s * (rw / 2 - d), 0); return; }
+  if (P.rug === 'plain') { for (const s of [-1, 1]) for (const [d, w] of [[0.16, 0.05], [0.25, 0.012]] as const) flat(w, rd, d < 0.2 ? line : extra, s * (rw / 2 - d), 0); return c; }
   const frame = (inset: number, w: number, color: string) => { for (const s of [-1, 1]) { flat(rw - inset * 2 + w, w, color, 0, s * (rd / 2 - inset)); flat(w, rd - inset * 2 + w, color, s * (rw / 2 - inset), 0); } };
   if (P.rug === 'lattice') {
     frame(0.1, 0.018, line);
     const long = rd - 0.36;
     for (let i = -3; i <= 3; i++) for (const s of [-1, 1]) flat(Math.hypot(long * 0.42, long), 0.012, extra, i * 0.36, 0, 0.0325, s * Math.atan2(1, 0.42));
-    return;
+    return c;
   }
   // Persian: borders, corner pieces, a medallion and a scatter of small flowers
   frame(0.07, 0.03, line); frame(0.19, 0.15, extra); frame(0.31, 0.03, line);
@@ -337,11 +344,11 @@ function rug(c: Clay, P: Look) {
   for (let i = 0; i < 9; i++) for (const s of [-1, 1]) gem(s * (rw / 2 - 0.19), -0.64 + i * 0.16, 0.042, i % 2 ? line : edge, 0.0345);
   gem(0, 0, 0.62, line, 0.034, 1.45); gem(0, 0, 0.55, extra, 0.0345, 1.45); gem(0, 0, 0.36, edge, 0.035, 1.45); gem(0, 0, 0.3, field, 0.0355, 1.45); gem(0, 0, 0.12, line, 0.036, 1.45);
   for (const a of [-1, 1]) for (const b of [-1, 1]) { c.add(new CircleGeometry(0.42, 3), extra, { at: [rx + a * 0.98, 0.034, rz + b * 0.5], turn: [-Q, 0, Math.atan2(-b, a)] }); for (const [x, z] of [[0.62, 0.52], [0.36, 0.58], [0.92, 0.2]] as const) { gem(a * x, b * z, 0.055, line, 0.035); gem(a * x, b * z, 0.028, edge, 0.0355); } }
+  return c;
 }
 
 function rest({ P, light }: Kit) {
   const c = new Clay();
-  rug(c, P);
   // Mat, half rolled, with a block and a strap
   c.box(1.6, 0.018, 0.6, P.mat[0], [-0.35, 0.01, 2.52], { r: 0.004 }).tube(0.075, 0.075, 0.6, P.mat[1], [0.48, 0.076, 2.52], { turn: [Q, 0, 0], sides: 22 }).tube(0.045, 0.045, 0.604, P.mat[0], [0.48, 0.076, 2.52], { turn: [Q, 0, 0], sides: 18 }).tube(0.02, 0.02, 0.608, P.mat[1], [0.48, 0.076, 2.52], { turn: [Q, 0, 0] });
   c.box(0.3, 0.12, 0.18, P.sand, [-0.98, 0.08, 2.4], { r: 0.015, turn: [0, 0.25, 0] });
@@ -375,13 +382,13 @@ function rest({ P, light }: Kit) {
   return c;
 }
 
-const PIECES = { shell, window: window_, bed, desk, board, shelf, armchair, jar, lid, planter, rest };
+const PIECES = { shell, window: window_, bed, desk, board, shelf, armchair, jar, lid, planter, rug, rest };
 export type Piece = keyof typeof PIECES;
 
 const make = (style: RoomStyle) => {
-  const kit: Kit = { P: LOOKS[style], light: { sky: new Clay(), mirror: new Clay(), lamp: new Clay() } };
+  const kit: Kit = { P: LOOKS[style], light: { mirror: new Clay(), lamp: new Clay() } };
   const solid = Object.fromEntries(Object.entries(PIECES).map(([k, build]) => { const c = build(kit); if (k === 'rest') finish(style, c, kit.light.lamp, kit.P); return [k, c.fire()]; })) as Record<Piece, BufferGeometry>;
-  return { solid, light: { sky: kit.light.sky.fire(), mirror: kit.light.mirror.fire(), lamp: kit.light.lamp.fire() } };
+  return { solid, light: { mirror: kit.light.mirror.fire(), lamp: kit.light.lamp.fire() } };
 };
 const made: Partial<Record<RoomStyle, ReturnType<typeof make>>> = {};
 /** Built once per style and kept, so coming back to Today is instant. */

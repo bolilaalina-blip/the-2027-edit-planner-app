@@ -228,13 +228,13 @@ export function createPerson(first: Me, style: RoomStyle, matte: Material, still
       return {
         in: travel([-2.02, 0.34, -0.62]),
         act: { ...hold(LAST, pour, () => { can.visible = true; }), done: drop },
-        out: [],
+        out: [hold(450, () => STAND)],
       };
     },
     cup: () => {
       const sip = (s: number): Pose => {
         const k = ease(clamp(Math.sin(((s - 0.45) / 1.65) * Math.PI) * 1.7)) * (s > 0.45 ? 1 : 0);
-        return sit(seat, 0.5, { hip: [0, seat + 0.115, -0.02], lean: [-0.1, 0, 0], back: [0.02 - k * 0.04, 0, 0], head: [0.12 - k * 0.2, 0.06, 0.03], handR: [-0.13 + k * 0.05, seat + 0.62 + k * 0.33, 0.33 - k * 0.09], handL: [0.17, seat + 0.24, 0.33], elbowR: [-0.9, -0.7, -0.2], elbowL: [0.9, -0.6, -0.4] });
+        return sit(seat, 0.5, { hip: [0, seat + 0.115, -0.02], lean: [-0.1, 0, 0], back: [0.02 - k * 0.04, 0, 0], head: [0.12 - k * 0.2, 0.06, 0.03], handR: [-0.13 + k * 0.05, seat + 0.62 + k * 0.37, 0.33 - k * 0.07], handL: [0.17, seat + 0.24, 0.33], elbowR: [-0.9, -0.7, -0.2], elbowL: [0.9, -0.6, -0.4] });
       };
       const a = -0.62;
       const chair: Vec = [2.12 + Math.sin(a) * 0.08, 0, 0.3 + Math.cos(a) * 0.08];
@@ -257,16 +257,23 @@ export function createPerson(first: Me, style: RoomStyle, matte: Material, still
   };
 
   let plan: ReturnType<(typeof DO)[Act]> | null = null;
+  /** The camera is close to a thing: then the figure stays there, instead of walking half out of the picture. */
+  let near = false;
+  let paused = false;
   const start = (to: typeof where) => {
     where = to;
     began = 0;
+    paused = false;
     if (to === 'home' || to === 'mirror') { plan = null; parts = travel(to === 'home' ? HOME : MIRROR); return; }
     plan = DO[to]();
     const { in: enter, act: scene, out } = plan;
     parts = [...enter, scene, ...out];
   };
+  const leave = () => { if (!paused) return; paused = false; parts[0]?.done?.(); parts.shift(); if (!parts.length) next ??= base; };
   /** Moves on to this moment. True while there is more to come. */
   const tick = (time: number): boolean => {
+    if (paused && !next) return false;
+    if (paused) leave();
     if (!parts.length) { if (!next) return false; const to = next; next = null; start(to); }
     if (!began) { began = time; last = time; }
     gap = Math.min(0.05, Math.max(0.001, (time - last) / 1000));
@@ -276,9 +283,11 @@ export function createPerson(first: Me, style: RoomStyle, matte: Material, still
     part.run(t, (time - began) / 1000);
     if (where === 'water' && part === plan?.act) water((time - began) / 1000);
     if (t < 1) return true;
+    began = 0;
+    // Seated with the pen or the cup still in hand, or standing by the flowers
+    if (near && !next && plan && (where === 'water' ? parts.length === 1 : part === plan.act)) { paused = true; return false; }
     part.done?.();
     parts.shift();
-    began = 0;
     if (parts.length) return true;
     if (!next && where !== 'home' && where !== 'mirror') next = base;
     return next !== null;
@@ -307,7 +316,8 @@ export function createPerson(first: Me, style: RoomStyle, matte: Material, still
     tick,
     wear,
     act(to: Act, redraw: () => void) {
-      if (still) { jump(to); clearTimeout(timer); timer = setTimeout(() => { jump(base); redraw(); }, LAST); return; }
+      if (still) { jump(to); clearTimeout(timer); timer = setTimeout(() => { if (near) return; jump(base); redraw(); }, LAST); return; }
+      if (where === to && paused && plan) { paused = false; plan = DO[to](); parts = [plan.act, ...plan.out]; return; }
       if (where === to && parts.length) return; // already on it
       if (where === 'home' || where === 'mirror') parts = [];
       next = to;
@@ -317,6 +327,8 @@ export function createPerson(first: Me, style: RoomStyle, matte: Material, still
     idle(n: number) { if (!still && !parts.length && !next && where === 'home') { began = 0; const k = n % 2 ? 1 : -1; parts = [hold(1700, (s) => ({ ...STAND, hip: [-0.02 * k, 1.303, 0], lean: [0, 0, -0.02 * k], head: [0.02, Math.sin(clamp(s / 1.7) * Math.PI) * 0.5 * k, 0.02 * k] })), hold(600, () => STAND)]; } },
     /** Turns on the spot in front of the mirror. */
     spin(by: number) { if (where === 'mirror' && !parts.length) set(MIRROR[0], MIRROR[1], turn + by); },
+    /** The camera comes close to a thing, or leaves it. */
+    close(on: boolean) { near = on; if (on) return; leave(); if (still && where !== base) { clearTimeout(timer); jump(base); } },
     stand(at: 'home' | 'mirror') {
       if (base === at) return;
       base = at;

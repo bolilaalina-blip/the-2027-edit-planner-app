@@ -1,9 +1,12 @@
-import { expect, it } from 'vitest';
+import { afterAll, expect, it, vi } from 'vitest';
 import { stageOf } from '../growth';
 import { fromBackup, toBackup } from '../storage/backup';
 import { settle, xpOf } from './index';
 import { at, change, live } from './life';
 
+// Some quests are only offered before noon, so the result must not depend on when the tests run
+vi.useFakeTimers({ toFake: ['Date'], now: new Date(2027, 0, 1, 15) });
+afterAll(() => { vi.useRealTimers(); });
 const { d, levels } = live(0.75);
 const END = '2027-12-31';
 

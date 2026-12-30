@@ -21,7 +21,7 @@ export const SHAPES = ['neutral', 'girl', 'boy'] as const;
 export const HAIRS = ['bob', 'long', 'waves', 'pony', 'bun', 'braids', 'curls', 'afro', 'pixie', 'crop', 'buzz', 'scarf'] as const;
 export const HAIR_COLORS = ['brown', 'black', 'chestnut', 'auburn', 'copper', 'blonde', 'platinum', 'silver', 'plum', 'rose'] as const;
 export const EYE_COLORS = ['brown', 'dark', 'hazel', 'green', 'blue', 'grey'] as const;
-export const OUTFITS = ['shirt', 'knit', 'dress', 'suit', 'skirt', 'active', 'pyjamas', 'linen'] as const;
+export const OUTFITS = ['shirt', 'suit', 'trench', 'tweed', 'leather', 'knit', 'skirt', 'dress', 'preppy', 'linen', 'active', 'pyjamas'] as const;
 export const GLASSES = ['none', 'round', 'square', 'cat'] as const;
 /** The figure in the room. Everything goes with everything. */
 const me = obj({

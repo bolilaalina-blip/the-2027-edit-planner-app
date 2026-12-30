@@ -22,7 +22,7 @@ test('the figure can be changed at the mirror, and stays', async ({ context }) =
   await tab(page, 'Face').check();
   await tab(page, 'Round').check();
   await tab(page, 'Outfit').check();
-  await tab(page, 'Slip dress').check();
+  await tab(page, 'Tweed set').check();
   await saved(page);
   await page.reload();
   await expect(page.getByText(/Robin/).first()).toBeVisible();
@@ -30,7 +30,7 @@ test('the figure can be changed at the mirror, and stays', async ({ context }) =
   await expect(tab(page, 'Boy')).toBeChecked();
   await expect(tab(page, 'Skin tone 6 of 8, from light to deep')).toBeChecked();
   await tab(page, 'Outfit').check();
-  await expect(tab(page, 'Slip dress')).toBeChecked();
+  await expect(tab(page, 'Tweed set')).toBeChecked();
 });
 
 for (const [width, theme] of [[360, 'cream'], [1280, 'midnight']] as const) test(`the mirror is easy to use at ${width} px, ${theme}`, async ({ context }) => {

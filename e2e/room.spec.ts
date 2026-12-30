@@ -98,6 +98,7 @@ test('without 3D the picture follows the style', async ({ context }) => {
   await room(page).getByRole('button', { name: 'Style: Boho chic' }).click();
   await page.getByRole('radio', { name: 'Cozy' }).check();
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toHaveCount(0); // closed, and its small pictures gone
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(room(page).locator('img')).toHaveCount(1); // its small pictures leave a moment after it closes
   await expect(room(page).locator('img')).toHaveAttribute('src', /cozy/);
 });

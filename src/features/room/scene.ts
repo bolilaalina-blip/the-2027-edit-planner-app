@@ -10,7 +10,7 @@ import type { SpotId } from './spots';
 interface View { at: [number, number, number]; far: number; side: number; up: number }
 const HOME: View = { at: [-0.12, 1.12, -0.12], far: 25, side: Math.PI / 4, up: 0.56 };
 const VIEWS: Record<SpotId, View> = {
-  planter: { at: [-2.5, 1.12, 1.12], far: 8.2, side: 1.2, up: 0.42 },
+  planter: { at: [-2.45, 1.24, 1.08], far: 8.9, side: 1.2, up: 0.42 },
   board: { at: [0.72, 2.3, -2.9], far: 7.6, side: 0.16, up: 0.12 },
   desk: { at: [0.72, 1.2, -2.45], far: 7.4, side: 0.3, up: 0.5 },
   shelf: { at: [1.85, 1.65, -2.7], far: 9.8, side: 0.1, up: 0.36 },
@@ -18,7 +18,7 @@ const VIEWS: Record<SpotId, View> = {
   jar: { at: [2.35, 0.95, 1.85], far: 5.2, side: 0.72, up: 0.36 },
   mirror: { at: [-1.72, 1.5, 2.62], far: 10.2, side: 0.98, up: 0.1 },
 };
-const FACE: View = { at: [-1.72, 2.36, 2.62], far: 3.1, side: 0.94, up: 0.04 };
+const FACE: View = { at: [-1.72, 2.38, 2.62], far: 3.35, side: 0.94, up: 0.04 };
 /** The little mark that sits on each thing. */
 const PLACES: Record<SpotId, [number, number, number]> = { planter: [-2.45, 1.45, 1.15], board: [0.72, 2.42, -2.85], desk: [0.5, 1.22, -2.2], shelf: [2.32, 1.6, -2.35], armchair: [2.05, 1.0, 0.4], mirror: [-2.8, 1.5, 2.42], jar: [2.35, 1.1, 1.95] };
 const LOW_DESK: [number, number, number] = [0.5, 0.72, -2.2];
@@ -146,7 +146,7 @@ export function createRoom(canvas: HTMLCanvasElement, style: RoomStyle, me: Me, 
   };
 
   const go = (id: SpotId | null, face = false) => {
-    if (id !== current) { person.stand(id === 'mirror' ? 'mirror' : 'home'); live(); }
+    if (id !== current) { person.stand(id === 'mirror' ? 'mirror' : 'home'); person.close(!!id && id !== 'mirror'); live(); }
     current = id;
     const to = id ? (face ? FACE : VIEWS[id]) : HOME;
     const end = new Vector3(...to.at);

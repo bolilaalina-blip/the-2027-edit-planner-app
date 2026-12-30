@@ -2,7 +2,7 @@
 
 ## Edition 1.1, step 4: the figure at the mirror, and its first three scenes
 
-Checked on 29 December 2026 in Chromium. `npm test`: 108 of 108. `npm run e2e`: 56 of 56.
+Checked on 30 December 2026 in Chromium. `npm test`: 108 of 108. `npm run e2e`: 56 of 56.
 
 | Check | Result |
 |---|---|
@@ -10,6 +10,7 @@ Checked on 29 December 2026 in Chromium. `npm test`: 108 of 108. `npm run e2e`: 
 | A backup file from edition 1.0 restored here | Same as above |
 | Shape, skin, hair, eyes, outfit, glasses, name | Shown at once, still there after a reload, part of the backup |
 | Every hairstyle, outfit, shape and pair of glasses | Whole, under 40,000 triangles |
+| A card is open while a scene plays | The figure stays at the desk, the flowers or in the chair, and walks back when the card closes |
 | A task, a habit, a ritual ticked | Works at the desk, waters the flowers, sits down with a cup. Unticking plays nothing |
 | Ticked on another page | Played when Today is opened |
 | Less motion asked for | The figure is simply there for a moment, without walking |

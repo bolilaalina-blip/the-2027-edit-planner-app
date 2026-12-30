@@ -20,7 +20,7 @@ async function open({ settings = {}, nest = {}, time = '2027-09-15T20:40:00', pa
   const patch = structuredClone(base);
   Object.assign(patch.settings, { theme: 'cranberry', roomStyle: 'paris' }, settings);
   patch.nest = { coins, bought: {}, away: [], ...nest };
-  const c = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1.5, serviceWorkers: 'block' });
+  const c = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: Number(process.env.DPR ?? 1.5), serviceWorkers: 'block' });
   await c.addInitScript((p) => { if (localStorage.getItem('demo')) return; localStorage.setItem('demo', '1'); localStorage.setItem('edit2027:pending', JSON.stringify({ version: 1, patch: p })); localStorage.setItem('edit2027:opened', '1'); }, patch);
   const page = await c.newPage();
   page.on('pageerror', (e) => { console.error('ERR', e.message); process.exitCode = 1; });

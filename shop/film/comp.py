@@ -7,7 +7,7 @@ way = {int(k): v for k, v in json.load(open('way.json')).items()}; keys_t = json
 KEY = [k for k in range(0, 301, 30) if os.path.exists(f'keys/{k:04d}.exr')]
 B = .625
 # clip, first beat, frames taken from its own beginning
-CUTS = [('room', 0), ('cat', 6), ('year', 12), ('style-paris', 15), ('style-academia', 16), ('style-japanese', 17), ('style-boho', 18), ('style-cozy', 19), ('look-moss', 20), ('look-lagoon', 20.5), ('look-lavender', 21), ('look-cream', 21.5), ('look-cranberry', 22)]
+CUTS = [('room', 0), ('cat', 6), ('year', 12), ('style-paris', 15), ('style-academia', 16), ('style-japanese', 17), ('style-boho', 18), ('style-cozy', 19), ('look-moss', 20), ('look-lagoon', 20.5), ('look-lavender', 21), ('look-espresso', 21.5), ('look-cranberry', 22)]
 START = [round(b * B * FPS) for _, b in CUTS]
 WORDS = [(0, 6), (6, 12), (12, 15), (15, 20), (20, 24)]
 words = [cv2.imread(f'word{i}.png', -1).astype(np.float32) / 255 for i in range(5)]
@@ -15,8 +15,8 @@ def content(i):
     k = max(j for j, s in enumerate(START) if s <= i); name = CUTS[k][0]; n = len(os.listdir(f'clips/{name}'))
     c = cv2.imread(f'clips/{name}/{min(n - 1, i - START[k]):04d}.jpg')[..., ::-1]
     if name == 'cat':  # closer to the new cat
-        z = np.clip((i - START[k] - 74) / 26, 0, 1); z = 1 + 1.15 * z * z * (3 - 2 * z)
-        if z > 1: h, w = c.shape[:2]; cx, cy = 868 / 1800 * w, 590 / 1125 * h; X, Y = np.clip(cx * z - w / 2, 0, w * z - w) if False else cx * (z - 1), cy * (z - 1); c = cv2.warpAffine(c, np.float32([[z, 0, -X], [0, z, -Y]]), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        z = np.clip((i - START[k] - 74) / 26, 0, 1); z = 1 + 2.0 * z * z * (3 - 2 * z)
+        if z > 1: h, w = c.shape[:2]; cx, cy = 868 / 1800 * w, 590 / 1125 * h; X, Y = cx * (z - 1), cy * (z - 1); c = cv2.warpAffine(c, np.float32([[z, 0, -X], [0, z, -Y]]), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     return c
 to_lin = lambda x: np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4)
 LUT = to_lin(np.arange(256) / 255).astype(np.float32)
@@ -93,7 +93,7 @@ def frame(i):
         s, e = p * B * FPS, z * B * FPS
         if s <= i < e:
             al = 1 if k == 0 and i < 8 else np.clip((i - s + 1) / 6, 0, 1); al = al if k == 4 else al * np.clip((e - i) / 4, 0, 1)
-            W_ = words[k]; dy = int((1 - al) * 10) if i - s < 8 else 0; y0_ = 96 + dy; A = W_[..., 3:] * al
+            W_ = words[k]; dy = int((1 - al) * 10) if i - s < 8 else 0; y0_ = 64 + dy; A = W_[..., 3:] * al
             o[y0_:y0_ + 360] = o[y0_:y0_ + 360] * (1 - A) + W_[..., 2::-1] * A
     return (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8)[..., ::-1]
 if __name__ == '__main__':

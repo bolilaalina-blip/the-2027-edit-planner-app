@@ -262,6 +262,11 @@ Compared with public sources found by search. All dates in `src/data/holidays.ts
 Known limits: a holiday that falls on a weekend is shown on its own date, without the substitute day off, except in the UK.
 For example, in the USA 4 July is shown and the day off is Monday 5 July. In Ukraine these days are not days off under martial law.
 
+## Step 14: the coins note and the film
+
+- The note "+5" after a finished task had light text on a light pill in every glass look. It now uses the solid colour, and a unit test looks through all pages for text written in a see-through colour.
+- `shop/film/` holds the code of the vertical evening film (1080 x 1920, 14.9 s, with sound).
+
 ## Before the first sale
 
 - [ ] Final web address chosen and connected ([DEPLOY.md](DEPLOY.md))

@@ -34,7 +34,7 @@ export function Onboarding({ hidden }: { hidden: boolean }) {
   const whose = who ? `${who}’s` : 'My';
   return (
     <div inert={hidden} role="region" aria-label="Set up" className="fixed inset-0 z-30 bg-bg">
-      <form onSubmit={(e) => { e.preventDefault(); step < 2 ? go(step + 1) : finish(); }} className="flex h-full flex-col landscape:flex-row">
+      <div className="flex h-full flex-col landscape:flex-row">
         <Stage view={step < 2 ? 'room' : face ? 'face' : 'me'} title={[`${whose} year`, `${whose} room`, who || 'My mirror'][step]!} />
         <Button variant="quiet" onClick={finish} className="absolute! top-[calc(0.6rem+env(safe-area-inset-top))] right-2 text-[#fff6ef]! outline-[#fff6ef]! hover:bg-[#fff6ef]/12! landscape:right-auto landscape:left-2">Skip</Button>
         <div className="relative flex min-h-0 flex-1 flex-col bg-bg portrait:-mt-6 portrait:rounded-t-[28px] landscape:w-[min(50vw,500px)] landscape:flex-none">
@@ -48,7 +48,7 @@ export function Onboarding({ hidden }: { hidden: boolean }) {
               <h1 ref={title} tabIndex={-1} className="font-display text-[30px] leading-[1.1] text-balance outline-none md:text-[40px] landscape:[@media(max-height:480px)]:text-[26px]">{TITLES[step]}</h1>
               {step === 0 && (
                 <>
-                  <input value={name} maxLength={40} autoComplete="given-name" enterKeyHint="next" aria-label="What should we call you?" placeholder="Your first name" onChange={(e) => update((d) => { d.settings.name = e.target.value; })} className="mt-4 min-h-14 w-full rounded-none border-b-2 border-control bg-transparent pb-1 font-display text-[28px] outline-none placeholder:text-muted focus:border-accent md:mt-7 md:text-[34px]" />
+                  <input value={name} maxLength={40} autoComplete="given-name" enterKeyHint="next" aria-label="What should we call you?" placeholder="Your first name" onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) go(1); }} onChange={(e) => update((d) => { d.settings.name = e.target.value; })} className="mt-4 min-h-14 w-full rounded-none border-b-2 border-control bg-transparent pb-1 font-display text-[28px] outline-none placeholder:text-muted focus:border-accent md:mt-7 md:text-[34px]" />
                   <p className="mt-4 text-muted">Everything you write stays on this device. No account needed.</p>
                   {isApple() && !isInstalled() && <section className="mt-5 rounded-card bg-paper p-4 shadow-card"><h2 className="font-display text-[21px]">First, a place on your home screen</h2><AppleSteps /><p className="mt-2 text-[15px] text-muted">The planner there keeps its own pages, so it is best to start from the icon.</p></section>}
                   <div className="mt-5 flex flex-wrap items-center gap-3"><span className="text-muted">Used it before?</span><ImportButton /></div>
@@ -61,11 +61,11 @@ export function Onboarding({ hidden }: { hidden: boolean }) {
           <div className="border-t border-line">
             <div className="mx-auto flex max-w-[620px] items-center justify-between gap-2 px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] landscape:px-8">
               {step === 0 ? <Button variant="quiet" className="-ml-3 px-3!" onClick={() => setMore(true)}>Colours and more</Button> : <Button variant="quiet" className="-ml-3 px-3!" onClick={() => go(step - 1)}>Back</Button>}
-              <Button type="submit" className="min-h-12 min-w-32">{step < 2 ? 'Next' : 'Open my planner'}</Button>
+              <Button className="min-h-12 min-w-32" onClick={() => (step < 2 ? go(step + 1) : finish())}>{step < 2 ? 'Next' : 'Open my planner'}</Button>
             </div>
           </div>
         </div>
-      </form>
+      </div>
       <Sheet open={more} onClose={() => setMore(false)} title="Colours and more">
         {more && <div className="space-y-6"><ThemePicker /><RegionOptions /><section><h3 className="font-display text-[21px]">Sections</h3><SectionOptions /></section><p className="text-sm text-muted">All of this is in Settings too.</p><Button className="w-full" onClick={() => setMore(false)}>Done</Button></div>}
       </Sheet>

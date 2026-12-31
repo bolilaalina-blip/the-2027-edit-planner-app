@@ -17,3 +17,17 @@ shop/film/*.png
 shop/film/*.wav
 shop/film/track.json
 shop/film/way.json
+shop/film/second/venv
+shop/film/second/oidn
+shop/film/second/keys
+shop/film/second/depth
+shop/film/second/clips
+shop/film/second/out
+shop/film/second/ph
+shop/film/second/*.png
+shop/film/second/*.wav
+shop/film/second/*.onnx
+shop/film/second/*.bin
+shop/film/second/track.json
+shop/film/second/way.json
+shop/film/second/dn.py

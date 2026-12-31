@@ -256,7 +256,7 @@ if __name__ == '__main__':
         cam.dof.use_dof = False; S.cycles.samples = 1; S.cycles.max_bounces = 0; VL.use_pass_z = True; VL.use_pass_combined = False; VL.cycles.denoising_store_passes = False
         for g_ in list(VL.lightgroups): VL.active_lightgroup_index = 0; bpy.ops.scene.view_layer_remove_lightgroup() if False else None
         S.cycles.pixel_filter_type = 'BOX'; S.cycles.filter_width = .01
-    TOTAL = 448
+    TOTAL = int(os.environ.get('TOTAL', 448))
     if MODE == 'depth': WAY = {i: 300 * i / (TOTAL - 1) for i in range(TOTAL)}
     else: WAY = {i: i for i in range(N)}
     if MODE == 'depth' and F0 == 0:

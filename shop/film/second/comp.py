@@ -10,7 +10,7 @@ B = .625
 CUTS = [('home', 0), ('desk', 6), ('flowers', 9), ('shelf', 12), ('bingo', 15), ('cards', 22), ('page-week', 28), ('page-month', 29), ('page-money', 30), ('page-year', 31), ('look-moss', 32), ('look-lagoon', 33), ('look-lavender', 34), ('look-espresso', 35), ('look-cranberry', 36)]
 ROOM = (724, 428, 1.38)
 # how close we look at the page: frame, middle, times
-NEAR = {'home': [(0, 575, 385, 2.35), (26, 575, 385, 2.2), (74, *ROOM)], 'desk': [(0, *ROOM)], 'flowers': [(0, *ROOM)], 'shelf': [(0, *ROOM)], 'bingo': [(0, 600, 375, 1), (28, 690, 398, 1.2), (70, 690, 398, 1.2), (100, 724, 398, 1.27)], 'cards': [(0, 724, 400, 1.2), (110, 724, 400, 1.32)]}
+NEAR = {'home': [(0, 575, 385, 2.35), (26, 575, 385, 2.2), (74, *ROOM)], 'desk': [(0, *ROOM)], 'flowers': [(0, *ROOM)], 'shelf': [(0, *ROOM)], 'cards': [(0, 724, 440, 1.16), (110, 724, 455, 1.27)]}
 START = [round(b * B * FPS) for _, b in CUTS]
 WORDS = [(0, 6), (6, 9), (9, 12), (12, 15), (15, 22), (22, 28), (28, 32), (32, 40)]
 words = [cv2.imread(f'word{i}.png', -1).astype(np.float32) / 255 for i in range(len(WORDS))]

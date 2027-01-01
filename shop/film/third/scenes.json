@@ -1,4 +1,4 @@
 [{"clip": "hello", "from": 0, "to": 75, "way": [[0, 0], [75, 75]]},
- {"clip": "coffee", "from": 75, "to": 165, "tick": 14, "line": "lcoffee-line", "way": [[0, 2], [14, 4], [36, 52], [90, 116]], "pill": [838, 1298]},
- {"clip": "stretch", "from": 165, "to": 255, "tick": 14, "line": "lstretch-line", "way": [[0, 2], [14, 4], [36, 50], [90, 113]], "pill": [850, 1298]},
- {"clip": "flowers", "from": 255, "to": 330, "tick": 14, "line": "lflowers-line", "way": [[0, 2], [14, 4], [36, 50], [76, 102]], "pill": [238, 1298]}]
+ {"clip": "coffee", "from": 75, "to": 165, "tick": 14, "line": "lcoffee-line", "way": [[0, 2], [14, 4], [36, 52], [90, 116]], "pill": [884, 1046]},
+ {"clip": "stretch", "from": 165, "to": 255, "tick": 14, "line": "lstretch-line", "way": [[0, 2], [14, 4], [36, 50], [90, 113]], "pill": [894, 1046]},
+ {"clip": "flowers", "from": 255, "to": 330, "tick": 14, "line": "lflowers-line", "way": [[0, 2], [14, 4], [36, 50], [76, 102]], "pill": [194, 1046]}]

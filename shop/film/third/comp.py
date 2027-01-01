@@ -34,9 +34,10 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 paper = np.zeros((H, W, 3), np.float32) + np.float32([234, 245, 251])
 def glow(img, cx, cy, rx, ry, s):
     a = np.clip(1 - np.hypot((xx - cx) / rx, (yy - cy) / ry), 0, 1)[..., None] ** 1.2 * s; img[:] = img * (1 - a) + np.float32([200, 190, 246]) * a
-lower = paper.copy(); glow(lower, 540, 1440, 760, 560, .85)
+lower = paper.copy(); glow(lower, 540, 1220, 780, 640, .85)
 lower[(yy % 72 < 2) | (xx % 72 < 2)] = lower[(yy % 72 < 2) | (xx % 72 < 2)] * .945 + np.float32([59, 29, 140]) * .055
-CARD = (130, 1158, 820, 600); STRIP = 98
+SPLIT = 640  # the plain list takes the upper third
+CARD = (70, SPLIT + 218, 940, 725); STRIP = 108
 shadow = np.zeros((H, W), np.float32); cv2.rectangle(shadow, (CARD[0] + 6, CARD[1] + 22), (CARD[0] + CARD[2] - 6, CARD[1] + CARD[3] + 16), 1, -1); shadow = cv2.GaussianBlur(shadow, (0, 0), 22)[..., None] * .2
 SC = json.load(open('scenes.json'))  # [start, end, clip, tick, [[film frame, clip frame] ...], pill place]
 def room(f):
@@ -66,10 +67,10 @@ def pill(img, f):
         if t < 0 or f >= s['to']: continue
         p = clip(s['line'].replace('-line', '-coin'), 99)
         ink = np.where((p[60:130, 208:] > 150).all(2).any(0))[0]; stop = 208 + next(a for a, b in zip(ink, ink[1:]) if b - a > 22)  # the coin and "+4", without the purse
-        p = p[:, :stop + 12]; p = cv2.copyMakeBorder(p, 0, 0, 0, 44, cv2.BORDER_REPLICATE); k = 100 / p.shape[0]; p = cv2.resize(p, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+        p = p[:, :stop + 12]; p = cv2.copyMakeBorder(p, 0, 0, 0, 44, cv2.BORDER_REPLICATE); k = 114 / p.shape[0]; p = cv2.resize(p, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
         m = rounded(p.shape[1], p.shape[0], p.shape[0] // 2); g = .55 + .45 * ease(t / 4) + .09 * np.sin(min(1, t / 9) * np.pi)
         p, m = sized(p, g), cv2.resize(m, None, fx=g, fy=g) if abs(g - 1) >= .003 else m
-        cx, cy = s['pill']; cy += 34; cy -= 10 * ease(t / 10); over(img, p, cx - p.shape[1] / 2, cy - p.shape[0] / 2, ease((t + 1) / 3) * ease((end - t) / 3), m)
+        cx, cy = s['pill']; cy -= 10 * ease(t / 10); over(img, p, cx - p.shape[1] / 2, cy - p.shape[0] / 2, ease((t + 1) / 3) * ease((end - t) / 3), m)
 SLIDE, GONE = 330, 354
 def frame(f):
     img = lower.copy()
@@ -79,7 +80,7 @@ def frame(f):
         if k == 0:
             img = img * (1 - shadow); over(img, card(f), x, y, 1, MASK)
             i = max(k for k, s in enumerate(SC) if f >= s['from']); s = SC[i]; t = f - s['from']
-            shown(img, f'b{i}', 1062 if i == 0 else 1066, 99 if i == 0 else t - s['tick'] + 2, 10 ** 6 if i == 0 else s['to'] - s['from'] - s['tick'] + 2, grow=i > 0); pill(img, f)
+            shown(img, f'b{i}', SPLIT + (112 if i == 0 else 110), 99 if i == 0 else t - s['tick'] + 2, 10 ** 6 if i == 0 else s['to'] - s['from'] - s['tick'] + 2, grow=i > 0); pill(img, f)
         else:
             # The card opens until the room is the whole screen
             X, Y, w2, h2 = [int(round(a + (b - a) * k)) for a, b in zip(CARD, (0, 0, W, H))]; q = clip('full', f - SLIDE); q = lift(q)
@@ -90,17 +91,17 @@ def frame(f):
             sh_ = np.zeros((H // 4, W // 4), np.float32); cv2.rectangle(sh_, (X // 4 + 1, Y // 4 + 5), ((X + w2) // 4 - 1, (Y + h2) // 4 + 4), 1, -1)
             img *= 1 - cv2.resize(cv2.GaussianBlur(sh_, (0, 0), 5.5), (W, H))[..., None] * .2
             over(img, z, X, Y, 1, rounded(w2, h2, max(1, int(40 * (1 - k)))))
-        top = np.full((960, W, 3), np.float32([226, 226, 226]), np.float32); up = -int(round(980 * k))
+        top = np.full((SPLIT, W, 3), np.float32([226, 226, 226]), np.float32); up = -int(round((SPLIT + 12) * k))
         g = top
-        full = np.zeros((H, W, 3), np.float32); full[:960] = g
+        full = np.zeros((H, W, 3), np.float32); full[:SPLIT] = g
         n = sum(f >= s['from'] + 6 for s in SC if 'tick' in s); over(full, art[f'note{n}'], 0, 0)
         i = max(k_ for k_, s in enumerate(SC) if f >= s['from']); t = f - SC[i]['from']
-        if i == 0 or t >= 6: shown(full, f't{i}', 300, 99, 10 ** 6, grow=False)
+        if i == 0 or t >= 6: shown(full, f't{i}', 184, 99, 10 ** 6, grow=False)
         d = f - 281
         if 0 <= d < 62:
-            px = -70 + d * 20.5; e = np.zeros((40, 110, 4), np.float32); cv2.ellipse(e, (55, 20), (34, 6), 0, 0, 360, (120, 120, 120, 90), -1); over(full, cv2.GaussianBlur(e, (0, 0), 4) * [0, 0, 0, 1] + np.float32([120, 120, 120, 0]), px - 55, 854); py = 838 - abs(np.sin(d * .32)) * 15; R = cv2.getRotationMatrix2D((60, 60), -d * 20.5 / 30 * 57.3 * .55, 1.05); over(full, cv2.warpAffine(art['dust'], R, (120, 120)), px - 60, py - 60)
-        if up > -960: img[:960 + up] = full[-up:960]
-        if k == 0 and i == 0: shown(img, 'vs', 926, 99, 10 ** 6, grow=False)
+            px = -70 + d * 20.5; e = np.zeros((40, 110, 4), np.float32); cv2.ellipse(e, (55, 20), (34, 6), 0, 0, 360, (120, 120, 120, 90), -1); over(full, cv2.GaussianBlur(e, (0, 0), 4) * [0, 0, 0, 1] + np.float32([120, 120, 120, 0]), px - 55, 582); py = 566 - abs(np.sin(d * .32)) * 15; R = cv2.getRotationMatrix2D((60, 60), -d * 20.5 / 30 * 57.3 * .55, 1.05); over(full, cv2.warpAffine(art['dust'], R, (120, 120)), px - 60, py - 60)
+        if up > -SPLIT: img[:SPLIT + up] = full[-up:SPLIT]
+        if k == 0 and i == 0: shown(img, 'vs', SPLIT - 34, 99, 10 ** 6, grow=False)
     else: img = lift(clip('full', f - SLIDE)).copy()
     shown(img, 'e1', 330, f - 346, 390 - 346) if 346 <= f < 390 else None
     if f >= 390: shown(img, 'e2', 330, f - 390, 10 ** 6)

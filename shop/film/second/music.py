@@ -40,12 +40,16 @@ if True:  # brushes and a heartbeat of a kick, from the second bar
         t = np.arange(int(.09 * SR)) / SR; x = hp(rng.standard_normal(len(t)), 5000) * np.exp(-t / .022) * (1 - np.exp(-t / .004))
         add(dry, i * B / 2 + (.02 if i % 2 else 0), x, .07 if i % 2 else .04, .3)
         if i % 4 == 0: tk = np.arange(int(.3 * SR)) / SR; add(dry, i * B / 2, np.sin(2 * np.pi * (52 * tk + 34 * .03 * (1 - np.exp(-tk / .03)))) * np.exp(-tk / .1), .26)
+PLAIN = 'plain' in sys.argv  # only the voice and the sounds of the screen
+if PLAIN: dry[:] = 0; wet[:] = 0
 def click(t): x = np.arange(int(.03 * SR)) / SR; add(dry, t, hp(rng.standard_normal(len(x)), 1800) * np.exp(-x / .0025), .32); add(dry, t + .07, hp(rng.standard_normal(len(x)), 2600) * np.exp(-x / .002), .25)
 def coin(t):
     for i, (m, g) in enumerate([(96, 1), (101, .9), (108, .5)]): x = np.arange(int(.7 * SR)) / SR; y = np.sin(2 * np.pi * hz(m) * x) * np.exp(-x / .16); add(dry, t + i * .075, y, .11 * g, .2); add(wet, t + i * .075, y, .06 * g)
 def pop(t, m): x = np.arange(int(.16 * SR)) / SR; y = np.sin(2 * np.pi * (hz(m) * x + 90 * .02 * (1 - np.exp(-x / .02)))) * np.exp(-x / .035); add(dry, t, y, .2); add(wet, t, y, .15)
 import json
-for e in json.load(open('events.json')): dict(click=click, coin=coin, pop=pop)[e[0]](*e[1:])
+for e in json.load(open('events.json')):
+    if PLAIN and e[0] == 'pop' and e[1] > 17: continue  # these belong to the tune
+    dict(click=click, coin=coin, pop=pop)[e[0]](*e[1:])
 ir_t = np.arange(int(1.9 * SR)) / SR; ir = np.stack([lp(rng.standard_normal(len(ir_t)), 4200) * np.exp(-ir_t / .42) for _ in range(2)], -1); ir /= np.sqrt((ir ** 2).sum(0))
 rev = np.stack([fftconvolve(hp(wet, 220)[:, c], ir[:, c])[:n] for c in (0, 1)], -1)
 hiss = lp(hp(rng.standard_normal((n, 2)), 300), 3500) * .0016
@@ -60,10 +64,12 @@ lev = np.sqrt(np.maximum(lp(voice ** 2, 12, 1), 1e-9)); voice *= np.minimum(1, (
 say = np.maximum.accumulate(np.zeros(1)) if False else np.convolve(np.pad((np.abs(voice[::480]) > .012).astype(float), 30), np.ones(45), 'same')[30:-30] > 0
 duck = lp(np.repeat(say.astype(float), 480)[:n], 3, 1); duck = np.pad(duck, (0, n - len(duck)))
 room = np.stack([fftconvolve(hp(voice, 300), ir[:, c])[:n] for c in (0, 1)], -1)
-x = x / np.sqrt((x ** 2).mean()) * .075 * (1 - .62 * duck)[:, None]; clean = x.copy()
+if PLAIN: x = (x - hiss) * 1.1
+else: x = x / np.sqrt((x ** 2).mean()) * .075 * (1 - .62 * duck)[:, None]
+clean = x.copy()
 x = x + voice[:, None] * 1.9 + room * .05
 L = float(sys.argv[1]); x = x[:int(L * SR)]; e = np.arange(len(x)) / SR
 x *= (np.clip(e / .02, 0, 1) * np.clip((L - e) / .9, 0, 1) ** 1.3)[:, None]
 x = np.tanh(x / np.abs(x).max() * 1.25) * .82
 e_ = voice[:len(x)]; print('voice over tune dB', 20 * np.log10(np.sqrt((1.9 * e_[duck[:len(x)] > .8]) .__pow__(2).mean()) / np.sqrt((clean[:len(x)][duck[:len(x)] > .8] ** 2).mean())))
-wavfile.write('music.wav', SR, (x * 32767).astype(np.int16)); print('peak', np.abs(x).max(), 'rms dB', 20 * np.log10(np.sqrt((x ** 2).mean())))
+wavfile.write('plain.wav' if PLAIN else 'music.wav', SR, (x * 32767).astype(np.int16)); print('peak', np.abs(x).max(), 'rms dB', 20 * np.log10(np.sqrt((x ** 2).mean())))

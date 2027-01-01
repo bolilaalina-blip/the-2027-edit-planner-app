@@ -1,5 +1,5 @@
 """Felt piano at 64 beats a minute, birds on the day's side, rain and a fire on the night's side. Made by code. It runs in a circle like the film."""
-import numpy as np
+import sys, numpy as np
 from scipy.signal import fftconvolve, butter, sosfilt
 from scipy.io import wavfile
 SR, T = 48000, 14; n = SR * T; B = T / 15; rng = np.random.default_rng(21)
@@ -43,5 +43,8 @@ def hall(w):
 out = dry + .75 * hall(wet); print('piano rms dB', 20 * np.log10(out.std()))
 parts = dict(birds=(birds + .6 * hall(birds)) * dayside[:, None], rain=rain * nightside[:, None], fire=fire * nightside[:, None], click=click + .15 * hall(click))
 for k, v in parts.items(): print(k, 'peak', round(float(abs(v).max()), 3))
-out = out + sum(parts.values()); print('piano+all peak', abs(out).max()); out = np.tanh(out / abs(out).max() * 1.15); out *= .5 / abs(out).max()
-wavfile.write('sound.wav', SR, (out * 32767).astype(np.int16))
+PLAIN = 'plain' in sys.argv  # only the room: birds, rain, fire and the ticks
+if PLAIN: out = sum(v * dict(birds=1.5, rain=2.2, fire=1.1, click=1.1)[k] for k, v in parts.items())
+else: out = out + sum(parts.values())
+out = np.tanh(out / abs(out).max() * 1.15); out *= (.6 if PLAIN else .5) / abs(out).max()
+wavfile.write('plain.wav' if PLAIN else 'sound.wav', SR, (out * 32767).astype(np.int16))

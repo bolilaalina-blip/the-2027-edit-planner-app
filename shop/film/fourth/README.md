@@ -7,3 +7,5 @@
 3. `bash make.sh` (Python with numpy, scipy and opencv, and ffmpeg) writes `film.mp4`.
 
 The same minutes are recorded at three hours of the planner, so the pictures fit each other to the pixel and the light can change while she walks. Both things are ticked as tasks on Today: then the camera of the room stays where it is. The string lights are those of the room. The planner shows them all at once, the film lights them one after the other.
+
+Without music: `python3 sound.py plain` writes `plain.wav`, only the birds, the rain, the fire and the ticks. Put it under the finished picture with ffmpeg and `-c:v copy`.

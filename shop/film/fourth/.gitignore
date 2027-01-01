@@ -2,5 +2,5 @@ clips/
 art/
 out/
 *.mp4
-sound.wav
+*.wav
 still-*.png
